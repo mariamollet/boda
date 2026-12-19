@@ -8,7 +8,8 @@
 | `girasol-seco.png` (recortado) | Girasol seco sobre fondo crema | Alex He | Licencia de Unsplash (uso libre, también comercial, sin atribución obligatoria) | https://unsplash.com/photos/gufPT5aPSvM |
 | `petalo.png`, `petalo-2.png`, `petalo-3.png` (recortados) | Pétalos secos sobre blanco | Irene Ästhetik | Licencia de Pexels (uso libre) | https://www.pexels.com/photo/close-up-of-dried-linear-petals-on-white-36010961/ |
 | `papel.jpg` (aclarado) | Papel de fibra hecho a mano | zyj850106 | Licencia de contenido de Pixabay (uso libre) | https://pixabay.com/photos/paper-specialty-paper-handmade-paper-803865/ |
-| `lacre.png` | Ver la nota de abajo | | | |
+| `lacre.png` (recortado) | Lacre «M&P» con girasoles (`originales/lacre-chatgpt-miel.png`) | Generado con ChatGPT en el proyecto «casament» de Maria, 19/12/2026 | Imagen generada por vosotros; según las condiciones de OpenAI, el resultado es vuestro | |
+| `grabado-claro.png` | La misma lámina de Besler, en tinta marfil (para las secciones oscuras) | Basilius Besler | Dominio público | (la de arriba) |
 
 Sin usar (de la primera versión, se pueden borrar): `forro.jpg` (lámina antigua de girasoles, dominio público,
 https://commons.wikimedia.org/wiki/File:Gc4_helianthus_annuus.jpg), `girasol.png`, `girasol-flor.png` y

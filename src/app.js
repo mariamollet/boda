@@ -351,7 +351,9 @@ function abrirSobre(){
     .add(() => { const r = env.getBoundingClientRect(); petalos(r.left + r.width/2, r.top + r.height*.25, 22, 1.4); }, '<+.35')
     .to(carta, { yPercent: -64, duration: 1.05, ease: 'power3.out' }, '>-.3')
     .set(carta, { zIndex: 7 })
-    .to(['.env-fondo', '.bolsillo', '#solapa', '.env-sombra'], { y: () => innerHeight * .7, opacity: 0, duration: .9, ease: 'power2.in' }, '>-.05')
+    .to(['.env-fondo', '#solapa'], { opacity: 0, duration: .3, ease: 'power1.out' }, '>-.05')
+    .to(['.env-fondo', '.bolsillo', '#solapa', '.env-sombra'], { y: () => innerHeight * .7, duration: .9, ease: 'power2.in' }, '<')
+    .to(['.bolsillo', '.env-sombra'], { opacity: 0, duration: .9, ease: 'power2.in' }, '<')
     .to(carta, { yPercent: 0, y: () => innerHeight/2 - (env.getBoundingClientRect().top + env.offsetHeight/2), scale: () => Math.min(1.3, innerWidth * .94 / carta.offsetWidth), boxShadow: '0 30px 60px -30px rgba(62,42,26,.6)', duration: 1.05, ease: 'power2.inOut' }, '<')
     .addLabel('leer')
     .to({}, { duration: 2.2 })
@@ -444,9 +446,16 @@ if (hayGsap){
     if (abierto && !$('#sobre')) alAbrir();
 
     /* la barra cambia de color sobre las secciones oscuras */
-    const barra = $('.barra');
-    $$('.oscura').forEach(sec => ScrollTrigger.create({ trigger: sec, start: 'top 40px', end: 'bottom 40px', onToggle: self => barra.classList.toggle('clara', self.isActive) }));
-    tl.eventCallback('onUpdate', () => { if (tl.scrollTrigger && tl.scrollTrigger.isActive) barra.classList.toggle('clara', tl.time() > tExp + 1.9); });
+    // (las secciones de la pila son sticky: se miden con las marcas que hay entre ellas, que no se mueven)
+    const oscuro = v => html.classList.toggle('oscuro', v);
+    $$('.oscura').forEach(sec => {
+      const antes = sec.previousElementSibling, despues = sec.nextElementSibling;
+      ScrollTrigger.create({
+        trigger: antes && antes.classList.contains('marca') ? antes : sec, start: 'top 40px',
+        endTrigger: despues && despues.classList.contains('marca') ? despues : sec, end: despues && despues.classList.contains('marca') ? 'top 40px' : 'bottom 40px',
+        refreshPriority: -1, onToggle: self => oscuro(self.isActive) });
+    });
+    tl.eventCallback('onUpdate', () => { if (tl.scrollTrigger && tl.scrollTrigger.isActive) oscuro(tl.time() > tExp + 2.45); });
 
     /* ---------- 2. CUENTA ATRÁS: tapada por la historia ---------- */
     const pilas = [];
@@ -455,7 +464,7 @@ if (hayGsap){
         const marca = capa.nextElementSibling;
         if (!marca || !marca.classList.contains('marca')) return;
         pilas.push(capa);
-        gsap.timeline({ scrollTrigger: { trigger: marca, start: 'top bottom', end: 'top top', scrub: true } })
+        gsap.timeline({ scrollTrigger: { trigger: marca, start: 'top bottom', end: 'top top', scrub: true, refreshPriority: -1 } })
           .to(capa.querySelector('.capa-dentro'), { scale: .9, yPercent: 2, ease: 'none' }, 0)
           .to(capa.querySelector('.capa-sombra'), { opacity: .2, ease: 'none' }, 0);
       });
@@ -472,11 +481,12 @@ if (hayGsap){
     const pols = $$('#mesa .polaroid');
     const giros = [-16, 12, -9, 14];
     const tlH = gsap.timeline({ scrollTrigger: { trigger: '#historia', start: 'top top', end: '+=230%', pin: true, scrub: .7, invalidateOnRefresh: true } });
-    pols.forEach((p, i) => {
-      tlH.from(p, { x: () => mesa.offsetWidth/2 - (p.offsetLeft + p.offsetWidth/2), y: () => vh() * .85 - p.offsetTop, rotation: giros[i], scale: 1.12, duration: 1, ease: 'power3.out' }, i * .7);
-    });
+    const reparte = (p, i) => ({ x: () => mesa.offsetWidth/2 - (p.offsetLeft + p.offsetWidth/2), y: () => vh() * .85 - p.offsetTop, rotation: giros[i], scale: 1.12 });
+    pols.slice(0, 2).forEach((p, i) => gsap.from(p, { ...reparte(p, i), ease: 'power2.out',
+      scrollTrigger: { trigger: '#historia', start: 'top ' + (85 - i * 25) + '%', end: 'top top', scrub: .7, invalidateOnRefresh: true } }));
+    pols.slice(2).forEach((p, i) => tlH.from(p, { ...reparte(p, i + 2), duration: 1, ease: 'power3.out' }, i * .7));
     gsap.set('#hilo-path', { attr: { pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 } });
-    const tHilo = pols.length * .7 + .4;
+    const tHilo = (pols.length - 2) * .7 + .4;
     tlH.to('#hilo-path', { attr: { 'stroke-dashoffset': 0 }, duration: 1.6, ease: 'none' }, tHilo)
       .fromTo('#avion', { opacity: 0 }, { opacity: 1, duration: .2 }, tHilo)
       .to('#avion', { motionPath: { path: '#hilo-path', align: '#hilo-path', alignOrigin: [.5, .5], autoRotate: true }, duration: 1.6, ease: 'none' }, tHilo)
@@ -528,6 +538,8 @@ if (hayGsap){
     ScrollTrigger.batch('[data-sube]', { start: 'top 90%', once: true,
       onEnter: els => gsap.to(els, { y: 0, opacity: 1, duration: .9, stagger: .08, ease: 'power2.out', overwrite: true }) });
 
+    // las que dependen de secciones fijadas más arriba se miden las últimas
+    ScrollTrigger.sort();
     ScrollTrigger.refresh();
     return () => {
       html.classList.remove('mov');

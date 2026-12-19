@@ -102,9 +102,13 @@ html.no-js .sobre{display:none}
    ========================================================= */
 .progreso{position:fixed;top:0;left:0;right:0;height:1.5px;z-index:50;background:var(--tinta);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 html:not(.mov) .progreso{display:none}
+.barra::before{content:"";position:absolute;inset:0 0 -18px;background:linear-gradient(var(--fondo) 35%,rgba(243,236,223,0));pointer-events:none;transition:opacity .35s}
+html.oscuro .barra::before{background:linear-gradient(var(--tinta) 35%,rgba(62,42,26,0))}
+html.bloqueado .barra::before{opacity:0}
+.barra > *{position:relative}
 .barra{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) var(--margen) 10px;pointer-events:none}
 .barra > *{pointer-events:auto}
-.barra.clara .monograma{color:var(--papel)}
+html.oscuro .monograma{color:var(--papel)}
 .monograma{transition:color .3s;font-family:var(--f-script);font-size:1.75rem;text-decoration:none;line-height:1;min-height:44px;display:flex;align-items:center;padding-right:8px}
 .btn-menu{min-height:44px;background:rgba(251,247,238,.92);border:0;border-radius:999px;padding:.55rem 1.1rem;font-family:var(--f-caps);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 6px 18px -10px rgba(62,42,26,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .menu{position:fixed;inset:0;z-index:45;background:var(--fondo) var(--lino);display:flex;flex-direction:column;justify-content:center;padding:var(--margen);visibility:hidden;opacity:0;transition:opacity .45s var(--ease),visibility 0s .45s}
@@ -117,7 +121,8 @@ html:not(.mov) .progreso{display:none}
 .menu a::before{content:counter(m,upper-roman);font-family:var(--f-caps);font-size:.68rem;letter-spacing:.2em;color:var(--oro);width:2.2rem}
 .menu .cerrar{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:var(--margen)}
 .menu-adorno{position:absolute;right:-12vw;bottom:-4svh;width:62vw;height:70svh;opacity:.12}
-.musica{position:fixed;right:var(--margen);bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--tinta);color:var(--papel);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(62,42,26,.7);opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s var(--ease)}
+.musica{position:fixed;right:var(--margen);bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--tinta);color:var(--papel);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(251,247,238,.5),0 10px 24px -10px rgba(62,42,26,.7);opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s var(--ease),background .35s,color .35s}
+html.oscuro .musica{background:var(--papel);color:var(--tinta)}
 .musica.visible{opacity:1;transform:none}
 .musica-ondas{display:flex;align-items:flex-end;gap:3px;height:18px}
 .musica-ondas i{width:2.5px;height:30%;background:currentColor;border-radius:2px}
@@ -137,8 +142,8 @@ html:not(.mov) .progreso{display:none}
 .pieza{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:rotate(var(--r,0deg));z-index:var(--z,2)}
 .pieza[data-nota]{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pieza.pareja{z-index:8}
-.pieza.reproductor{z-index:9}
-.fecha-final{position:absolute;left:0;right:0;bottom:-2%;text-align:center;z-index:10}
+.pieza.reproductor{z-index:11}
+.fecha-final{position:absolute;left:0;right:0;bottom:-2%;text-align:center;z-index:10;pointer-events:none}
 .fecha-final .script{display:block;font-size:clamp(2.3rem,10.8vw,4.2rem);padding:0 .2em}
 .fecha-final .caps{display:block;letter-spacing:.6em;font-size:clamp(.66rem,2.6vw,.84rem);margin-top:.1rem;padding-left:.6em}
 .collage-pista{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;align-items:center;gap:6px;font-style:italic;color:var(--tinta-2);font-size:.98rem;z-index:12;pointer-events:none}
@@ -251,7 +256,8 @@ html.mov .suelo{display:block;position:relative;margin:auto 0 calc(env(safe-area
 .lugar-foto .slot.vacio{aspect-ratio:3/4}
 .lugar-foto img{aspect-ratio:3/4;object-fit:cover}
 .lugar-pie{display:none}
-html.mov .lugar-foto{height:100svh;margin:clamp(40px,8vw,70px) calc(var(--margen) * -1) 0;max-width:none;overflow:hidden}
+html.mov .lugar-envoltorio{margin:clamp(40px,8vw,70px) calc(var(--margen) * -1) 0}
+html.mov .lugar-foto{height:100svh;width:100%;margin:0;max-width:none;overflow:hidden}
 html.mov .lugar-marco{position:absolute;inset:0;padding:0;transform:none;background:transparent;box-shadow:none;will-change:transform}
 html.mov .lugar-marco .slot,html.mov .lugar-marco .slot.vacio{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 html.mov .lugar-marco img{width:100%;height:100%;aspect-ratio:auto}
@@ -325,12 +331,12 @@ input:focus,textarea:focus{outline:none;border-bottom-color:var(--oro);backgroun
 .nota-frente > *{max-width:100%;max-height:100%}
 .nota-frente .slot{width:100%}
 .nota-frente img{max-height:100%;object-fit:contain}
-.nota-dorso{transform:rotateY(180deg);background:var(--papel);background-image:var(--velo-papel),var(--img-papel),var(--grano);background-size:auto,cover,auto;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);padding:34px 26px 28px;display:flex;flex-direction:column;overflow:auto}
+.nota-dorso{transform:rotateY(180deg);background:var(--papel);background-image:var(--velo-papel),var(--img-papel),var(--grano);background-size:auto,cover,auto;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);padding:34px 26px 28px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
 .nota-dorso .caps{color:var(--oro);font-size:.6rem}
 .nota-dorso h3{font-family:var(--f-script);font-weight:400;font-size:clamp(2.2rem,10vw,2.8rem);line-height:1.08;margin:.1em 0 .35em}
 .nota-dorso p{margin:0 0 .8em;font-size:1.08rem;line-height:1.5}
 .nota-dorso .cinta{position:absolute;top:-10px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(3deg);background:rgba(214,208,190,.85);mix-blend-mode:multiply}
-.nota-dorso .adorno-flor{width:46px;height:70px;margin-top:auto;align-self:flex-end;opacity:.55}
+.nota-dorso .adorno-flor{width:54px;height:54px;margin-top:18px;align-self:center;opacity:.5}
 .nota-cerrar{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--papel);font-family:var(--f-caps);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase}
 
 /* pétalos y lluvia de girasoles */
