@@ -24,6 +24,11 @@ Great Vibes, Cinzel y Cormorant Garamond (Google Fonts), licencia SIL Open Font 
 
 - GSAP 3.13 con ScrollTrigger, SplitText y MotionPathPlugin (carpeta `lib/`), licencia «Standard No Charge» de
   GSAP: gratis, también para uso comercial, desde el 30/04/2025.
+- Técnicas adaptadas de la skill MotionSites Web Builder (licencia MIT, © 2026 MotionSites,
+  https://motionsites.ai): texto que se ilumina palabra a palabra al bajar (la invitación), palabra fantasma
+  gigante («MMXXVII» detrás de la cuenta atrás), cinta de texto infinita, grano de película, opciones con check
+  que salta, línea fina en las etiquetas y subrayado del menú. Se partió de su diseño «Orvante» (manifiesto en
+  blanco y negro editorial); no se ha usado ninguna imagen ni vídeo suyo.
 - El resto del código (`src/`) está escrito para esta web. Las ideas (sobre que se abre, cartas que se reparten,
   carrusel guiado por el scroll, texto que entra palabra a palabra desde el desenfoque, título que se escribe con
   una máscara) son técnicas habituales de GSAP; no se ha copiado código de los repositorios estudiados.

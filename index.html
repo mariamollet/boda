@@ -357,6 +357,47 @@ input:focus,textarea:focus{outline:none;border-bottom-color:var(--oro);backgroun
 .nota-dorso .adorno-flor{width:54px;height:54px;margin-top:18px;align-self:center;opacity:.5}
 .nota-cerrar{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--papel);font-family:var(--f-caps);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase}
 
+/* =========================================================
+   TÉCNICAS DE MOTIONSITES (MIT), adaptadas
+   ========================================================= */
+::selection{background:rgba(102,112,90,.28);color:var(--tinta)}
+.grano-pagina{position:fixed;inset:0;z-index:85;pointer-events:none;opacity:.45;background-size:200px 200px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E")}
+/* palabra fantasma */
+.fantasma{position:absolute;left:50%;top:50%;z-index:0;margin:0;pointer-events:none;user-select:none;white-space:nowrap;
+  font:400 clamp(120px,40vw,420px)/1 var(--f-caps);letter-spacing:-.04em;color:rgba(239,232,218,.055);transform:translate(-50%,-50%)}
+html.mov .fantasma{transform:none;left:-6vw;top:62%}
+/* manifiesto */
+.manifiesto{background:var(--fondo) var(--lino);padding-top:clamp(110px,22vw,200px);padding-bottom:clamp(110px,22vw,200px);z-index:2}
+.manifiesto .caps{display:block;color:var(--oro);margin-bottom:1.4rem}
+.manifiesto .caps::before{content:"";display:inline-block;width:32px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px;opacity:.7}
+.lectura{font-family:var(--f-text);font-weight:500;font-size:clamp(1.75rem,7.6vw,3.2rem);line-height:1.18;letter-spacing:-.01em;margin:0;max-width:22ch;color:var(--tinta)}
+.lectura em{font-style:italic;font-weight:400}
+.lectura .pal{transition:none}
+html.mov .lectura .pal{opacity:.15}
+.firma{display:block;font-size:clamp(2.2rem,10vw,3.4rem);margin-top:1.6rem;color:var(--tinta-2)}
+/* chips con check */
+.opcion span{gap:0}
+.opcion .check{width:0;height:14px;margin-left:0;opacity:0;transform:scale(0) rotate(-45deg);flex:none;
+  fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+  transition:width .35s cubic-bezier(.34,1.56,.64,1),margin-left .35s cubic-bezier(.34,1.56,.64,1),opacity .2s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.opcion input:checked + span .check{width:14px;margin-left:8px;opacity:1;transform:none}
+.opcion span{transition:background .25s,color .25s,transform .15s}
+.opcion:active span{transform:scale(.97)}
+/* cinta de texto */
+.cinta-texto{overflow:hidden;padding:clamp(28px,6vw,48px) 0;background:var(--fondo) var(--lino);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.cinta-pista{display:flex;width:max-content;animation:cinta var(--dur,40s) linear infinite}
+.cinta-grupo{display:flex;align-items:baseline;flex:none;gap:.5em;padding-right:.5em;white-space:nowrap;font:400 clamp(2.6rem,12vw,6rem)/1 var(--f-caps);letter-spacing:.02em;text-transform:uppercase;color:var(--tinta)}
+.cinta-grupo i{font-style:normal;color:var(--oro)}
+.cinta-grupo span:nth-child(3){font-family:var(--f-script);text-transform:none;letter-spacing:0;font-size:1.1em}
+@keyframes cinta{to{transform:translateX(-50%)}}
+.coordenadas{display:block;margin-top:.9rem;font-family:var(--f-caps);font-size:.62rem;letter-spacing:.3em;color:var(--tinta-2);opacity:.7}
+/* títulos: una línea fina antes de la etiqueta */
+.titulo .caps::before{content:"";display:block;width:32px;height:1px;background:currentColor;opacity:.5;margin:0 auto .8rem}
+@media (hover:hover){.menu a span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease)}.menu a:hover span{background-size:100% 1px}}
+@media (prefers-reduced-motion:reduce){.cinta-pista{animation:none}.opcion .check{transition:none}}
+
 /* pétalos y lluvia de girasoles */
 .lluvia{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
 .petalo{position:absolute;left:0;top:0;width:13px;height:32px;margin:-16px 0 0 -6px;background:var(--img-petalo) center/contain no-repeat;will-change:transform;filter:drop-shadow(0 2px 2px rgba(62,42,26,.18))}
@@ -425,14 +466,14 @@ html:not(.mov) .mesa article:nth-of-type(even){margin-left:auto;text-align:right
   <div class="menu-adorno adorno" aria-hidden="true"></div>
   <button class="btn-menu cerrar" id="cerrar-menu">Cerrar</button>
   <ol>
-    <li><a href="#historia">Nuestra historia</a></li>
-    <li><a href="#dia">El día</a></li>
-    <li><a href="#donde">Dónde</a></li>
-    <li><a href="#llegar">Cómo llegar</a></li>
-    <li><a href="#vestir">Qué ponerse</a></li>
-    <li><a href="#regalo">Regalo</a></li>
-    <li><a href="#confirmar">Confirmar</a></li>
-    <li><a href="#dudas">Dudas</a></li>
+    <li><a href="#historia"><span>Nuestra historia</span></a></li>
+    <li><a href="#dia"><span>El día</span></a></li>
+    <li><a href="#donde"><span>Dónde</span></a></li>
+    <li><a href="#llegar"><span>Cómo llegar</span></a></li>
+    <li><a href="#vestir"><span>Qué ponerse</span></a></li>
+    <li><a href="#regalo"><span>Regalo</span></a></li>
+    <li><a href="#confirmar"><span>Confirmar</span></a></li>
+    <li><a href="#dudas"><span>Dudas</span></a></li>
   </ol>
 </nav>
 <button class="musica" id="musica" aria-label="Poner o quitar la música" aria-pressed="false">
@@ -497,6 +538,7 @@ html:not(.mov) .mesa article:nth-of-type(even){margin-left:auto;text-align:right
 <div class="pila" id="pila-1">
 <section class="seccion cuenta oscura capa" id="cuenta" aria-labelledby="cuenta-t">
   <div class="capa-dentro">
+  <div class="fantasma" aria-hidden="true" data-paralaje>MMXXVII</div>
   <div class="adorno" aria-hidden="true" data-paralaje></div>
   <div class="dentro">
     <div class="titulo">
@@ -519,6 +561,17 @@ html:not(.mov) .mesa article:nth-of-type(even){margin-left:auto;text-align:right
   <div class="capa-sombra"></div>
 </section>
 <div class="marca" id="marca-historia"></div>
+
+<!-- =========================================================
+     LA INVITACIÓN: el texto se va iluminando palabra a palabra al bajar
+     ========================================================= -->
+<section class="seccion manifiesto" id="invitacion" aria-label="La invitación">
+  <div class="dentro">
+    <span class="caps">La invitación</span>
+    <p class="lectura" id="lectura">Nos casamos el sábado <em>30 de octubre de 2027</em> en <em>Barcelona</em>, y queremos celebrarlo con las personas que nos han acompañado hasta aquí. Nos encantaría que <em>estuvierais</em>.</p>
+    <span class="firma script">Maria &amp; Pablo</span>
+  </div>
+</section>
 
 <!-- =========================================================
      4. NUESTRA HISTORIA: las polaroids se reparten como cartas
@@ -682,8 +735,8 @@ html:not(.mov) .mesa article:nth-of-type(even){margin-left:auto;text-align:right
       <div>
         <span class="grupo-titulo" id="g-asis">Vendréis</span>
         <div class="opciones" role="radiogroup" aria-labelledby="g-asis">
-          <label class="opcion"><input type="radio" name="asistencia" value="si" required><span>Sí, allí estaré</span></label>
-          <label class="opcion"><input type="radio" name="asistencia" value="no"><span>No podré ir</span></label>
+          <label class="opcion"><input type="radio" name="asistencia" value="si" required><span>Sí, allí estaré<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+          <label class="opcion"><input type="radio" name="asistencia" value="no"><span>No podré ir<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
         </div>
       </div>
       <div class="solo-si" id="solo-si" hidden>
@@ -698,8 +751,8 @@ html:not(.mov) .mesa article:nth-of-type(even){margin-left:auto;text-align:right
         <div>
           <span class="grupo-titulo" id="g-bus">Autobús</span>
           <div class="opciones" role="radiogroup" aria-labelledby="g-bus">
-            <label class="opcion"><input type="radio" name="autobus" value="si"><span>Sí, lo usaré</span></label>
-            <label class="opcion"><input type="radio" name="autobus" value="no"><span>No, gracias</span></label>
+            <label class="opcion"><input type="radio" name="autobus" value="si"><span>Sí, lo usaré<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <label class="opcion"><input type="radio" name="autobus" value="no"><span>No, gracias<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
           </div>
         </div>
         <div>
@@ -739,11 +792,16 @@ html:not(.mov) .mesa article:nth-of-type(even){margin-left:auto;text-align:right
   </div>
 </section>
 
+<div class="cinta-texto" aria-hidden="true">
+  <div class="cinta-pista"><div class="cinta-grupo"><span>Maria &amp; Pablo</span><i>·</i><span>Barcelona</span><i>·</i><span>30 · X · MMXXVII</span><i>·</i></div></div>
+</div>
+
 <footer class="seccion final">
   <div class="adorno" aria-hidden="true" data-sube></div>
   <span class="script" data-escribe>Os esperamos</span>
   <span class="caps" data-sube>Maria &amp; Pablo</span>
   <span class="caps" data-sube style="margin-top:.5rem">30 · 10 · 2027 · Barcelona</span>
+  <span class="coordenadas" data-sube>41° 23′ N · 2° 10′ E</span>
 </footer>
 </main>
 
@@ -763,6 +821,7 @@ html:not(.mov) .mesa article:nth-of-type(even){margin-left:auto;text-align:right
   <button class="nota-cerrar" id="nota-cerrar">Cerrar</button>
 </div>
 
+<div class="grano-pagina" aria-hidden="true"></div>
 <div class="lluvia" id="lluvia" aria-hidden="true"></div>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
@@ -1199,6 +1258,7 @@ if (hayGsap){
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     html.classList.add('mov');
+    const partidos = [];
     const vw = () => innerWidth, vh = () => innerHeight;
 
     /* el sobre llega y se posa */
@@ -1339,8 +1399,31 @@ if (hayGsap){
       .fromTo('#lugar-pie', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, .9)
       .to({}, { duration: .3 });
 
+    /* ---------- la invitación se ilumina palabra a palabra (MotionSites: scroll-linked word reveal) ---------- */
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      const lectura = $('#lectura'); if (!lectura) return;
+      const sp = new SplitText(lectura, { type: 'words', wordsClass: 'pal' }); partidos.push(sp);
+      const N = sp.words.length;
+      ScrollTrigger.create({ trigger: lectura, start: 'top 80%', end: 'bottom 35%', scrub: true,
+        onUpdate: self => sp.words.forEach((w, i) => {
+          const a = i / N - .1, b = i / N + .05, t = Math.min(1, Math.max(0, (self.progress - a) / (b - a)));
+          w.style.opacity = (.15 + .85 * t).toFixed(3);
+        }) });
+      ScrollTrigger.refresh();
+    });
+
+    /* ---------- cinta de texto: misma velocidad en cualquier pantalla ---------- */
+    const cinta = $('.cinta-pista');
+    if (cinta && !cinta.dataset.lista){
+      const g = cinta.querySelector('.cinta-grupo');
+      while (g.scrollWidth < innerWidth * 1.2) [...g.children].slice(0, 6).forEach(n => g.append(n.cloneNode(true)));
+      const copia = g.cloneNode(true); copia.setAttribute('aria-hidden', 'true'); cinta.append(copia);
+      cinta.style.setProperty('--dur', (g.scrollWidth / 45).toFixed(1) + 's'); cinta.dataset.lista = '1';
+    }
+
     /* ---------- adornos que flotan ---------- */
-    $$('[data-paralaje]').forEach(el => gsap.fromTo(el, { y: 90, rotation: -5 }, { y: -90, rotation: 5, ease: 'none',
+    $$('.fantasma').forEach(el => gsap.fromTo(el, { xPercent: 0 }, { xPercent: -22, ease: 'none', scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+    $$('[data-paralaje]:not(.fantasma)').forEach(el => gsap.fromTo(el, { y: 90, rotation: -5 }, { y: -90, rotation: 5, ease: 'none',
       scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } }));
 
     /* ---------- entradas: títulos, palabras, bloques ---------- */
@@ -1349,7 +1432,6 @@ if (hayGsap){
       const t = escribe(el);
       ScrollTrigger.create({ trigger: el, start: 'top 86%', once: true, onEnter: () => t.play(0) });
     });
-    const partidos = [];
     $$('[data-palabras]').forEach(el => {
       gsap.set(el, { opacity: 0 });
       (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {

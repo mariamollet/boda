@@ -374,6 +374,7 @@ if (hayGsap){
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     html.classList.add('mov');
+    const partidos = [];
     const vw = () => innerWidth, vh = () => innerHeight;
 
     /* el sobre llega y se posa */
@@ -514,8 +515,31 @@ if (hayGsap){
       .fromTo('#lugar-pie', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, .9)
       .to({}, { duration: .3 });
 
+    /* ---------- la invitación se ilumina palabra a palabra (MotionSites: scroll-linked word reveal) ---------- */
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      const lectura = $('#lectura'); if (!lectura) return;
+      const sp = new SplitText(lectura, { type: 'words', wordsClass: 'pal' }); partidos.push(sp);
+      const N = sp.words.length;
+      ScrollTrigger.create({ trigger: lectura, start: 'top 80%', end: 'bottom 35%', scrub: true,
+        onUpdate: self => sp.words.forEach((w, i) => {
+          const a = i / N - .1, b = i / N + .05, t = Math.min(1, Math.max(0, (self.progress - a) / (b - a)));
+          w.style.opacity = (.15 + .85 * t).toFixed(3);
+        }) });
+      ScrollTrigger.refresh();
+    });
+
+    /* ---------- cinta de texto: misma velocidad en cualquier pantalla ---------- */
+    const cinta = $('.cinta-pista');
+    if (cinta && !cinta.dataset.lista){
+      const g = cinta.querySelector('.cinta-grupo');
+      while (g.scrollWidth < innerWidth * 1.2) [...g.children].slice(0, 6).forEach(n => g.append(n.cloneNode(true)));
+      const copia = g.cloneNode(true); copia.setAttribute('aria-hidden', 'true'); cinta.append(copia);
+      cinta.style.setProperty('--dur', (g.scrollWidth / 45).toFixed(1) + 's'); cinta.dataset.lista = '1';
+    }
+
     /* ---------- adornos que flotan ---------- */
-    $$('[data-paralaje]').forEach(el => gsap.fromTo(el, { y: 90, rotation: -5 }, { y: -90, rotation: 5, ease: 'none',
+    $$('.fantasma').forEach(el => gsap.fromTo(el, { xPercent: 0 }, { xPercent: -22, ease: 'none', scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+    $$('[data-paralaje]:not(.fantasma)').forEach(el => gsap.fromTo(el, { y: 90, rotation: -5 }, { y: -90, rotation: 5, ease: 'none',
       scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } }));
 
     /* ---------- entradas: títulos, palabras, bloques ---------- */
@@ -524,7 +548,6 @@ if (hayGsap){
       const t = escribe(el);
       ScrollTrigger.create({ trigger: el, start: 'top 86%', once: true, onEnter: () => t.play(0) });
     });
-    const partidos = [];
     $$('[data-palabras]').forEach(el => {
       gsap.set(el, { opacity: 0 });
       (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {

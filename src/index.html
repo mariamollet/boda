@@ -60,14 +60,14 @@
   <div class="menu-adorno adorno" aria-hidden="true"></div>
   <button class="btn-menu cerrar" id="cerrar-menu">Cerrar</button>
   <ol>
-    <li><a href="#historia">Nuestra historia</a></li>
-    <li><a href="#dia">El día</a></li>
-    <li><a href="#donde">Dónde</a></li>
-    <li><a href="#llegar">Cómo llegar</a></li>
-    <li><a href="#vestir">Qué ponerse</a></li>
-    <li><a href="#regalo">Regalo</a></li>
-    <li><a href="#confirmar">Confirmar</a></li>
-    <li><a href="#dudas">Dudas</a></li>
+    <li><a href="#historia"><span>Nuestra historia</span></a></li>
+    <li><a href="#dia"><span>El día</span></a></li>
+    <li><a href="#donde"><span>Dónde</span></a></li>
+    <li><a href="#llegar"><span>Cómo llegar</span></a></li>
+    <li><a href="#vestir"><span>Qué ponerse</span></a></li>
+    <li><a href="#regalo"><span>Regalo</span></a></li>
+    <li><a href="#confirmar"><span>Confirmar</span></a></li>
+    <li><a href="#dudas"><span>Dudas</span></a></li>
   </ol>
 </nav>
 <button class="musica" id="musica" aria-label="Poner o quitar la música" aria-pressed="false">
@@ -132,6 +132,7 @@
 <div class="pila" id="pila-1">
 <section class="seccion cuenta oscura capa" id="cuenta" aria-labelledby="cuenta-t">
   <div class="capa-dentro">
+  <div class="fantasma" aria-hidden="true" data-paralaje>MMXXVII</div>
   <div class="adorno" aria-hidden="true" data-paralaje></div>
   <div class="dentro">
     <div class="titulo">
@@ -154,6 +155,17 @@
   <div class="capa-sombra"></div>
 </section>
 <div class="marca" id="marca-historia"></div>
+
+<!-- =========================================================
+     LA INVITACIÓN: el texto se va iluminando palabra a palabra al bajar
+     ========================================================= -->
+<section class="seccion manifiesto" id="invitacion" aria-label="La invitación">
+  <div class="dentro">
+    <span class="caps">La invitación</span>
+    <p class="lectura" id="lectura">Nos casamos el sábado <em>30 de octubre de 2027</em> en <em>Barcelona</em>, y queremos celebrarlo con las personas que nos han acompañado hasta aquí. Nos encantaría que <em>estuvierais</em>.</p>
+    <span class="firma script">Maria &amp; Pablo</span>
+  </div>
+</section>
 
 <!-- =========================================================
      4. NUESTRA HISTORIA: las polaroids se reparten como cartas
@@ -317,8 +329,8 @@
       <div>
         <span class="grupo-titulo" id="g-asis">Vendréis</span>
         <div class="opciones" role="radiogroup" aria-labelledby="g-asis">
-          <label class="opcion"><input type="radio" name="asistencia" value="si" required><span>Sí, allí estaré</span></label>
-          <label class="opcion"><input type="radio" name="asistencia" value="no"><span>No podré ir</span></label>
+          <label class="opcion"><input type="radio" name="asistencia" value="si" required><span>Sí, allí estaré<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+          <label class="opcion"><input type="radio" name="asistencia" value="no"><span>No podré ir<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
         </div>
       </div>
       <div class="solo-si" id="solo-si" hidden>
@@ -333,8 +345,8 @@
         <div>
           <span class="grupo-titulo" id="g-bus">Autobús</span>
           <div class="opciones" role="radiogroup" aria-labelledby="g-bus">
-            <label class="opcion"><input type="radio" name="autobus" value="si"><span>Sí, lo usaré</span></label>
-            <label class="opcion"><input type="radio" name="autobus" value="no"><span>No, gracias</span></label>
+            <label class="opcion"><input type="radio" name="autobus" value="si"><span>Sí, lo usaré<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <label class="opcion"><input type="radio" name="autobus" value="no"><span>No, gracias<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
           </div>
         </div>
         <div>
@@ -374,11 +386,16 @@
   </div>
 </section>
 
+<div class="cinta-texto" aria-hidden="true">
+  <div class="cinta-pista"><div class="cinta-grupo"><span>Maria &amp; Pablo</span><i>·</i><span>Barcelona</span><i>·</i><span>30 · X · MMXXVII</span><i>·</i></div></div>
+</div>
+
 <footer class="seccion final">
   <div class="adorno" aria-hidden="true" data-sube></div>
   <span class="script" data-escribe>Os esperamos</span>
   <span class="caps" data-sube>Maria &amp; Pablo</span>
   <span class="caps" data-sube style="margin-top:.5rem">30 · 10 · 2027 · Barcelona</span>
+  <span class="coordenadas" data-sube>41° 23′ N · 2° 10′ E</span>
 </footer>
 </main>
 
@@ -398,6 +415,7 @@
   <button class="nota-cerrar" id="nota-cerrar">Cerrar</button>
 </div>
 
+<div class="grano-pagina" aria-hidden="true"></div>
 <div class="lluvia" id="lluvia" aria-hidden="true"></div>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
