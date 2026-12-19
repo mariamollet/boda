@@ -44,6 +44,7 @@ def css_letras() -> str:
 # nombre en el CSS -> (archivo en decor/, ancho máximo, calidad)
 DECOR = {
     "forro": ("forro-besler.jpg", 600, 66),
+    "lino": ("lino.jpg", 1040, 70),
     "papel": ("papel.jpg", 900, 70),
     "lacre": ("lacre.png", 360, 84),
     "seco": ("girasol-seco.png", 400, 80),

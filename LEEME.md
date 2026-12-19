@@ -33,33 +33,21 @@ https://vuestra-web/?para=Lucía y Jorge
 
 ## 1. Imágenes (carpeta `img/`)
 
-**Collage (PNG recortados, sin fondo).** Las posiciones están medidas sobre vuestro save the date, así que si
-exportáis cada objeto recortado, cae en su sitio. Entran en este orden al bajar:
+**Collage: ya está puesto.** Las piezas salen de vuestro save the date (las imágenes que había en Descargas,
+recortadas sin el fondo blanco) y están en `img/` con estos nombres: `pareja.png`, `mapa.png`, `avioneta.png`,
+`puerta.png`, `paseo.png`, `girasoles-1.png`, `piano.png`, `bola-mundo.png`, `girasoles-2.png`, `tostada.png`,
+`cafe.png`, `postal.png`, `cinta.png` y `pelota.png`. Para cambiar una, guardad otra con el mismo nombre (PNG sin
+fondo). El reproductor de «Friday I'm in Love» está hecho en la web y su botón pone la canción. Si una pieza queda
+descolocada, se mueve con `--x`, `--y` y `--w` en su línea de `src/index.html`.
 
-| Archivo | Qué es |
-|---|---|
-| `pareja.png` | Vosotros dos, sin fondo (está desde el principio) |
-| `mapa.png` | El mapa de Barcelona con su título |
-| `cinta.png` | La cinta dorada vertical |
-| `paseo.png` | La farola y el paseo junto al mar |
-| `postal.png` | La postal de Sri Lanka |
-| `casa.png` | La casa con los cipreses y la guirnalda de luces |
-| `girasoles-1.png` | El ramo de girasoles de la izquierda |
-| `tostada.png` | La tostada con aguacate y huevo |
-| `piano.png` | El piano |
-| `avion.png` | El avión (también cruza la sección «Nuestra historia») |
-| `bola-mundo.png` | La bola del mundo |
-| `girasoles-2.png` | El girasol grande de la derecha |
-| `pelota.png`, `pesa.png` | La pelota y la pesa |
-| `cafe.png` | El saco de café |
-| `escultura.png` | La escultura blanca |
+**Fotos (JPG, de menos de 400 KB):**
+- `historia-1.jpg` … `historia-4.jpg` (vertical, 4:5): las polaroids de vuestra historia.
+- `antes.jpg` y `ahora.jpg` (vertical, 4:5, mismo encuadre si puede ser): la foto que se compara arrastrando la línea.
+- `galeria-1.jpg` … `galeria-5.jpg` (vertical): las fotos del acordeón «Momentos».
+- `lugar.jpg` (vertical, 3:4): crece hasta ocupar la pantalla.
+- `compartir.jpg` (1200 × 630): la que sale al mandar el enlace por WhatsApp.
 
-El reproductor de «Friday I'm in Love» ya está hecho en la web (y su botón pone la canción). Al final se escribe
-«30 de octubre / 2027». Si alguna pieza queda descolocada, se mueve con `--x`, `--y` (posición) y `--w` (ancho)
-en su línea de `src/index.html`.
-
-**Fotos (JPG, de menos de 400 KB):** `historia-1.jpg` … `historia-4.jpg` (vertical, 4:5), `lugar.jpg` (vertical,
-3:4: crece hasta ocupar la pantalla) y `compartir.jpg` (1200 × 630, la que sale al mandar el enlace por WhatsApp).
+La carpeta `img/secuencia/` (17 fotogramas de un borrador del save the date) ya no se usa: se puede borrar.
 
 ## 2. La canción
 

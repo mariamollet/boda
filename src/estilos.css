@@ -20,7 +20,7 @@
   --ease:cubic-bezier(.22,.61,.36,1);
   --sombra:0 18px 40px -22px rgba(62,42,26,.55);
   /* lino: trama fina hecha con ruido (textura, no dibujo) */
-  --lino:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8 0.04' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 0.075 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --lino:var(--img-lino) 0 0/520px auto;
   --velo-papel:linear-gradient(rgba(250,246,236,.62),rgba(250,246,236,.62));
   --grano:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
 }
@@ -367,7 +367,8 @@ html.mov .lectura .pal{opacity:.15}
    ========================================================= */
 .viaje-pista,.motas{display:none}
 html.mov .viaje{position:relative}
-html.mov .escenario{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 46%;background-color:var(--fondo);background-image:var(--lino);touch-action:pan-y}
+html.mov .escenario{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 46%;background:var(--fondo) var(--lino);touch-action:pan-y}
+html.mov .escenario::before{content:"";position:absolute;inset:0;background:var(--tinta);opacity:var(--oscuro,0);pointer-events:none}
 html.mov .mundo{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 html.mov .viaje .estacion{position:absolute;inset:0;margin:0;padding:0;min-height:0;height:100%;background:none;overflow:visible;transform-style:preserve-3d;pointer-events:none;box-shadow:none}
 html.mov .viaje .estacion [data-capa],html.mov .viaje .pieza{will-change:transform,opacity}
@@ -403,6 +404,71 @@ html.mov .suelo{display:none}
 html.mov .motas{display:block;position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
 .mota{left:50%;top:46%;width:12px;height:30px;margin:-15px 0 0 -6px;filter:none}
 html.mov .viaje-pista{display:block;position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 20px);text-align:center;font-style:italic;color:var(--tinta-2);font-size:.98rem;opacity:0;pointer-events:none;transition:opacity .4s}
+
+/* =========================================================
+   EFECTOS: panel de letras, secuencia, antes y ahora, acordeón,
+   barrido curvo y pie que se descubre
+   ========================================================= */
+/* panel de letras que giran (split-flap) */
+.flaps{display:flex!important;justify-content:center;gap:3px;height:auto!important;overflow:visible!important}
+.flap{position:relative;display:block;width:.74em;height:1.12em;border-radius:4px;background:#4c3828;box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.06);perspective:260px;font-variant-numeric:tabular-nums}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.45);z-index:4}
+.flap .mitad-f{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#4c3828}
+.flap .arriba{top:0;border-radius:4px 4px 0 0;background:linear-gradient(#56402e,#4c3828)}
+.flap .abajo{bottom:0;border-radius:0 0 4px 4px}
+.flap .mitad-f i{position:absolute;left:0;right:0;height:1.12em;line-height:1.12em;text-align:center;font-style:normal}
+.flap .abajo i{top:-.56em}
+.flap .hoja-f{z-index:3;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap .hoja-f.arriba{transform-origin:50% 100%}
+.flap .hoja-f.abajo{transform-origin:50% 0}
+.cuenta-num b.flaps{font-size:clamp(1.7rem,8.4vw,3.6rem)}
+/* secuencia del save the date */
+.secuencia{padding:clamp(80px,14vw,140px) var(--margen) 40px;text-align:center}
+.secuencia .caps{color:var(--tinta-2);letter-spacing:.42em;margin:0}
+.sec-nombres{font-size:clamp(2.5rem,11.5vw,4.4rem);margin:0;padding:0 .2em}
+.secuencia-marco{position:relative;width:min(86vw,520px);margin:8px auto 0}
+.secuencia-marco canvas{display:none;width:100%;height:auto}
+.secuencia-fecha{margin:6px 0 0}
+.secuencia-fecha .script{display:block;font-size:clamp(2.2rem,10vw,3.8rem);padding:0 .2em}
+.secuencia-fecha .caps{display:block;letter-spacing:.6em;font-size:clamp(.66rem,2.6vw,.84rem);padding-left:.6em}
+html.mov .secuencia{display:flex;align-items:center;justify-content:center}
+html.mov .secuencia-dentro{display:flex;flex-direction:column;align-items:center}
+html.mov .secuencia-marco{width:min(84vw,calc((100svh - 250px) * .79),520px)}
+html.mov .secuencia.con-canvas canvas{display:block}
+html.mov .secuencia.con-canvas .secuencia-img{display:none}
+/* antes y ahora */
+.comparar{position:relative;max-width:420px;margin:0 auto;overflow:hidden;border-radius:4px;box-shadow:var(--sombra);--pos:50%;touch-action:pan-y}
+.comparar-foto{margin:0}
+.comparar-foto img{aspect-ratio:.8;object-fit:cover}
+.comparar-ahora{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos))}
+.comparar-ahora.vacio{background:rgba(102,112,90,.12)}
+.comparar-linea{position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:var(--papel);pointer-events:none}
+.comparar-linea i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--papel);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.comparar-linea i::before,.comparar-linea i::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-4px;border:solid var(--tinta);border-width:0 0 1.5px 1.5px}
+.comparar-linea i::before{left:11px;transform:rotate(45deg)}
+.comparar-linea i::after{right:11px;transform:rotate(-135deg)}
+.comparar-et{position:absolute;bottom:12px;font-family:var(--f-caps);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;background:rgba(251,247,238,.85);padding:5px 9px;border-radius:999px;pointer-events:none}
+.comparar-et.a{left:12px}.comparar-et.b{right:12px}
+.comparar-rango{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+/* acordeón de fotos */
+.titulo-galeria{margin-top:clamp(70px,14vw,120px)}
+.acordeon{display:flex;gap:6px;height:min(62svh,460px);max-width:720px;margin:0 auto}
+.hoja{position:relative;flex:1 1 0;min-width:0;border:0;padding:0;background:var(--papel-2);border-radius:4px;overflow:hidden;transition:flex-grow .7s cubic-bezier(.22,1,.36,1);box-shadow:0 8px 20px -14px rgba(62,42,26,.6)}
+.hoja[aria-expanded="true"]{flex-grow:5}
+.hoja-foto,.hoja-foto.vacio{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;outline-offset:-1px}
+.hoja-foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.hoja[aria-expanded="true"] .hoja-foto img{transform:none}
+.hoja-foto.vacio::after{writing-mode:vertical-rl;font-size:8px}
+.hoja[aria-expanded="true"] .hoja-foto.vacio::after{writing-mode:horizontal-tb;font-size:9px}
+.hoja-num{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--f-caps);font-size:.62rem;letter-spacing:.2em;color:var(--tinta);z-index:2}
+/* barrido curvo */
+.curva{display:none}
+html.mov .curva{display:block;position:absolute;left:-15%;right:-15%;top:calc(-1 * min(16vw,120px));height:calc(2 * min(16vw,120px));border-radius:50%;background:var(--tinta);transform-origin:50% 100%;z-index:0;pointer-events:none}
+html.mov .vestir > .capa-dentro{position:relative;z-index:1}
+/* pie que se descubre */
+html.mov .final{position:sticky;bottom:0;z-index:0}
+html.mov main > *:not(.final){position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.hoja,.hoja-foto img{transition:none}}
 
 /* pétalos y lluvia de girasoles */
 .lluvia{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}

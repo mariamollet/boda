@@ -15,6 +15,11 @@ Sin usar (de la primera versión, se pueden borrar): `forro.jpg` (lámina antigu
 https://commons.wikimedia.org/wiki/File:Gc4_helianthus_annuus.jpg), `girasol.png`, `girasol-flor.png` y
 `girasol-grabado.png` (rawpixel, CC0).
 
+## Vuestras imágenes
+
+- Las piezas del collage (`img/*.png`) y el fondo de lino (`decor/lino.jpg`, pasado a mosaico y teñido) salen de
+  vuestro save the date. Recortadas con un script (fondo blanco quitado), sin retocar el dibujo.
+
 ## Letras
 
 Great Vibes, Cinzel y Cormorant Garamond (Google Fonts), licencia SIL Open Font License. Van metidas dentro de

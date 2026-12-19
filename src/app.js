@@ -19,20 +19,18 @@ const P = t => '<p><span class="pendiente">' + t + '</span></p>';
 const NOTAS = {
   pareja:    { sub: 'Maria & Pablo', titulo: 'Nosotros', texto: P('Unas palabras sobre vosotros dos.') },
   mapa:      { sub: 'Barcelona', titulo: 'El mapa', texto: P('Qué pasó en Barcelona y en qué año.') },
-  cinta:     { sub: '', titulo: 'La cinta', texto: P('Qué significa la cinta dorada.') },
+  avioneta:  { sub: '', titulo: 'La avioneta', texto: P('Qué significa la avioneta para vosotros.') },
+  puerta:    { sub: '', titulo: 'La puerta', texto: P('Qué lugar es esta puerta y por qué está aquí.') },
   paseo:     { sub: '', titulo: 'El paseo', texto: P('Qué paseo es y qué recuerdo guarda.') },
-  postal:    { sub: 'Sri Lanka', titulo: 'La postal', texto: P('Qué pasó en Sri Lanka.') },
-  casa:      { sub: '', titulo: 'La casa', texto: P('Qué casa es y por qué está aquí.') },
   girasoles: { sub: '', titulo: 'Los girasoles', texto: P('Por qué los girasoles.') },
-  tostada:   { sub: '', titulo: 'La tostada', texto: P('El desayuno de los domingos, o lo que sea para vosotros.') },
   piano:     { sub: '', titulo: 'El piano', texto: P('Quién toca el piano y qué toca.') },
-  avion:     { sub: '', titulo: 'El avión', texto: P('El viaje que recordáis.') },
   bola:      { sub: '', titulo: 'La bola del mundo', texto: P('Los viajes que habéis hecho o los que queréis hacer.') },
   girasol:   { sub: '', titulo: 'El girasol', texto: P('Por qué los girasoles.') },
-  pelota:    { sub: '', titulo: 'La pelota', texto: P('Qué significa la pelota.') },
-  pesa:      { sub: '', titulo: 'La pesa', texto: P('Qué significa la pesa.') },
+  tostada:   { sub: '', titulo: 'La tostada', texto: P('El desayuno de los domingos, o lo que sea para vosotros.') },
   cafe:      { sub: '', titulo: 'El café', texto: P('Qué significa el café para vosotros.') },
-  escultura: { sub: '', titulo: 'La escultura', texto: P('De dónde es la escultura.') }
+  postal:    { sub: 'Sri Lanka', titulo: 'La postal', texto: P('Qué pasó en Sri Lanka.') },
+  cinta:     { sub: '', titulo: 'La cinta', texto: P('Qué significa la cinta dorada.') },
+  pelota:    { sub: '', titulo: 'La pelota', texto: P('Qué significa la pelota.') }
 };
 
 /* =========================================================
@@ -204,7 +202,28 @@ $$('.polaroid').forEach(b => {
 /* ---------- cuenta atrás ---------- */
 const objetivo = new Date(BODA.fecha).getTime();
 const celdas = { d: $('#c-dias'), h: $('#c-horas'), m: $('#c-min'), s: $('#c-seg') };
-function pon(el, v){ if (el.textContent === v) return; el.textContent = v; if (mueve()) gsap.fromTo(el, { yPercent: -70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .45, ease: 'power2.out' }); }
+function pon(el, v){
+  if (el._v === v) return; el._v = v; el.setAttribute('aria-label', v);
+  if (!el._fichas || el._fichas.length !== v.length){
+    el.textContent = '';
+    el._fichas = [...v].map(() => { const t = document.createElement('span'); t.className = 'flap'; t.setAttribute('aria-hidden', 'true');
+      t.innerHTML = '<span class="mitad-f arriba"><i></i></span><span class="mitad-f abajo"><i></i></span>'; el.appendChild(t); return t; });
+  }
+  [...v].forEach((ch, k) => gira(el._fichas[k], ch));
+}
+function gira(t, nuevo){
+  const viejo = t._v; if (viejo === nuevo) return; t._v = nuevo;
+  const arr = t.querySelector('.arriba:not(.hoja-f) i'), ab = t.querySelector('.abajo:not(.hoja-f) i');
+  if (viejo == null || !mueve()){ arr.textContent = nuevo; ab.textContent = nuevo; return; }
+  arr.textContent = nuevo;
+  const h1 = document.createElement('span'); h1.className = 'mitad-f arriba hoja-f'; h1.innerHTML = '<i>' + viejo + '</i>';
+  const h2 = document.createElement('span'); h2.className = 'mitad-f abajo hoja-f'; h2.innerHTML = '<i>' + nuevo + '</i>';
+  t.append(h1, h2);
+  gsap.set(h2, { rotationX: 90 });
+  gsap.timeline({ onComplete: () => { ab.textContent = nuevo; h1.remove(); h2.remove(); } })
+    .to(h1, { rotationX: -90, duration: .2, ease: 'power1.in' })
+    .to(h2, { rotationX: 0, duration: .32, ease: 'bounce.out' });
+}
 function cuenta(){
   let r = Math.max(0, objetivo - Date.now()) / 1000;
   const d = Math.floor(r/86400); r -= d*86400; const h = Math.floor(r/3600); r -= h*3600; const m = Math.floor(r/60); const s = Math.floor(r - m*60);
@@ -267,6 +286,11 @@ $('#btn-ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ic
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(pinta);
   addEventListener('resize', () => { if (!hecho && Math.abs(caja.getBoundingClientRect().width - w) > 2) pinta(); });
 })();
+
+/* ---------- galería: antes y ahora, y acordeón ---------- */
+const comparar = $('#comparar'), rango = $('#comparar-rango');
+if (rango) rango.addEventListener('input', () => comparar.style.setProperty('--pos', rango.value + '%'));
+$$('.hoja').forEach(h => h.addEventListener('click', () => $$('.hoja').forEach(o => o.setAttribute('aria-expanded', String(o === h)))));
 
 /* ---------- IBAN ---------- */
 $('#iban-num').textContent = BODA.iban;
@@ -405,7 +429,8 @@ if (hayGsap){
     const viaje = $('#viaje'), escenario = $('#escenario'), mundo = $('#mundo');
     const PERSP = 900, ULTIMO = 7, PMAX = ULTIMO + .38;
     const D = () => Math.max(760, innerHeight * 1.1);             // distancia entre capas
-    viaje.style.height = (PMAX * 105 + 100) + 'svh';
+    const SVX = 1.5;                                               // tramo de scroll en el que llegan las piezas del collage
+    viaje.style.height = ((PMAX + SVX) * 105 + 100) + 'svh';
     const capas = [];
     const pon = (el, i, z = 0) => {
       if (!el) return null;
@@ -422,6 +447,16 @@ if (hayGsap){
       piezasCollage.push(pon(el, 0, z));
     });
     const cTitulo = pon($('.collage-titulo'), 0, 140), cFecha = pon($('#fecha-final'), 0, 210), cToca = pon($('#toca'), 0, 230);
+    const ordenLlegada = ['mapa','avioneta','puerta','paseo','girasoles','piano','bola','girasol','tostada','cafe','postal','cinta','pelota'];
+    const lienzoEl = $('#lienzo');
+    const llegan = piezasCollage.filter(c => c && !c.el.classList.contains('pareja'));
+    llegan.sort((x, y) => (ordenLlegada.indexOf(x.el.dataset.nota) + 1 || 99) - (ordenLlegada.indexOf(y.el.dataset.nota) + 1 || 99));
+    llegan.forEach((c, k) => { c.k = k; });
+    const direcciones = () => {
+      const cx = lienzoEl.offsetWidth / 2, cy = lienzoEl.offsetHeight / 2;
+      llegan.forEach(c => { const dx = c.el.offsetLeft + c.el.offsetWidth / 2 - cx, dy = c.el.offsetTop + c.el.offsetHeight / 2 - cy, l = Math.hypot(dx, dy) || 1; c.dx = dx / l; c.dy = dy / l; });
+    };
+    direcciones(); addEventListener('resize', direcciones);
     piezasCollage.push(cTitulo, cFecha);
     pon($('#invitacion .dentro'), 1, 0);
     pon($('#cuenta .fantasma'), 2, -520); pon($('#cuenta .adorno'), 2, -280); pon($('#cuenta .dentro'), 2, 0);
@@ -445,8 +480,12 @@ if (hayGsap){
       const g = t < .22 ? 0 : t > .78 ? 1 : (u => u * u * (3 - 2 * u))((t - .22) / .56);
       return Math.min(PMAX, i + g);
     };
-    let pv = 0, objetivo = 0;
-    const stViaje = ScrollTrigger.create({ trigger: viaje, start: 'top top', end: 'bottom bottom', onUpdate: self => { objetivo = mapa(self.progress * PMAX); } });
+    let pv = 0, objetivo = 0, llegada = 0, objLlegada = 0, svActual = 0;
+    const stViaje = ScrollTrigger.create({ trigger: viaje, start: 'top top', end: 'bottom bottom', onUpdate: self => {
+      const sv = self.progress * (PMAX + SVX); svActual = sv;
+      objLlegada = Math.min(1, sv / SVX);
+      objetivo = sv < SVX ? 0 : mapa(sv - SVX);
+    } });
 
     // inclinación: dedo o ratón, y giroscopio del móvil
     let incX = 0, incY = 0, objX = 0, objY = 0, giroX = 0, giroY = 0, beta0 = null, tocando = false, punteroX = -999, punteroY = -999;
@@ -500,6 +539,14 @@ if (hayGsap){
       const r = viaje.getBoundingClientRect();
       if (r.bottom < -50 || r.top > innerHeight + 50){ rafViaje = requestAnimationFrame(marco); return; }
       pv += (objetivo - pv) * (1 - Math.exp(-dt * .0065));
+      llegada += (objLlegada - llegada) * (1 - Math.exp(-dt * .0065));
+      // las piezas del collage llegan una a una desde el fondo al ritmo del dedo
+      const N = llegan.length;
+      llegan.forEach(c => { const tq = Math.max(0, Math.min(1, (llegada * 1.12 - c.k / N * .92) / .2)); const ez = 1 - Math.pow(1 - tq, 3); c.extra = -1500 * (1 - ez); c.f = Math.min(1, tq * 1.6); });
+      if (!fechaHecha && llegada > .96 && llegoCollage){ fechaHecha = true; fechaEscrita.play(0); }
+      // y al seguir, el collage se abre hacia fuera (vista explosionada)
+      const ex = Math.max(0, Math.min(1, pv / .85)), exE = ex * ex * (3 - 2 * ex);
+      llegan.forEach(c => { c.ox = (c.dx || 0) * innerWidth * .95 * exE; c.oy = (c.dy || 0) * innerHeight * .55 * exE; });
       if (Math.abs(objetivo - pv) < .0005) pv = objetivo;
       incX += ((objX + giroX) - incX) * (1 - Math.exp(-dt * .006));
       incY += ((objY + giroY) - incY) * (1 - Math.exp(-dt * .006));
@@ -508,14 +555,14 @@ if (hayGsap){
       for (const c of capas){
         const z = -(c.i - pv) * d + c.z + c.extra;
         const e = -z / d;
-        let o = e < -.42 ? 0 : e < 0 ? 1 + e / .42 : e < .3 ? 1 : e < 1.15 ? 1 - (e - .3) / .85 * .9 : e < 2 ? .1 * (2 - e) / .85 : 0;
+        let o = e < -.42 ? 0 : e < 0 ? 1 + e / .42 : e < .3 ? 1 : e < 1 ? 1 - (e - .3) / .7 * .95 : e < 1.6 ? .05 * (1.6 - e) / .6 : 0;
         if (z > PERSP - 80) o = 0;
         o = Math.max(0, Math.min(1, o)) * c.f;
         const st = c.el.style;
         st.opacity = o.toFixed(3);
         st.visibility = o < .02 ? 'hidden' : 'visible';
         st.pointerEvents = o > .6 ? 'auto' : 'none';
-        st.transform = 'translate3d(0,0,' + z.toFixed(1) + 'px)' + (c.r ? ' rotate(' + c.r + 'deg)' : '');
+        st.transform = 'translate3d(' + (c.ox || 0).toFixed(1) + 'px,' + (c.oy || 0).toFixed(1) + 'px,' + z.toFixed(1) + 'px)' + (c.r ? ' rotate(' + c.r + 'deg)' : '');
       }
       const t = ahora / 1000;
       for (const m of motas){
@@ -529,7 +576,7 @@ if (hayGsap){
         m.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotate(' + m.rot.toFixed(1) + 'deg) rotateX(' + (Math.sin(t * 1.7 + m.ph) * 60).toFixed(1) + 'deg) scale(' + m.s + ')';
       }
       const w = (u => u * u * (3 - 2 * u))(Math.max(0, Math.min(1, 1 - Math.abs(pv - 2) * 1.6)));
-      escenario.style.backgroundColor = mezcla(w);
+      escenario.style.setProperty('--oscuro', w.toFixed(3));
       const activo = r.top <= 0 && r.bottom >= innerHeight;
       const os = activo ? w > .55 : null;
       if (os !== oscuroAntes){ if (os !== null) oscuro(os); oscuroAntes = os; }
@@ -539,27 +586,23 @@ if (hayGsap){
         palabras.forEach((wd, k) => { const a2 = k / N - .1, b2 = k / N + .05; wd.style.opacity = (.15 + .85 * Math.max(0, Math.min(1, (tt - a2) / (b2 - a2)))).toFixed(3); });
       }
       if (!petalosCuenta && pv > 1.75){ petalosCuenta = true; for (let k = 0; k < 5; k++) setTimeout(() => petalos(R(.15, .85) * innerWidth, innerHeight * R(.12, .3), 5, .7), k * 240); }
-      $('#viaje-pista').style.opacity = Math.max(0, 1 - pv / .3) * (abierto ? 1 : 0);
-      if (cToca) cToca.f = pv < .5 && llegoCollage ? 1 : 0;
+      $('#viaje-pista').style.opacity = Math.max(0, 1 - svActual / .2) * (abierto && llegoCollage ? 1 : 0);
+      if (cToca) cToca.f = pv < .4 && llegada > .97 ? 1 : 0;
       rafViaje = requestAnimationFrame(marco);
     }
     let rafViaje = requestAnimationFrame(marco);
 
     // al abrir el sobre, el collage llega desde el fondo pieza a pieza y se escribe la fecha
     const tituloCollage = escribe($('#nombres'), 1.6);
-    const fechaEscrita = escribe($('#fecha-script'), 1.1);
-    let llegoCollage = false;
-    piezasCollage.forEach(c => { if (c){ c.f = 0; c.extra = -1500; } });
+    const fechaEscrita = escribe($('#fecha-script'), 1.1, false);
+    let llegoCollage = false, fechaHecha = false;
+    const cPareja = piezasCollage.find(c => c && c.el.classList.contains('pareja'));
+    const primeras = [cTitulo, cPareja, cFecha].filter(Boolean);
+    primeras.forEach(c => { c.f = 0; c.extra = -1500; });
     if (cToca) cToca.f = 0;
     alAbrir = () => {
-      const orden = ['mapa','cinta','paseo','postal','casa','girasoles','tostada','piano','avion','bola','girasol','pelota','pesa','cafe','escultura'];
-      const lista = piezasCollage.filter(Boolean).slice().sort((x, y) => {
-        const rank = c => c === cTitulo ? -2 : c.el.classList.contains('pareja') ? -1 : c === cFecha ? 99 : c.el.classList.contains('reproductor') ? 98 : (orden.indexOf(c.el.dataset.nota) + 1 || 50);
-        return rank(x) - rank(y);
-      });
-      gsap.to(lista, { extra: 0, f: 1, duration: 1.5, stagger: .11, ease: 'power3.out', onComplete: () => { llegoCollage = true; } });
-      gsap.delayedCall(.2, () => tituloCollage.play(0));
-      gsap.delayedCall(.11 * lista.length + .6, () => fechaEscrita.play(0));
+      gsap.to(primeras, { extra: 0, f: 1, duration: 1.6, stagger: .18, ease: 'power3.out', onComplete: () => { llegoCollage = true; } });
+      gsap.delayedCall(.25, () => tituloCollage.play(0));
     };
     if (abierto && !$('#sobre')) alAbrir();
 
@@ -572,6 +615,17 @@ if (hayGsap){
         endTrigger: despues && despues.classList.contains('marca') ? despues : sec, end: despues && despues.classList.contains('marca') ? 'top 40px' : 'bottom 40px',
         refreshPriority: -1, onToggle: self => oscuro(self.isActive) });
     });
+
+    /* barrido curvo al entrar en «Qué ponerse» */
+    const curva = $('.curva');
+    if (curva) gsap.fromTo(curva, { scaleY: 1 }, { scaleY: 0, ease: 'none',
+      scrollTrigger: { trigger: $('#vestir').previousElementSibling, start: 'top bottom', end: 'top 25%', scrub: true, refreshPriority: -1 } });
+    /* el antes y ahora se mueve solo una vez para que se vea que se puede arrastrar */
+    if (comparar) ScrollTrigger.create({ trigger: comparar, start: 'top 70%', once: true, onEnter: () => {
+      const o = { v: 50 };
+      gsap.timeline().to(o, { v: 24, duration: .9, ease: 'power2.inOut' }).to(o, { v: 76, duration: 1.1, ease: 'power2.inOut' }).to(o, { v: 50, duration: .8, ease: 'power2.inOut' })
+        .eventCallback('onUpdate', () => { comparar.style.setProperty('--pos', o.v.toFixed(1) + '%'); rango.value = Math.round(o.v); });
+    } });
 
     /* secciones que tapan a la anterior (pila de abajo) */
     const pilas = [];
