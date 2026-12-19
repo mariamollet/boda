@@ -43,14 +43,17 @@ def css_letras() -> str:
 # ---------- imágenes de adorno ----------
 # nombre en el CSS -> (archivo en decor/, ancho máximo, calidad)
 DECOR = {
-    "forro": ("forro.jpg", 720, 72),
+    "forro": ("forro-besler.jpg", 600, 66),
     "papel": ("papel.jpg", 900, 70),
-    "lacre": ("lacre.png", 420, 86),
-    "seco": ("girasol-seco.png", 520, 84),
-    "cabeza": ("girasol-cabeza.png", 220, 82),
-    "grabado": ("grabado.png", 520, 86),
-    "grabado-flor": ("grabado-flor.png", 360, 86),
-    "petalo": ("petalo.png", 90, 82),
+    "lacre": ("lacre.png", 360, 84),
+    "seco": ("girasol-seco.png", 400, 80),
+    "cabeza": ("girasol-cabeza.png", 150, 80),
+    "grabado": ("grabado.png", 440, 72),
+    "grabado-flor": ("grabado-flor.png", 260, 76),
+    "grabado-claro": ("grabado-claro.png", 380, 70),
+    "petalo": ("petalo.png", 70, 82),
+    "petalo-2": ("petalo-2.png", 70, 82),
+    "petalo-3": ("petalo-3.png", 70, 82),
 }
 
 

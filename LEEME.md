@@ -1,56 +1,74 @@
 # Web de la boda de Maria y Pablo: qué tenéis que poner
 
-Todo está en `index.html`. Donde falta un dato, la web lo marca con un subrayado amarillo
-(«Hora por decidir», «Nombre del lugar»…). Donde falta una imagen, se ve un hueco con el nombre del archivo.
+La web es **un solo archivo, `index.html`**, que funciona sin internet: lleva dentro las letras, las animaciones
+y los adornos. Solo lee de fuera vuestras fotos (`img/`) y la canción (`audio/`).
+
+Donde falta un dato, la web lo marca con un subrayado dorado («--:--», «Nombre del lugar»…). Donde falta una
+imagen, se ve un hueco con el nombre del archivo que tenéis que poner.
+
+## Cómo se cambia
+
+Los textos y el diseño están en `src/` (más fácil de leer). Después de cambiar algo, se rehace `index.html` con:
+
+```
+python build.py
+```
+
+(desde esta carpeta; necesita Python con Pillow, `pip install pillow`). Si solo cambiáis fotos o la canción, no
+hace falta: basta con guardar el archivo con su nombre en `img/` o `audio/`.
+
+- **Datos** (fecha y hora, lugar, IBAN, confirmaciones, WhatsApp): arriba del todo de `src/app.js`, objeto `BODA`.
+- **Las notas de cada objeto del collage** (lo que sale al tocarlo): `src/app.js`, objeto `NOTAS`.
+- **El resto de textos** (horario, autobús, qué ponerse, dudas, historia): `src/index.html`, buscad `pendiente`.
+
+## El enlace personal de cada invitado
+
+El sobre dice «Para» y el nombre que va en el enlace:
+
+```
+https://vuestra-web/?para=Lucía y Jorge
+```
+
+(WhatsApp lo convierte solo en `?para=Luc%C3%ADa%20y%20Jorge`). Sin `?para=`, pone «nuestra familia y amigos».
 
 ## 1. Imágenes (carpeta `img/`)
 
-Basta con guardar cada archivo con este nombre exacto: la web lo coge sola.
+**Collage (PNG recortados, sin fondo).** Las posiciones están medidas sobre vuestro save the date, así que si
+exportáis cada objeto recortado, cae en su sitio. Entran en este orden al bajar:
 
-**Collage (PNG recortados, sin fondo, los mismos del save the date):**
+| Archivo | Qué es |
+|---|---|
+| `pareja.png` | Vosotros dos, sin fondo (está desde el principio) |
+| `mapa.png` | El mapa de Barcelona con su título |
+| `cinta.png` | La cinta dorada vertical |
+| `paseo.png` | La farola y el paseo junto al mar |
+| `postal.png` | La postal de Sri Lanka |
+| `casa.png` | La casa con los cipreses y la guirnalda de luces |
+| `girasoles-1.png` | El ramo de girasoles de la izquierda |
+| `tostada.png` | La tostada con aguacate y huevo |
+| `piano.png` | El piano |
+| `avion.png` | El avión (también cruza la sección «Nuestra historia») |
+| `bola-mundo.png` | La bola del mundo |
+| `girasoles-2.png` | El girasol grande de la derecha |
+| `pelota.png`, `pesa.png` | La pelota y la pesa |
+| `cafe.png` | El saco de café |
+| `escultura.png` | La escultura blanca |
 
-| Archivo | Qué es | Cuándo entra al bajar |
-|---|---|---|
-| `pareja.png` | Vosotros dos, sin fondo | Está desde el principio |
-| `mapa.png` | Mapa de Barcelona 2022 | 1.º |
-| `avioneta.png` | Avioneta con la cinta (también cruza la sección «Nuestra historia») | 2.º |
-| `puerta.png` | La puerta de ladrillo con la reja | 3.º |
-| `paseo.png` | Farola y paseo marítimo | 4.º |
-| `girasoles-1.png` | Ramo de girasoles de la izquierda | 5.º |
-| `piano.png` | Piano | 6.º |
-| `bola-mundo.png` | Bola del mundo | 7.º |
-| `girasoles-2.png` | Girasol grande de la derecha | 8.º |
-| `tostada.png` | Tostada con aguacate y huevo | 9.º |
-| `cafe.png` | Saco de café | 10.º |
-| `postal.png` | Postal / sello | 11.º |
+El reproductor de «Friday I'm in Love» ya está hecho en la web (y su botón pone la canción). Al final se escribe
+«30 de octubre / 2027». Si alguna pieza queda descolocada, se mueve con `--x`, `--y` (posición) y `--w` (ancho)
+en su línea de `src/index.html`.
 
-Después entra el reproductor de «Friday I'm in Love» y, al final, la fecha escrita.
-Si alguna pieza queda mal colocada con vuestra imagen real, se mueve cambiando `--x`, `--y` (posición)
-y `--w` (ancho) de esa línea en `index.html`.
-
-**Fotos (JPG, mejor en vertical 4:5 y de menos de 400 KB):**
-`historia-1.jpg` … `historia-4.jpg` (vuestra historia), `lugar.jpg` (el sitio, en horizontal 4:3)
-y `compartir.jpg` (1200 × 630, la imagen que sale al mandar el enlace por WhatsApp).
+**Fotos (JPG, de menos de 400 KB):** `historia-1.jpg` … `historia-4.jpg` (vertical, 4:5), `lugar.jpg` (vertical,
+3:4: crece hasta ocupar la pantalla) y `compartir.jpg` (1200 × 630, la que sale al mandar el enlace por WhatsApp).
 
 ## 2. La canción
 
-Guardad el mp3 como `audio/cancion.mp3`. Empieza a sonar cuando el invitado toca el lacre
-(los móviles no dejan que suene antes) y se para con el botón redondo de abajo a la derecha.
-Ojo: poner una canción comercial en una web pública es, en rigor, comunicarla sin licencia. Para
-una web privada de boda es habitual, pero si preferís no arriesgar, usad una versión instrumental
-con licencia libre.
+Guardad el mp3 como `audio/cancion.mp3`. Empieza a sonar cuando el invitado toca el lacre (los móviles no dejan
+que suene antes) y se para con el botón redondo de abajo a la derecha o con el del reproductor del collage.
+Ojo: poner una canción comercial en una web pública es, en rigor, comunicarla sin licencia. Para una web privada
+de boda es habitual, pero si preferís no arriesgar, usad una versión instrumental con licencia libre.
 
-## 3. Datos (arriba del todo del `<script>`, objeto `BODA`)
-
-- `fecha`: hora de la ceremonia (ahora 12:00, por decidir). Mueve la cuenta atrás.
-- `lugar`: nombre y dirección. Sirve para el botón del mapa y el del calendario.
-- `iban`: número de cuenta.
-- `urlConfirmaciones`: ver punto 4.
-
-El resto de textos (horarios, autobús, dress code, dudas, vuestra historia) se cambian
-directamente en el HTML: buscad la clase `pendiente`.
-
-## 4. Confirmaciones de asistencia en un Google Sheets (gratis)
+## 3. Confirmaciones de asistencia en un Google Sheets (gratis)
 
 1. Cread una hoja de cálculo nueva en Google Sheets.
 2. Extensiones → Apps Script, borrad lo que haya y pegad:
@@ -66,25 +84,27 @@ function doPost(e) {
 }
 ```
 
-3. Implementar → Nueva implementación → tipo «Aplicación web». Ejecutar como: vosotros.
-   Quién tiene acceso: cualquier usuario. Copiad la URL que termina en `/exec`.
-4. Pegadla en `urlConfirmaciones`.
-5. **Antes de mandar el enlace a nadie**, confirmad vosotros con un nombre de prueba desde el móvil y
-   comprobad que aparece la fila en la hoja. Repetidlo cada vez que cambiéis el formulario o el script.
+3. Implementar → Nueva implementación → tipo «Aplicación web». Ejecutar como: vosotros. Quién tiene acceso:
+   cualquier usuario. Copiad la URL que termina en `/exec`.
+4. Pegadla en `urlConfirmaciones` (en `src/app.js`) y haced `python build.py`.
+5. **Antes de mandar el enlace a nadie**, confirmad vosotros con un nombre de prueba desde el móvil y comprobad
+   que aparece la fila en la hoja. Repetidlo cada vez que cambiéis el formulario o el script.
 6. Poned también un número en `whatsapp` (con prefijo, p. ej. `34600000000`).
 
-La web solo da las gracias al invitado si la hoja contesta «ok». Si la conexión falla, el invitado ve
-un aviso y un botón para mandaros la respuesta por WhatsApp, así que ninguna confirmación se pierde
-en silencio. Mientras `urlConfirmaciones` esté vacío, el formulario funciona en modo prueba y lo dice.
+La web solo da las gracias si la hoja contesta «ok». Si falla, el invitado ve un aviso y un enlace para mandaros
+la respuesta por WhatsApp, así que ninguna confirmación se pierde en silencio. Con `urlConfirmaciones` vacío, el
+formulario funciona en modo prueba y lo dice.
 
-## 5. Publicarla
+## 4. Publicarla
 
-Opciones gratis con HTTPS: GitHub Pages, Cloudflare Pages o Netlify (arrastrar la carpeta `boda`).
-Con dominio propio (por ejemplo `mariaypablo.com`, unos 10–15 € al año). Si el repositorio es
-público, el número de cuenta queda a la vista de cualquiera que lo busque: valoradlo.
+Gratis y con HTTPS: GitHub Pages, Cloudflare Pages o Netlify (arrastrar la carpeta `boda` entera, con `img/` y
+`audio/`). Con dominio propio (por ejemplo `mariaypablo.com`, unos 10–15 € al año). Si el repositorio es público,
+el número de cuenta queda a la vista de cualquiera: valoradlo.
 
-## 6. Probarla en vuestro ordenador
+## 5. Probarla en el ordenador
 
-Abrir `index.html` con doble clic funciona. Para ver la canción y las imágenes igual que en el
-móvil, mejor desde un servidor local: en esta carpeta, `python -m http.server 8000` y abrir
-`http://localhost:8000`.
+Abrir `index.html` con doble clic funciona. Para que carguen igual las fotos y la canción, mejor desde un servidor
+local: en esta carpeta, `python -m http.server 8000` y abrir `http://localhost:8000`. En el móvil se ve mejor que
+en el ordenador: está pensada para el móvil.
+
+Si el móvil tiene activado «Reducir movimiento», la web se ve entera pero sin los viajes (es a propósito).

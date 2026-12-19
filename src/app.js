@@ -18,17 +18,21 @@ const BODA = {
 const P = t => '<p><span class="pendiente">' + t + '</span></p>';
 const NOTAS = {
   pareja:    { sub: 'Maria & Pablo', titulo: 'Nosotros', texto: P('Unas palabras sobre vosotros dos.') },
-  mapa:      { sub: 'Barcelona · 2022', titulo: 'El mapa', texto: P('Qué pasó en Barcelona en 2022.') },
-  avioneta:  { sub: '', titulo: 'La avioneta', texto: P('Qué significa la avioneta para vosotros.') },
-  postal:    { sub: '', titulo: 'La postal', texto: P('De dónde es la postal y por qué está aquí.') },
+  mapa:      { sub: 'Barcelona', titulo: 'El mapa', texto: P('Qué pasó en Barcelona y en qué año.') },
+  cinta:     { sub: '', titulo: 'La cinta', texto: P('Qué significa la cinta dorada.') },
   paseo:     { sub: '', titulo: 'El paseo', texto: P('Qué paseo es y qué recuerdo guarda.') },
-  puerta:    { sub: '', titulo: 'La puerta', texto: P('De qué casa es esta puerta.') },
+  postal:    { sub: 'Sri Lanka', titulo: 'La postal', texto: P('Qué pasó en Sri Lanka.') },
+  casa:      { sub: '', titulo: 'La casa', texto: P('Qué casa es y por qué está aquí.') },
   girasoles: { sub: '', titulo: 'Los girasoles', texto: P('Por qué los girasoles.') },
-  girasol:   { sub: '', titulo: 'El girasol', texto: P('Por qué los girasoles.') },
-  bola:      { sub: '', titulo: 'La bola del mundo', texto: P('Los viajes que habéis hecho o los que queréis hacer.') },
-  piano:     { sub: '', titulo: 'El piano', texto: P('Quién toca el piano y qué toca.') },
   tostada:   { sub: '', titulo: 'La tostada', texto: P('El desayuno de los domingos, o lo que sea para vosotros.') },
-  cafe:      { sub: '', titulo: 'El café', texto: P('Qué significa el café para vosotros.') }
+  piano:     { sub: '', titulo: 'El piano', texto: P('Quién toca el piano y qué toca.') },
+  avion:     { sub: '', titulo: 'El avión', texto: P('El viaje que recordáis.') },
+  bola:      { sub: '', titulo: 'La bola del mundo', texto: P('Los viajes que habéis hecho o los que queréis hacer.') },
+  girasol:   { sub: '', titulo: 'El girasol', texto: P('Por qué los girasoles.') },
+  pelota:    { sub: '', titulo: 'La pelota', texto: P('Qué significa la pelota.') },
+  pesa:      { sub: '', titulo: 'La pesa', texto: P('Qué significa la pesa.') },
+  cafe:      { sub: '', titulo: 'El café', texto: P('Qué significa el café para vosotros.') },
+  escultura: { sub: '', titulo: 'La escultura', texto: P('De dónde es la escultura.') }
 };
 
 /* =========================================================
@@ -94,7 +98,7 @@ const R = (a,b) => a + Math.random()*(b-a);
 function petalos(x, y, n = 12, fuerza = 1){
   if (!mueve()) return;
   for (let i = 0; i < n; i++){
-    const p = document.createElement('i'); p.className = 'petalo'; lluvia.appendChild(p);
+    const p = document.createElement('i'); p.className = 'petalo p' + (1 + (i % 3)); lluvia.appendChild(p);
     const ang = R(-170, -10) * Math.PI / 180, d = R(50, 160) * fuerza;
     gsap.set(p, { x, y, rotation: R(0,360), scale: R(.6,1.15), transformPerspective: 400 });
     gsap.timeline({ onComplete: () => p.remove() })
@@ -227,11 +231,11 @@ $('#btn-ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ic
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
     const g = ctx.createLinearGradient(0, 0, w, h);
-    [[0,'#a98236'],[.28,'#e6cd8c'],[.46,'#c29c4e'],[.64,'#f0dfaa'],[.82,'#b8913f'],[1,'#9c772f']].forEach(([o,c]) => g.addColorStop(o, c));
+    [[0,'#59624b'],[.35,'#66705a'],[.65,'#5d6650'],[1,'#525a45']].forEach(([o,c]) => g.addColorStop(o, c));
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < w*h/40; i++){ ctx.fillStyle = Math.random() < .5 ? 'rgba(255,246,220,' + Math.random()*.16 + ')' : 'rgba(80,55,18,' + Math.random()*.12 + ')'; ctx.fillRect(Math.random()*w, Math.random()*h, 1.3, 1.3); }
-    ctx.strokeStyle = 'rgba(90,62,22,.45)'; ctx.lineWidth = 1; ctx.strokeRect(10.5, 10.5, w - 21, h - 21);
-    ctx.fillStyle = 'rgba(62,42,26,.8)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = 0; i < w*h/40; i++){ ctx.fillStyle = Math.random() < .5 ? 'rgba(255,250,236,' + Math.random()*.09 + ')' : 'rgba(30,26,18,' + Math.random()*.1 + ')'; ctx.fillRect(Math.random()*w, Math.random()*h, 1.3, 1.3); }
+    ctx.strokeStyle = 'rgba(239,232,218,.55)'; ctx.lineWidth = 1; ctx.strokeRect(10.5, 10.5, w - 21, h - 21); ctx.strokeRect(14.5, 14.5, w - 29, h - 29);
+    ctx.fillStyle = 'rgba(244,239,228,.92)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '400 ' + Math.round(w*.11) + 'px "Great Vibes"'; ctx.fillText('Rasca aquí', w/2, h/2 - 6);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
     ctx.font = '400 11px Cinzel'; ctx.fillText('CON EL DEDO', w/2, h/2 + w*.11);
@@ -390,7 +394,7 @@ if (hayGsap){
 
     /* ---------- 1. COLLAGE ---------- */
     const lienzo = $('#lienzo');
-    const orden = ['mapa','avioneta','puerta','paseo','girasoles','piano','bola','girasol','tostada','cafe','postal'];
+    const orden = ['mapa','cinta','paseo','postal','casa','girasoles','tostada','piano','avion','bola','girasol','pelota','pesa','cafe','escultura'];
     const piezas = $$('#lienzo .pieza[data-from]').sort((a, b) => {
       const ia = orden.indexOf(a.dataset.nota), ib = orden.indexOf(b.dataset.nota);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
@@ -410,7 +414,7 @@ if (hayGsap){
       .to('#collage-pista', { opacity: 0, duration: .3 }, 0);
     piezas.forEach((p, i) => {
       const d = desde[p.dataset.from] || desde.abajo;
-      tl.from(p, { x: () => d().x || 0, y: () => d().y || 0, rotation: () => d().rotation, scale: 1.5, opacity: 0, duration: 1 }, .45 + i * .42);
+      tl.from(p, { x: () => d().x || 0, y: () => d().y || 0, rotation: () => d().rotation, scale: 1.5, opacity: 0, duration: 1 }, .45 + i * .34);
     });
     const tFecha = tl.duration() + .1;
     tl.to(fechaEscrita, { progress: 1, duration: 1.1, ease: 'none' }, tFecha)
@@ -453,7 +457,7 @@ if (hayGsap){
         pilas.push(capa);
         gsap.timeline({ scrollTrigger: { trigger: marca, start: 'top bottom', end: 'top top', scrub: true } })
           .to(capa.querySelector('.capa-dentro'), { scale: .9, yPercent: 2, ease: 'none' }, 0)
-          .to(capa.querySelector('.capa-sombra'), { opacity: .32, ease: 'none' }, 0);
+          .to(capa.querySelector('.capa-sombra'), { opacity: .2, ease: 'none' }, 0);
       });
     });
     const fijaPilas = () => pilas.forEach(c => { c.style.position = 'sticky'; c.style.top = Math.min(0, innerHeight - c.offsetHeight) + 'px'; });

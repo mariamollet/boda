@@ -1,9 +1,28 @@
-# Imágenes de adorno (licencia libre)
+# De dónde sale cada cosa de la web
 
-- forro.jpg: "Gc4 helianthus annuus", lámina botánica antigua. Dominio público. Wikimedia Commons:
-  https://commons.wikimedia.org/wiki/File:Gc4_helianthus_annuus.jpg
-- girasol.png y girasol-flor.png: "Sunflower clipart, vintage botanical illustration". CC0, rawpixel:
-  https://www.rawpixel.com/ (openverse:115bc97f-8ceb-4d81-bef3-4866b5d5ddc5). Recortado el fondo.
-- girasol-grabado.png: "Sunflower vintage illustration". CC0, rawpixel (openverse:df9dfd57-5763-4962-859f-8f81df53161c). Pasado a dorado.
-- Letras en fonts/: Great Vibes, Cinzel y Cormorant Garamond, SIL Open Font License (Google Fonts).
-- GSAP 3.13 (ScrollTrigger, MotionPath, SplitText), licencia Standard No Charge de GSAP, gratis.
+## Imágenes de adorno (carpeta decor/, originales en decor/originales/)
+
+| Archivo en la web | Original | Autor | Licencia | Página |
+|---|---|---|---|---|
+| `grabado.png`, `grabado-flor.png`, `girasol-cabeza.png`, `forro-besler.jpg` (pasados a dorado con `preparar.py`) | Flos Solis maior, Hortus Eystettensis, 1640 | Basilius Besler | Dominio público | https://commons.wikimedia.org/wiki/File:Hortus_Eystettensis,_1640_(BHL_45339_222)_-_Classis_Aestiva_70.jpg |
+| `girasol-seco.png` (recortado) | Girasol seco sobre fondo crema | Alex He | Licencia de Unsplash (uso libre, también comercial, sin atribución obligatoria) | https://unsplash.com/photos/gufPT5aPSvM |
+| `petalo.png`, `petalo-2.png`, `petalo-3.png` (recortados) | Pétalos secos sobre blanco | Irene Ästhetik | Licencia de Pexels (uso libre) | https://www.pexels.com/photo/close-up-of-dried-linear-petals-on-white-36010961/ |
+| `papel.jpg` (aclarado) | Papel de fibra hecho a mano | zyj850106 | Licencia de contenido de Pixabay (uso libre) | https://pixabay.com/photos/paper-specialty-paper-handmade-paper-803865/ |
+| `lacre.png` | Ver la nota de abajo | | | |
+
+Sin usar (de la primera versión, se pueden borrar): `forro.jpg` (lámina antigua de girasoles, dominio público,
+https://commons.wikimedia.org/wiki/File:Gc4_helianthus_annuus.jpg), `girasol.png`, `girasol-flor.png` y
+`girasol-grabado.png` (rawpixel, CC0).
+
+## Letras
+
+Great Vibes, Cinzel y Cormorant Garamond (Google Fonts), licencia SIL Open Font License. Van metidas dentro de
+`index.html` (solo el juego latin) para que se vean sin internet.
+
+## Código
+
+- GSAP 3.13 con ScrollTrigger, SplitText y MotionPathPlugin (carpeta `lib/`), licencia «Standard No Charge» de
+  GSAP: gratis, también para uso comercial, desde el 30/04/2025.
+- El resto del código (`src/`) está escrito para esta web. Las ideas (sobre que se abre, cartas que se reparten,
+  carrusel guiado por el scroll, texto que entra palabra a palabra desde el desenfoque, título que se escribe con
+  una máscara) son técnicas habituales de GSAP; no se ha copiado código de los repositorios estudiados.
