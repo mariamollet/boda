@@ -186,7 +186,6 @@ html:not(.mov) .velo,html:not(.mov) .toca{display:none}
 .palabra{display:inline-block}
 
 /* cuenta atrás */
-html.mov .cuenta{margin-top:-70svh}
 .cuenta{min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;touch-action:manipulation}
 .cuenta-num{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:620px;margin:0 auto;text-align:center}
 .cuenta-num div{display:flex;flex-direction:column;align-items:center}
@@ -211,18 +210,6 @@ html.mov .cuenta{margin-top:-70svh}
 .polaroid .cinta{position:absolute;top:-11px;left:50%;width:76px;height:24px;transform:translateX(-50%) rotate(-4deg);background:rgba(214,208,190,.78);z-index:2;mix-blend-mode:multiply}
 .capitulo-texto{margin:1rem 0 0;font-size:1.05rem}
 .hilo,.avion,.mesa-pista{display:none}
-html.mov .historia{padding:0;height:100svh}
-html.mov .historia > .dentro{height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 76px) 14px calc(env(safe-area-inset-bottom) + 18px)}
-html.mov .historia .titulo{margin-bottom:10px}
-html.mov .mesa{display:block;flex:1;width:100%;max-width:520px}
-html.mov .polaroid{position:absolute;width:min(45%,calc((100svh - 260px) / 2 * .74));left:var(--px);top:var(--py)}
-html.mov .polaroid-pie .script{font-size:clamp(1.1rem,5vw,1.5rem)}
-html.mov .capitulo-texto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-html.mov .hilo{display:block;position:absolute;inset:0;pointer-events:none;color:var(--oro);z-index:0}
-html.mov .hilo svg{width:100%;height:100%;overflow:visible}
-html.mov .avion.vacio{display:none}
-html.mov .avion{display:block;position:absolute;left:0;top:0;width:76px;z-index:6;pointer-events:none}
-html.mov .mesa-pista{display:block;text-align:center;font-style:italic;color:var(--tinta-2);margin:6px 0 0;opacity:0}
 
 /* el día: carrusel horizontal */
 .dia{overflow:hidden;background:var(--papel-2) var(--lino)}
@@ -235,10 +222,6 @@ html.mov .mesa-pista{display:block;text-align:center;font-style:italic;color:var
 .momento p{margin:0}
 .momento .adorno-flor{position:absolute;right:14px;bottom:14px;width:64px;height:84px;opacity:.5}
 .suelo{display:none}
-html.mov .dia{height:100svh;padding:calc(env(safe-area-inset-top) + 80px) 0 0;display:flex;flex-direction:column}
-html.mov .dia .titulo{margin-bottom:22px}
-html.mov .carril{overflow:visible;scroll-snap-type:none;margin:0;padding:4px 0 0 calc((100vw - min(76vw,360px)) / 2);gap:7vw;will-change:transform}
-html.mov .suelo{display:block;position:relative;margin:auto 0 calc(env(safe-area-inset-bottom) + 26px);height:60px}
 .suelo-linea{position:absolute;left:var(--margen);right:var(--margen);bottom:0;height:1px;background:var(--linea)}
 .rueda{position:absolute;left:var(--margen);bottom:1px;width:58px;height:58px;border-radius:50%;background:var(--img-cabeza) center/cover no-repeat}
 
@@ -348,7 +331,6 @@ input:focus,textarea:focus{outline:none;border-bottom-color:var(--oro);backgroun
 /* palabra fantasma */
 .fantasma{position:absolute;left:50%;top:50%;z-index:0;margin:0;pointer-events:none;user-select:none;white-space:nowrap;
   font:400 clamp(120px,40vw,420px)/1 var(--f-caps);letter-spacing:-.04em;color:rgba(239,232,218,.055);transform:translate(-50%,-50%)}
-html.mov .fantasma{transform:none;left:-6vw;top:62%}
 /* manifiesto */
 .manifiesto{background:var(--fondo) var(--lino);padding-top:clamp(110px,22vw,200px);padding-bottom:clamp(110px,22vw,200px);z-index:2}
 .manifiesto .caps{display:block;color:var(--oro);margin-bottom:1.4rem}
@@ -379,6 +361,48 @@ html.mov .lectura .pal{opacity:.15}
 .titulo .caps::before{content:"";display:block;width:32px;height:1px;background:currentColor;opacity:.5;margin:0 auto .8rem}
 @media (hover:hover){.menu a span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease)}.menu a:hover span{background-size:100% 1px}}
 @media (prefers-reduced-motion:reduce){.cinta-pista{animation:none}.opcion .check{transition:none}}
+
+/* =========================================================
+   EL VIAJE EN PROFUNDIDAD (solo con movimiento)
+   ========================================================= */
+.viaje-pista,.motas{display:none}
+html.mov .viaje{position:relative}
+html.mov .escenario{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 46%;background-color:var(--fondo);background-image:var(--lino);touch-action:pan-y}
+html.mov .mundo{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+html.mov .viaje .estacion{position:absolute;inset:0;margin:0;padding:0;min-height:0;height:100%;background:none;overflow:visible;transform-style:preserve-3d;pointer-events:none;box-shadow:none}
+html.mov .viaje .estacion [data-capa],html.mov .viaje .pieza{will-change:transform,opacity}
+html.mov .viaje .estacion a,html.mov .viaje .estacion button,html.mov .viaje .pieza{pointer-events:auto}
+/* collage */
+html.mov .collage-fijo{position:absolute;inset:0;min-height:0}
+html.mov .velo,html.mov .collage-pista{display:none}
+/* invitación */
+html.mov .manifiesto{display:flex;align-items:center}
+html.mov .manifiesto .dentro{width:100%;padding:0 var(--margen)}
+/* cuenta atrás: el fondo lo pone el escenario */
+html.mov .cuenta{display:flex;align-items:center;justify-content:center;color:var(--papel)}
+html.mov .cuenta .capa-dentro{width:100%}
+html.mov .cuenta .dentro{padding:0 var(--margen)}
+html.mov .fantasma{transform:none;left:-8vw;top:30%}
+html.mov .cuenta .adorno{right:-20vw;bottom:-6svh}
+/* historia: las polaroids colgadas a distintas distancias */
+html.mov .historia > .dentro{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 76px) 14px calc(env(safe-area-inset-bottom) + 18px)}
+html.mov .historia .titulo{margin-bottom:10px}
+html.mov .mesa{display:block;flex:1;width:100%;max-width:520px;margin:0 auto;position:relative}
+html.mov .mesa article{position:absolute;width:min(45%,calc((100svh - 260px) / 2 * .74));left:var(--px);top:var(--py)}
+html.mov .polaroid{position:relative;width:100%}
+html.mov .polaroid-pie .script{font-size:clamp(1.1rem,5vw,1.5rem)}
+html.mov .capitulo-texto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.mov .hilo,html.mov .avion{display:none}
+html.mov .mesa-pista{display:block;text-align:center;font-style:italic;color:var(--tinta-2);margin:6px 0 0}
+/* el día: cada momento es una capa */
+html.mov .dia .titulo{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 70px);margin:0}
+html.mov .carril{position:absolute;inset:0;display:block;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+html.mov .momento{position:absolute;left:50%;top:50%;width:min(76vw,340px);min-height:min(52svh,420px);margin:calc(min(52svh,420px) / -2 + 40px) 0 0 calc(min(76vw,340px) / -2)}
+html.mov .suelo{display:none}
+/* pétalos en el aire y la pista */
+html.mov .motas{display:block;position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.mota{left:50%;top:46%;width:12px;height:30px;margin:-15px 0 0 -6px;filter:none}
+html.mov .viaje-pista{display:block;position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 20px);text-align:center;font-style:italic;color:var(--tinta-2);font-size:.98rem;opacity:0;pointer-events:none;transition:opacity .4s}
 
 /* pétalos y lluvia de girasoles */
 .lluvia{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}

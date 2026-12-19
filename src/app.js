@@ -395,70 +395,185 @@ if (hayGsap){
         onComplete: () => { if (limpia){ el.style.webkitMaskImage = ''; el.style.maskImage = ''; } } });
     }
 
-    /* ---------- 1. COLLAGE ---------- */
-    const lienzo = $('#lienzo');
-    const orden = ['mapa','cinta','paseo','postal','casa','girasoles','tostada','piano','avion','bola','girasol','pelota','pesa','cafe','escultura'];
-    const piezas = $$('#lienzo .pieza[data-from]').sort((a, b) => {
-      const ia = orden.indexOf(a.dataset.nota), ib = orden.indexOf(b.dataset.nota);
-      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-    });
-    const desde = {
-      izq: () => ({ x: -vw() * .75, rotation: -24 }), der: () => ({ x: vw() * .75, rotation: 24 }),
-      arriba: () => ({ y: -vh() * .6, rotation: -10 }), abajo: () => ({ y: vh() * .6, rotation: 12 })
+    /* =========================================================
+       EL VIAJE EN PROFUNDIDAD
+       Un solo número, «p», dice dónde está el invitado en el viaje
+       (0 = collage, 1 = invitación, 2 = cuenta atrás, 3 = historia,
+       4 a 7 = los momentos del día). Cada capa calcula su profundidad,
+       su opacidad y su inclinación a partir de p en cada fotograma.
+       ========================================================= */
+    const viaje = $('#viaje'), escenario = $('#escenario'), mundo = $('#mundo');
+    const PERSP = 900, ULTIMO = 7, PMAX = ULTIMO + .38;
+    const D = () => Math.max(760, innerHeight * 1.1);             // distancia entre capas
+    viaje.style.height = (PMAX * 105 + 100) + 'svh';
+    const capas = [];
+    const pon = (el, i, z = 0) => {
+      if (!el) return null;
+      const c = { el, i, z, r: parseFloat(getComputedStyle(el).getPropertyValue('--r')) || 0, extra: 0, f: 1 };
+      capas.push(c);
+      for (let n = el.parentElement; n && n !== mundo; n = n.parentElement){ n.style.transformStyle = 'preserve-3d'; n.style.overflow = 'visible'; }
+      return c;
     };
+    // collage: cada pieza a su propia distancia (las de delante pasan antes)
+    const piezasCollage = [];
+    $$('#lienzo .pieza').forEach(el => {
+      const zi = parseFloat(el.style.getPropertyValue('--z')) || 8;
+      const z = el.classList.contains('pareja') ? 70 : el.classList.contains('reproductor') ? 190 : (zi - 9) * 30;
+      piezasCollage.push(pon(el, 0, z));
+    });
+    const cTitulo = pon($('.collage-titulo'), 0, 140), cFecha = pon($('#fecha-final'), 0, 210), cToca = pon($('#toca'), 0, 230);
+    piezasCollage.push(cTitulo, cFecha);
+    pon($('#invitacion .dentro'), 1, 0);
+    pon($('#cuenta .fantasma'), 2, -520); pon($('#cuenta .adorno'), 2, -280); pon($('#cuenta .dentro'), 2, 0);
+    pon($('#historia .titulo'), 3, 90);
+    $$('#mesa .polaroid').forEach((el, k) => pon(el, 3, [-150, 70, -40, 160][k] || 0));
+    pon($('#mesa-pista'), 3, 120);
+    pon($('#dia .titulo'), 4, 120);
+    $$('#carril .momento').forEach((el, k) => pon(el, 4 + k, 0));
+
+    // motas: pétalos secos suspendidos en el aire a lo largo de todo el viaje
+    const motas = [];
+    const capaMotas = $('#motas');
+    for (let k = 0; k < 30; k++){
+      const el = document.createElement('i'); el.className = 'petalo p' + (1 + k % 3) + ' mota'; capaMotas.appendChild(el);
+      motas.push({ el, i: R(-.3, PMAX), x: R(-.62, .62), y: R(-.55, .55), z: R(-300, 300), rot: R(0, 360), vr: R(-25, 25), ph: R(0, 6.28), w: R(.4, .9), px: 0, py: 0, vx: 0, vy: 0, s: R(.8, 1.5) });
+    }
+
+    // del scroll a p: se para un rato en cada capa para poder leerla
+    const mapa = sv => {
+      const i = Math.floor(sv), t = sv - i;
+      const g = t < .22 ? 0 : t > .78 ? 1 : (u => u * u * (3 - 2 * u))((t - .22) / .56);
+      return Math.min(PMAX, i + g);
+    };
+    let pv = 0, objetivo = 0;
+    const stViaje = ScrollTrigger.create({ trigger: viaje, start: 'top top', end: 'bottom bottom', onUpdate: self => { objetivo = mapa(self.progress * PMAX); } });
+
+    // inclinación: dedo o ratón, y giroscopio del móvil
+    let incX = 0, incY = 0, objX = 0, objY = 0, giroX = 0, giroY = 0, beta0 = null, tocando = false, punteroX = -999, punteroY = -999;
+    const alMover = (x, y) => { objY = (x / innerWidth - .5) * 12; objX = -(y / innerHeight - .5) * 8; punteroX = x; punteroY = y; };
+    const onPM = e => { if (e.pointerType === 'mouse' || tocando) alMover(e.clientX, e.clientY); };
+    const onPD = e => { tocando = true; alMover(e.clientX, e.clientY); empuja(e.clientX, e.clientY, 2.2); };
+    const onPU = () => { tocando = false; objX = 0; objY = 0; punteroX = punteroY = -999; };
+    const onTM = e => { const t = e.touches[0]; if (t) { alMover(t.clientX, t.clientY); empuja(t.clientX, t.clientY, 1); } };
+    const onGiro = e => {
+      if (e.gamma == null) return;
+      if (beta0 == null) beta0 = e.beta;
+      giroY = Math.max(-10, Math.min(10, e.gamma * .35));
+      giroX = Math.max(-8, Math.min(8, -(e.beta - beta0) * .3));
+    };
+    escenario.addEventListener('pointermove', onPM);
+    escenario.addEventListener('pointerdown', onPD);
+    addEventListener('pointerup', onPU); addEventListener('pointercancel', onPU);
+    escenario.addEventListener('touchmove', onTM, { passive: true });
+    addEventListener('deviceorientation', onGiro);
+
+    // tocar aparta los pétalos que hay cerca
+    function empuja(x, y, fuerza){
+      const cx = innerWidth / 2, cy = innerHeight * .46;
+      motas.forEach(m => {
+        const z = -(m.i - pv) * D() + m.z; if (z > PERSP - 60) return;
+        const sc = PERSP / (PERSP - z), sx = cx + (m.x * innerWidth + m.px) * sc, sy = cy + (m.y * innerHeight + m.py) * sc;
+        const dx = sx - x, dy = sy - y, dist = Math.hypot(dx, dy);
+        if (dist < 130){ const k = (1 - dist / 130) * 14 * fuerza / sc; m.vx += dx / (dist || 1) * k; m.vy += dy / (dist || 1) * k; m.vr += (Math.random() - .5) * 120 * fuerza; }
+      });
+    }
+
+    // fondo: el escenario se oscurece al llegar a la cuenta atrás
+    const claro = [243, 236, 223], oscuroRGB = [62, 42, 26];
+    const mezcla = w => 'rgb(' + claro.map((c, k) => Math.round(c + (oscuroRGB[k] - c) * w)).join(',') + ')';
+
+    // títulos que se escriben y texto que se ilumina, según p
+    const porEscribir = $$('#viaje [data-escribe]').filter(el => el.id !== 'nombres').map(el => ({ el, i: +(el.closest('.estacion').dataset.paso || 0), t: escribe(el), hecho: false }));
+    [['inicio', 0], ['invitacion', 1], ['cuenta', 2], ['historia', 3], ['dia', 4]].forEach(([id, i]) => { const e = $('#' + id); if (e) e.dataset.paso = i; });
+    porEscribir.forEach(o => { o.i = +(o.el.closest('.estacion').dataset.paso || 0); });
+    let palabras = [];
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      const lectura = $('#lectura'); if (!lectura) return;
+      const sp = new SplitText(lectura, { type: 'words', wordsClass: 'pal' }); partidos.push(sp); palabras = sp.words;
+    });
+    let petalosCuenta = false;
+
+    // el fotograma
+    let antes = performance.now(), ultimoMarco = 0, oscuroAntes = null;
+    function marco(ahora){
+      const dt = Math.min(50, ahora - antes); antes = ahora;
+      const r = viaje.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > innerHeight + 50){ rafViaje = requestAnimationFrame(marco); return; }
+      pv += (objetivo - pv) * (1 - Math.exp(-dt * .0065));
+      if (Math.abs(objetivo - pv) < .0005) pv = objetivo;
+      incX += ((objX + giroX) - incX) * (1 - Math.exp(-dt * .006));
+      incY += ((objY + giroY) - incY) * (1 - Math.exp(-dt * .006));
+      mundo.style.transform = 'rotateX(' + incX.toFixed(2) + 'deg) rotateY(' + incY.toFixed(2) + 'deg)';
+      const d = D();
+      for (const c of capas){
+        const z = -(c.i - pv) * d + c.z + c.extra;
+        const e = -z / d;
+        let o = e < -.42 ? 0 : e < 0 ? 1 + e / .42 : e < .3 ? 1 : e < 1.15 ? 1 - (e - .3) / .85 * .9 : e < 2 ? .1 * (2 - e) / .85 : 0;
+        if (z > PERSP - 80) o = 0;
+        o = Math.max(0, Math.min(1, o)) * c.f;
+        const st = c.el.style;
+        st.opacity = o.toFixed(3);
+        st.visibility = o < .02 ? 'hidden' : 'visible';
+        st.pointerEvents = o > .6 ? 'auto' : 'none';
+        st.transform = 'translate3d(0,0,' + z.toFixed(1) + 'px)' + (c.r ? ' rotate(' + c.r + 'deg)' : '');
+      }
+      const t = ahora / 1000;
+      for (const m of motas){
+        m.vx *= .93; m.vy *= .93; m.px += m.vx; m.py += m.vy; m.px *= .995; m.py *= .995;
+        const z = -(m.i - pv) * d + m.z, e = -z / d;
+        let o = e < -.4 ? 0 : e < 0 ? 1 + e / .4 : e < 2.2 ? 1 - e / 2.2 * .7 : 0;
+        if (z > PERSP - 60) o = 0;
+        const x = m.x * innerWidth + Math.sin(t * m.w + m.ph) * 22 + m.px, y = m.y * innerHeight + Math.cos(t * m.w * .8 + m.ph) * 16 + m.py;
+        m.rot += m.vr * dt / 1000; m.vr *= .995;
+        m.el.style.opacity = Math.max(0, o * .85).toFixed(3);
+        m.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotate(' + m.rot.toFixed(1) + 'deg) rotateX(' + (Math.sin(t * 1.7 + m.ph) * 60).toFixed(1) + 'deg) scale(' + m.s + ')';
+      }
+      const w = (u => u * u * (3 - 2 * u))(Math.max(0, Math.min(1, 1 - Math.abs(pv - 2) * 1.6)));
+      escenario.style.backgroundColor = mezcla(w);
+      const activo = r.top <= 0 && r.bottom >= innerHeight;
+      const os = activo ? w > .55 : null;
+      if (os !== oscuroAntes){ if (os !== null) oscuro(os); oscuroAntes = os; }
+      porEscribir.forEach(o2 => { if (!o2.hecho && pv > o2.i - .35){ o2.hecho = true; o2.t.play(0); } });
+      if (palabras.length){
+        const tt = Math.max(0, Math.min(1, (pv - .45) / .5)), N = palabras.length;
+        palabras.forEach((wd, k) => { const a2 = k / N - .1, b2 = k / N + .05; wd.style.opacity = (.15 + .85 * Math.max(0, Math.min(1, (tt - a2) / (b2 - a2)))).toFixed(3); });
+      }
+      if (!petalosCuenta && pv > 1.75){ petalosCuenta = true; for (let k = 0; k < 5; k++) setTimeout(() => petalos(R(.15, .85) * innerWidth, innerHeight * R(.12, .3), 5, .7), k * 240); }
+      $('#viaje-pista').style.opacity = Math.max(0, 1 - pv / .3) * (abierto ? 1 : 0);
+      if (cToca) cToca.f = pv < .5 && llegoCollage ? 1 : 0;
+      rafViaje = requestAnimationFrame(marco);
+    }
+    let rafViaje = requestAnimationFrame(marco);
+
+    // al abrir el sobre, el collage llega desde el fondo pieza a pieza y se escribe la fecha
     const tituloCollage = escribe($('#nombres'), 1.6);
-    const fechaEscrita = escribe($('#fecha-script'), 1, false);
-    gsap.set('#fecha-anio', { opacity: 0, letterSpacing: '1.4em' });
-    gsap.set('#collage-caps', { opacity: 0 });
-
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' },
-      scrollTrigger: { trigger: '#inicio', start: 'top top', end: '+=520%', pin: true, scrub: .8, invalidateOnRefresh: true } });
-    tl.fromTo('.pareja', { scale: 1.4, yPercent: 6 }, { scale: 1, yPercent: 0, duration: 1.4, ease: 'power2.out' }, 0)
-      .to('#collage-pista', { opacity: 0, duration: .3 }, 0);
-    piezas.forEach((p, i) => {
-      const d = desde[p.dataset.from] || desde.abajo;
-      tl.from(p, { x: () => d().x || 0, y: () => d().y || 0, rotation: () => d().rotation, scale: 1.5, opacity: 0, duration: 1 }, .45 + i * .34);
-    });
-    const tFecha = tl.duration() + .1;
-    tl.to(fechaEscrita, { progress: 1, duration: 1.1, ease: 'none' }, tFecha)
-      .to('#fecha-anio', { opacity: 1, letterSpacing: '.6em', duration: .8, ease: 'power2.out' }, tFecha + .7)
-      .to('#toca', { opacity: 1, duration: .4 }, tFecha + .9)
-      .to({}, { duration: 1.2 });
-    /* y estalla: cada pieza sale hacia fuera y hacia el que mira */
-    const tExp = tl.duration();
-    const vector = p => {
-      const cx = lienzo.offsetWidth / 2, cy = lienzo.offsetHeight / 2;
-      const dx = p.offsetLeft + p.offsetWidth/2 - cx, dy = p.offsetTop + p.offsetHeight/2 - cy, l = Math.hypot(dx, dy) || 1;
-      return { x: dx / l * vw() * .85 + dx * .6, y: dy / l * vh() * .55 + dy * .6 };
-    };
-    tl.to('#toca', { opacity: 0, duration: .3 }, tExp);
-    piezas.forEach(p => {
-      tl.to(p, { x: () => vector(p).x, y: () => vector(p).y, scale: R(2, 2.8), rotation: '+=' + R(-30, 30), opacity: 0, duration: 1.8, ease: 'power2.in' }, tExp + R(0, .35));
-    });
-    tl.to(['.collage-titulo', '#fecha-final'], { y: -50, opacity: 0, duration: .9, ease: 'power2.in' }, tExp)
-      .to('.pareja', { scale: 3.4, duration: 2.3, ease: 'power2.in' }, tExp + .2)
-      .to('.pareja', { opacity: 0, duration: .6, ease: 'none' }, tExp + 1.9)
-      .to('#velo', { scale: 1, duration: 1.3, ease: 'power2.in' }, tExp + 1.3);
-
+    const fechaEscrita = escribe($('#fecha-script'), 1.1);
+    let llegoCollage = false;
+    piezasCollage.forEach(c => { if (c){ c.f = 0; c.extra = -1500; } });
+    if (cToca) cToca.f = 0;
     alAbrir = () => {
-      gsap.to('#collage-caps', { opacity: 1, duration: 1, ease: 'power2.out' });
-      tituloCollage.play(0);
+      const orden = ['mapa','cinta','paseo','postal','casa','girasoles','tostada','piano','avion','bola','girasol','pelota','pesa','cafe','escultura'];
+      const lista = piezasCollage.filter(Boolean).slice().sort((x, y) => {
+        const rank = c => c === cTitulo ? -2 : c.el.classList.contains('pareja') ? -1 : c === cFecha ? 99 : c.el.classList.contains('reproductor') ? 98 : (orden.indexOf(c.el.dataset.nota) + 1 || 50);
+        return rank(x) - rank(y);
+      });
+      gsap.to(lista, { extra: 0, f: 1, duration: 1.5, stagger: .11, ease: 'power3.out', onComplete: () => { llegoCollage = true; } });
+      gsap.delayedCall(.2, () => tituloCollage.play(0));
+      gsap.delayedCall(.11 * lista.length + .6, () => fechaEscrita.play(0));
     };
     if (abierto && !$('#sobre')) alAbrir();
 
-    /* la barra cambia de color sobre las secciones oscuras */
-    // (las secciones de la pila son sticky: se miden con las marcas que hay entre ellas, que no se mueven)
+    /* la barra cambia de color sobre las secciones oscuras (fuera del viaje) */
     const oscuro = v => html.classList.toggle('oscuro', v);
-    $$('.oscura').forEach(sec => {
-      const antes = sec.previousElementSibling, despues = sec.nextElementSibling;
+    $$('.oscura').filter(sec => !sec.closest('.viaje')).forEach(sec => {
+      const antes2 = sec.previousElementSibling, despues = sec.nextElementSibling;
       ScrollTrigger.create({
-        trigger: antes && antes.classList.contains('marca') ? antes : sec, start: 'top 40px',
+        trigger: antes2 && antes2.classList.contains('marca') ? antes2 : sec, start: 'top 40px',
         endTrigger: despues && despues.classList.contains('marca') ? despues : sec, end: despues && despues.classList.contains('marca') ? 'top 40px' : 'bottom 40px',
         refreshPriority: -1, onToggle: self => oscuro(self.isActive) });
     });
-    tl.eventCallback('onUpdate', () => { if (tl.scrollTrigger && tl.scrollTrigger.isActive) oscuro(tl.time() > tExp + 2.45); });
 
-    /* ---------- 2. CUENTA ATRÁS: tapada por la historia ---------- */
+    /* secciones que tapan a la anterior (pila de abajo) */
     const pilas = [];
     $$('.pila').forEach(pila => {
       $$('#' + pila.id + ' > .capa').forEach(capa => {
@@ -473,39 +588,6 @@ if (hayGsap){
     const fijaPilas = () => pilas.forEach(c => { c.style.position = 'sticky'; c.style.top = Math.min(0, innerHeight - c.offsetHeight) + 'px'; });
     fijaPilas();
     ScrollTrigger.addEventListener('refreshInit', fijaPilas);
-    ScrollTrigger.create({ trigger: '#cuenta', start: 'top 60%', once: true, onEnter: () => {
-      for (let i = 0; i < 5; i++) setTimeout(() => petalos(R(.15, .85) * innerWidth, innerHeight * R(.15, .35), 5, .7), i * 260);
-    } });
-
-    /* ---------- 3. HISTORIA: polaroids repartidas como cartas ---------- */
-    const mesa = $('#mesa');
-    const pols = $$('#mesa .polaroid');
-    const giros = [-16, 12, -9, 14];
-    const tlH = gsap.timeline({ scrollTrigger: { trigger: '#historia', start: 'top top', end: '+=230%', pin: true, scrub: .7, invalidateOnRefresh: true } });
-    const reparte = (p, i) => ({ x: () => mesa.offsetWidth/2 - (p.offsetLeft + p.offsetWidth/2), y: () => vh() * .85 - p.offsetTop, rotation: giros[i], scale: 1.12 });
-    pols.slice(0, 2).forEach((p, i) => gsap.from(p, { ...reparte(p, i), ease: 'power2.out',
-      scrollTrigger: { trigger: '#historia', start: 'top ' + (85 - i * 25) + '%', end: 'top top', scrub: .7, invalidateOnRefresh: true } }));
-    pols.slice(2).forEach((p, i) => tlH.from(p, { ...reparte(p, i + 2), duration: 1, ease: 'power3.out' }, i * .7));
-    gsap.set('#hilo-path', { attr: { pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 } });
-    const tHilo = (pols.length - 2) * .7 + .4;
-    tlH.to('#hilo-path', { attr: { 'stroke-dashoffset': 0 }, duration: 1.6, ease: 'none' }, tHilo)
-      .fromTo('#avion', { opacity: 0 }, { opacity: 1, duration: .2 }, tHilo)
-      .to('#avion', { motionPath: { path: '#hilo-path', align: '#hilo-path', alignOrigin: [.5, .5], autoRotate: true }, duration: 1.6, ease: 'none' }, tHilo)
-      .to('#avion', { opacity: 0, duration: .2 }, tHilo + 1.5)
-      .to('#mesa-pista', { opacity: 1, duration: .4 }, tHilo + .6)
-      .to({}, { duration: .5 });
-
-    /* ---------- 4. EL DÍA: carrusel horizontal y girasol que rueda ---------- */
-    const carril = $('#carril'), momentos = $$('#carril .momento'), rueda = $('#rueda');
-    const recorrido = () => { const a = momentos[0], b = momentos[momentos.length - 1]; return (b.offsetLeft + b.offsetWidth/2) - (a.offsetLeft + a.offsetWidth/2); };
-    const pista = () => rueda.parentElement.offsetWidth - rueda.offsetWidth - 2 * rueda.offsetLeft;
-    const movCarril = gsap.to(carril, { x: () => -recorrido(), ease: 'none',
-      scrollTrigger: { trigger: '#dia', start: 'top top', end: () => '+=' + recorrido() * 1.25, pin: true, scrub: .6, invalidateOnRefresh: true,
-        onUpdate: self => { const d = self.progress * pista(); gsap.set(rueda, { x: d, rotation: d / (Math.PI * rueda.offsetWidth) * 360 }); } } });
-    momentos.forEach(m => {
-      gsap.fromTo(m, { scale: .86, rotation: 4, opacity: .55 }, { scale: 1, rotation: 0, opacity: 1, ease: 'none',
-        scrollTrigger: { trigger: m, containerAnimation: movCarril, start: 'left right', end: 'center center', scrub: true } });
-    });
 
     /* ---------- 5. DÓNDE: la foto pasa de tarjeta a pantalla completa ---------- */
     gsap.timeline({ scrollTrigger: { trigger: '#lugar-foto', start: 'top top', end: '+=140%', pin: true, scrub: .6 } })
@@ -514,19 +596,6 @@ if (hayGsap){
       .fromTo('#lugar-marco img', { scale: 1.3 }, { scale: 1, duration: 1.3, ease: 'none' }, 0)
       .fromTo('#lugar-pie', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, .9)
       .to({}, { duration: .3 });
-
-    /* ---------- la invitación se ilumina palabra a palabra (MotionSites: scroll-linked word reveal) ---------- */
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-      const lectura = $('#lectura'); if (!lectura) return;
-      const sp = new SplitText(lectura, { type: 'words', wordsClass: 'pal' }); partidos.push(sp);
-      const N = sp.words.length;
-      ScrollTrigger.create({ trigger: lectura, start: 'top 80%', end: 'bottom 35%', scrub: true,
-        onUpdate: self => sp.words.forEach((w, i) => {
-          const a = i / N - .1, b = i / N + .05, t = Math.min(1, Math.max(0, (self.progress - a) / (b - a)));
-          w.style.opacity = (.15 + .85 * t).toFixed(3);
-        }) });
-      ScrollTrigger.refresh();
-    });
 
     /* ---------- cinta de texto: misma velocidad en cualquier pantalla ---------- */
     const cinta = $('.cinta-pista');
@@ -538,13 +607,11 @@ if (hayGsap){
     }
 
     /* ---------- adornos que flotan ---------- */
-    $$('.fantasma').forEach(el => gsap.fromTo(el, { xPercent: 0 }, { xPercent: -22, ease: 'none', scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } }));
-    $$('[data-paralaje]:not(.fantasma)').forEach(el => gsap.fromTo(el, { y: 90, rotation: -5 }, { y: -90, rotation: 5, ease: 'none',
+    $$('[data-paralaje]').filter(el => !el.closest('.viaje')).forEach(el => gsap.fromTo(el, { y: 90, rotation: -5 }, { y: -90, rotation: 5, ease: 'none',
       scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } }));
 
     /* ---------- entradas: títulos, palabras, bloques ---------- */
-    $$('[data-escribe]').forEach(el => {
-      if (el.id === 'nombres') return;
+    $$('[data-escribe]').filter(el => !el.closest('.viaje')).forEach(el => {
       const t = escribe(el);
       ScrollTrigger.create({ trigger: el, start: 'top 86%', once: true, onEnter: () => t.play(0) });
     });
@@ -557,14 +624,22 @@ if (hayGsap){
           scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
       });
     });
-    gsap.set('[data-sube]', { y: 26, opacity: 0 });
-    ScrollTrigger.batch('[data-sube]', { start: 'top 90%', once: true,
+    const subenFuera = $$('[data-sube]').filter(el => !el.closest('.viaje'));
+    gsap.set(subenFuera, { y: 26, opacity: 0 });
+    ScrollTrigger.batch(subenFuera, { start: 'top 90%', once: true,
       onEnter: els => gsap.to(els, { y: 0, opacity: 1, duration: .9, stagger: .08, ease: 'power2.out', overwrite: true }) });
 
     // las que dependen de secciones fijadas más arriba se miden las últimas
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
     return () => {
+      cancelAnimationFrame(rafViaje);
+      escenario.removeEventListener('pointermove', onPM); escenario.removeEventListener('pointerdown', onPD); escenario.removeEventListener('touchmove', onTM);
+      removeEventListener('pointerup', onPU); removeEventListener('pointercancel', onPU); removeEventListener('deviceorientation', onGiro);
+      viaje.style.height = ''; mundo.style.transform = ''; escenario.style.backgroundColor = '';
+      capas.forEach(c => { const st = c.el.style; st.transform = st.opacity = st.visibility = st.pointerEvents = ''; });
+      motas.forEach(m => m.el.remove());
+      $$('#viaje [style*="preserve-3d"]').forEach(n => { n.style.transformStyle = ''; n.style.overflow = ''; });
       html.classList.remove('mov');
       partidos.forEach(sp => sp.revert());
       ScrollTrigger.removeEventListener('refreshInit', fijaPilas);

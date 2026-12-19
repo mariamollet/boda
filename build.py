@@ -67,7 +67,7 @@ def data_uri_decor(nombre: str) -> str:
     if im.width > ancho:
         im = im.resize((ancho, round(im.height * ancho / im.width)), Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, "WEBP", quality=calidad, method=6)
+    im.save(buf, "WEBP", quality=calidad, method=4)
     return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
 
 

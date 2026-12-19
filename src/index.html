@@ -78,12 +78,21 @@
 
 <main>
 <!-- =========================================================
+     EL VIAJE: al bajar se avanza en profundidad. Cada parte es una
+     capa que sale del fondo, se para delante y pasa por el lado.
+     Todo se inclina con el dedo y al mover el móvil.
+     (Sin movimiento, estas secciones se ven una debajo de otra.)
+     ========================================================= -->
+<div class="viaje" id="viaje">
+<div class="escenario" id="escenario">
+<div class="mundo" id="mundo">
+<!-- =========================================================
      2. COLLAGE: primero solo vosotros; al bajar entran los
         objetos, se escribe la fecha y luego todo se aparta.
         Cada objeto es un PNG recortado (sin fondo) en img/.
         Tocar un objeto enseña su nota (textos en app.js, NOTAS)
      ========================================================= -->
-<section class="collage" id="inicio" aria-labelledby="nombres">
+<section class="collage estacion" id="inicio" aria-labelledby="nombres">
   <div class="collage-fijo" id="collage-fijo">
     <div class="collage-titulo">
       <p class="caps" id="collage-caps">Barcelona</p>
@@ -127,10 +136,20 @@
 </section>
 
 <!-- =========================================================
+     LA INVITACIÓN: el texto se va iluminando palabra a palabra al bajar
+     ========================================================= -->
+<section class="seccion manifiesto estacion" id="invitacion" aria-label="La invitación">
+  <div class="dentro">
+    <span class="caps">La invitación</span>
+    <p class="lectura" id="lectura">Nos casamos el sábado <em>30 de octubre de 2027</em> en <em>Barcelona</em>, y queremos celebrarlo con las personas que nos han acompañado hasta aquí. Nos encantaría que <em>estuvierais</em>.</p>
+    <span class="firma script">Maria &amp; Pablo</span>
+  </div>
+</section>
+
+<!-- =========================================================
      3. CUENTA ATRÁS (y guardar en el calendario)
      ========================================================= -->
-<div class="pila" id="pila-1">
-<section class="seccion cuenta oscura capa" id="cuenta" aria-labelledby="cuenta-t">
+<section class="seccion cuenta oscura estacion" id="cuenta" aria-labelledby="cuenta-t">
   <div class="capa-dentro">
   <div class="fantasma" aria-hidden="true" data-paralaje>MMXXVII</div>
   <div class="adorno" aria-hidden="true" data-paralaje></div>
@@ -152,26 +171,13 @@
     </div>
   </div>
   </div>
-  <div class="capa-sombra"></div>
-</section>
-<div class="marca" id="marca-historia"></div>
-
-<!-- =========================================================
-     LA INVITACIÓN: el texto se va iluminando palabra a palabra al bajar
-     ========================================================= -->
-<section class="seccion manifiesto" id="invitacion" aria-label="La invitación">
-  <div class="dentro">
-    <span class="caps">La invitación</span>
-    <p class="lectura" id="lectura">Nos casamos el sábado <em>30 de octubre de 2027</em> en <em>Barcelona</em>, y queremos celebrarlo con las personas que nos han acompañado hasta aquí. Nos encantaría que <em>estuvierais</em>.</p>
-    <span class="firma script">Maria &amp; Pablo</span>
-  </div>
 </section>
 
 <!-- =========================================================
      4. NUESTRA HISTORIA: las polaroids se reparten como cartas
         y se dan la vuelta al tocarlas (fotos img/historia-1..4.jpg)
      ========================================================= -->
-<section class="seccion historia" id="historia" aria-labelledby="historia-t">
+<section class="seccion historia estacion" id="historia" aria-labelledby="historia-t">
   <div class="dentro">
     <div class="titulo">
       <h2 id="historia-t" data-escribe>Nuestra historia</h2>
@@ -199,12 +205,11 @@
     <p class="mesa-pista" id="mesa-pista">Toca una foto para leerla</p>
   </div>
 </section>
-</div>
 
 <!-- =========================================================
      5. EL DÍA: carrusel que avanza al bajar, con un girasol que rueda
      ========================================================= -->
-<section class="seccion dia" id="dia" aria-labelledby="dia-t">
+<section class="seccion dia estacion" id="dia" aria-labelledby="dia-t">
   <div class="titulo">
     <h2 id="dia-t" data-escribe>El día</h2>
     <span class="caps" data-sube>Sábado, 30 de octubre de 2027</span>
@@ -217,6 +222,12 @@
   </div>
   <div class="suelo" aria-hidden="true"><div class="suelo-linea"></div><div class="rueda" id="rueda"></div></div>
 </section>
+<div class="motas" id="motas" aria-hidden="true"></div>
+</div>
+<p class="viaje-pista" id="viaje-pista" aria-hidden="true">Desliza para avanzar · inclina el móvil</p>
+</div>
+</div>
+
 
 <!-- =========================================================
      6. DÓNDE: se descubre rascando; luego la foto crece
