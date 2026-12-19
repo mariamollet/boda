@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3ECDF">
+<title>Maria &amp; Pablo · 30 de octubre de 2027</title>
+<meta name="description" content="Invitación a la boda de Maria y Pablo, el 30 de octubre de 2027 en Barcelona.">
+<!-- Vista previa al compartir por WhatsApp: pon una imagen en img/compartir.jpg (1200 x 630) -->
+<meta property="og:title" content="Maria &amp; Pablo · 30 de octubre de 2027">
+<meta property="og:description" content="Vuestra invitación. Abrid el sobre.">
+<meta property="og:image" content="img/compartir.jpg">
+<style>
+/*ESTILOS*/
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     1. EL SOBRE. «Para» + el nombre sale del enlace:
+        ...index.html?para=Lucía%20y%20Jorge
+     ========================================================= -->
+<div class="sobre" id="sobre" role="dialog" aria-modal="true" aria-labelledby="para-nombre">
+  <p class="para">
+    <span class="caps">Para</span>
+    <span class="script" id="para-nombre">nuestra familia y amigos</span>
+  </p>
+  <div class="env" id="env">
+    <div class="env-sombra"></div>
+    <div class="env-fondo"></div>
+    <div class="carta" id="carta">
+      <div class="carta-adorno adorno-flor" aria-hidden="true"></div>
+      <span class="script">Maria &amp; Pablo</span>
+      <span class="carta-frase">tienen el placer de invitaros a su boda</span>
+      <span class="carta-fecha">Sábado · 30 · Octubre · 2027</span>
+      <span class="carta-lugar">Barcelona</span>
+    </div>
+    <div class="bolsillo" aria-hidden="true">
+      <div class="b-izq"></div><div class="b-der"></div>
+      <div class="bolsillo-abajo"><div class="b-bajo"></div></div>
+    </div>
+    <div class="solapa-sombra" id="solapa-sombra"></div>
+    <div class="solapa" id="solapa" aria-hidden="true"><div class="cara fuera"></div><div class="cara dentro"></div></div>
+    <div class="seco" id="seco" aria-hidden="true"></div>
+    <button class="lacre" id="lacre" aria-label="Abrir la invitación">
+      <span class="mitad a"><span class="iniciales">M&amp;P</span></span>
+      <span class="mitad b"><span class="iniciales">M&amp;P</span></span>
+      <span class="brillo"></span>
+    </button>
+  </div>
+  <p class="pista" id="pista">Toca el lacre para abrir</p>
+</div>
+
+<div class="progreso" id="progreso-pagina"></div>
+<header class="barra">
+  <a class="monograma" href="#inicio" aria-label="Volver al inicio">M &amp; P</a>
+  <button class="btn-menu" id="abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+</header>
+<nav class="menu" id="menu" aria-label="Secciones">
+  <div class="menu-adorno adorno" aria-hidden="true"></div>
+  <button class="btn-menu cerrar" id="cerrar-menu">Cerrar</button>
+  <ol>
+    <li><a href="#historia">Nuestra historia</a></li>
+    <li><a href="#dia">El día</a></li>
+    <li><a href="#donde">Dónde</a></li>
+    <li><a href="#llegar">Cómo llegar</a></li>
+    <li><a href="#vestir">Qué ponerse</a></li>
+    <li><a href="#regalo">Regalo</a></li>
+    <li><a href="#confirmar">Confirmar</a></li>
+    <li><a href="#dudas">Dudas</a></li>
+  </ol>
+</nav>
+<button class="musica" id="musica" aria-label="Poner o quitar la música" aria-pressed="false">
+  <span class="musica-ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+<!-- Canción: guarda el mp3 como audio/cancion.mp3 -->
+<audio id="audio" src="audio/cancion.mp3" preload="none" loop></audio>
+
+<main>
+<!-- =========================================================
+     2. COLLAGE: primero solo vosotros; al bajar entran los
+        objetos, se escribe la fecha y luego todo se aparta.
+        Cada objeto es un PNG recortado (sin fondo) en img/.
+        Tocar un objeto enseña su nota (textos en app.js, NOTAS)
+     ========================================================= -->
+<section class="collage" id="inicio" aria-labelledby="nombres">
+  <div class="collage-fijo" id="collage-fijo">
+    <div class="collage-titulo">
+      <p class="caps" id="collage-caps">Barcelona</p>
+      <h1 class="script" id="nombres">Maria &amp; Pablo</h1>
+    </div>
+    <div class="lienzo" id="lienzo">
+      <figure class="pieza slot" data-nota="avioneta" data-from="izq"  style="--x:2%;--y:1%;--w:27%;--r:-6deg;--ar:1.6;--z:4"><img src="img/avioneta.png" alt="Avioneta" data-label="avioneta.png"></figure>
+      <figure class="pieza slot" data-nota="mapa" data-from="arriba" style="--x:16%;--y:3%;--w:56%;--ar:1.55;--z:1"><img src="img/mapa.png" alt="Mapa antiguo de Barcelona" data-label="mapa.png"></figure>
+      <figure class="pieza slot" data-nota="postal" data-from="der"  style="--x:68%;--y:6%;--w:22%;--r:9deg;--ar:1.3;--z:3"><img src="img/postal.png" alt="Postal" data-label="postal.png"></figure>
+      <figure class="pieza slot" data-nota="paseo" data-from="izq"  style="--x:-1%;--y:19%;--w:38%;--ar:1.1;--z:2"><img src="img/paseo.png" alt="Farola y paseo" data-label="paseo.png"></figure>
+      <figure class="pieza slot" data-nota="puerta" data-from="der"  style="--x:54%;--y:23%;--w:47%;--ar:1.15;--z:2"><img src="img/puerta.png" alt="Puerta de ladrillo con reja" data-label="puerta.png"></figure>
+      <figure class="pieza slot" data-nota="girasoles" data-from="izq"  style="--x:0%;--y:41%;--w:35%;--ar:1.2;--z:3"><img src="img/girasoles-1.png" alt="Ramo de girasoles" data-label="girasoles-1.png"></figure>
+      <figure class="pieza slot" data-nota="girasol" data-from="der"  style="--x:57%;--y:45%;--w:29%;--ar:1;--z:5"><img src="img/girasoles-2.png" alt="Girasol" data-label="girasoles-2.png"></figure>
+      <figure class="pieza slot" data-nota="bola" data-from="abajo" style="--x:10%;--y:50%;--w:15%;--ar:.8;--z:4"><img src="img/bola-mundo.png" alt="Bola del mundo" data-label="bola-mundo.png"></figure>
+      <figure class="pieza slot" data-nota="piano" data-from="abajo" style="--x:7%;--y:60%;--w:31%;--ar:1.05;--z:4"><img src="img/piano.png" alt="Piano" data-label="piano.png"></figure>
+      <figure class="pieza slot" data-nota="tostada" data-from="der"  style="--x:72%;--y:50%;--w:27%;--r:-4deg;--ar:1.5;--z:4"><img src="img/tostada.png" alt="Tostada con aguacate y huevo" data-label="tostada.png"></figure>
+      <figure class="pieza slot" data-nota="cafe" data-from="abajo" style="--x:62%;--y:62%;--w:22%;--ar:1.2;--z:3"><img src="img/cafe.png" alt="Saco de café" data-label="cafe.png"></figure>
+      <figure class="pieza slot pareja" data-nota="pareja" style="--x:28%;--y:24%;--w:42%;--ar:.6"><img src="img/pareja.png" alt="Maria y Pablo abrazados" data-label="pareja.png (vosotros, sin fondo)"></figure>
+      <div class="pieza reproductor" data-from="der" style="--x:64%;--y:72%;--w:34%">
+        <div class="player">
+          <div class="player-cancion">Friday I'm in Love</div>
+          <div class="player-grupo">The Cure</div>
+          <div class="player-barra"><div class="player-progreso" id="player-progreso"></div></div>
+          <div class="player-tiempos"><span id="t-actual">0:25</span><span id="t-total">3:40</span></div>
+          <button class="player-play" id="player-play" aria-label="Poner la canción"><svg viewBox="0 0 24 24" fill="currentColor" id="icono-play" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+        </div>
+      </div>
+      <div class="fecha-final" id="fecha-final">
+        <span class="script" id="fecha-script">30 de octubre</span>
+        <span class="caps" id="fecha-anio">2027</span>
+      </div>
+    </div>
+    <div class="collage-pista" id="collage-pista" aria-hidden="true">Desliza<span></span></div>
+    <p class="toca" id="toca" aria-hidden="true">Toca un objeto para leer su historia</p>
+    <div class="velo" id="velo"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     3. CUENTA ATRÁS (y guardar en el calendario)
+     ========================================================= -->
+<div class="pila" id="pila-1">
+<section class="seccion cuenta oscura capa" id="cuenta" aria-labelledby="cuenta-t">
+  <div class="capa-dentro">
+  <div class="adorno" aria-hidden="true" data-paralaje></div>
+  <div class="dentro">
+    <div class="titulo">
+      <h2 id="cuenta-t" data-escribe>Faltan</h2>
+      <span class="caps" data-sube>para el 30 de octubre de 2027</span>
+    </div>
+    <div class="cuenta-num" data-sube>
+      <div><b><span id="c-dias">000</span></b><small>días</small></div>
+      <div><b><span id="c-horas">00</span></b><small>horas</small></div>
+      <div><b><span id="c-min">00</span></b><small>minutos</small></div>
+      <div><b><span id="c-seg">00</span></b><small>segundos</small></div>
+    </div>
+    <p class="guardad" data-sube>Guardad la fecha</p>
+    <div class="botones" data-sube>
+      <a class="btn claro" id="btn-gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
+      <a class="btn claro" id="btn-ics" href="#" download="boda-maria-pablo.ics">iPhone / Outlook</a>
+    </div>
+  </div>
+  </div>
+  <div class="capa-sombra"></div>
+</section>
+<div class="marca" id="marca-historia"></div>
+
+<!-- =========================================================
+     4. NUESTRA HISTORIA: las polaroids se reparten como cartas
+        y se dan la vuelta al tocarlas (fotos img/historia-1..4.jpg)
+     ========================================================= -->
+<section class="seccion historia" id="historia" aria-labelledby="historia-t">
+  <div class="dentro">
+    <div class="titulo">
+      <h2 id="historia-t" data-escribe>Nuestra historia</h2>
+    </div>
+    <div class="mesa" id="mesa">
+      <div class="hilo" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="hilo-path" d="M25 24 C 45 4, 58 40, 76 22 S 52 52, 40 58 S 12 66, 27 76 S 60 96, 74 78" fill="none" stroke="currentColor" stroke-width=".45" stroke-linecap="round"/></svg></div>
+      <figure class="avion slot" id="avion" aria-hidden="true"><img src="img/avioneta.png" alt="" data-label="avioneta.png"></figure>
+      <article style="--px:1%;--py:1%;--r:-5deg">
+        <button class="polaroid" data-capitulo="1" aria-label="Leer: Cómo empezó"><span class="cinta"></span><span class="polaroid-marco" style="display:block"><span class="slot" style="--ar:.8;display:block"><img src="img/historia-1.jpg" alt="" data-label="historia-1.jpg"></span><span class="polaroid-pie"><span class="caps">Barcelona · 2022</span><span class="script">Cómo empezó</span></span></span></button>
+        <p class="capitulo-texto" id="cap-1"><span class="pendiente">Contad aquí en dos o tres frases cómo os conocisteis.</span></p>
+      </article>
+      <article style="--px:53%;--py:0%;--r:4deg">
+        <button class="polaroid" data-capitulo="2" aria-label="Leer: El primer viaje"><span class="cinta"></span><span class="polaroid-marco" style="display:block"><span class="slot" style="--ar:.8;display:block"><img src="img/historia-2.jpg" alt="" data-label="historia-2.jpg"></span><span class="polaroid-pie"><span class="caps"><span class="pendiente">Lugar · año</span></span><span class="script">El primer viaje</span></span></span></button>
+        <p class="capitulo-texto" id="cap-2"><span class="pendiente">Un recuerdo vuestro: el primer viaje, la primera casa, el piano, los cafés del domingo.</span></p>
+      </article>
+      <article style="--px:3%;--py:50%;--r:3deg">
+        <button class="polaroid" data-capitulo="3" aria-label="Leer: La pedida"><span class="cinta"></span><span class="polaroid-marco" style="display:block"><span class="slot" style="--ar:.8;display:block"><img src="img/historia-3.jpg" alt="" data-label="historia-3.jpg"></span><span class="polaroid-pie"><span class="caps"><span class="pendiente">Lugar · año</span></span><span class="script">La pedida</span></span></span></button>
+        <p class="capitulo-texto" id="cap-3"><span class="pendiente">Cómo fue la pedida.</span></p>
+      </article>
+      <article style="--px:51%;--py:52%;--r:-4deg">
+        <button class="polaroid" data-capitulo="4" aria-label="Leer: Y ahora, con vosotros"><span class="cinta"></span><span class="polaroid-marco" style="display:block"><span class="slot" style="--ar:.8;display:block"><img src="img/historia-4.jpg" alt="" data-label="historia-4.jpg"></span><span class="polaroid-pie"><span class="caps">30 · 10 · 2027</span><span class="script">Y ahora, con vosotros</span></span></span></button>
+        <p class="capitulo-texto" id="cap-4">Queremos celebrarlo con las personas que nos han acompañado hasta aquí.</p>
+      </article>
+    </div>
+    <p class="mesa-pista" id="mesa-pista">Toca una foto para leerla</p>
+  </div>
+</section>
+</div>
+
+<!-- =========================================================
+     5. EL DÍA: carrusel que avanza al bajar, con un girasol que rueda
+     ========================================================= -->
+<section class="seccion dia" id="dia" aria-labelledby="dia-t">
+  <div class="titulo">
+    <h2 id="dia-t" data-escribe>El día</h2>
+    <span class="caps" data-sube>Sábado, 30 de octubre de 2027</span>
+  </div>
+  <div class="carril" id="carril">
+    <article class="momento"><span class="momento-num">I</span><span class="momento-hora"><span class="pendiente">--:--</span></span><h3>Ceremonia</h3><p><span class="pendiente">Lugar de la ceremonia.</span></p><span class="adorno-flor" aria-hidden="true"></span></article>
+    <article class="momento"><span class="momento-num">II</span><span class="momento-hora"><span class="pendiente">--:--</span></span><h3>Cóctel</h3><p>Brindamos al aire libre mientras cae la tarde.</p><span class="adorno-flor" aria-hidden="true"></span></article>
+    <article class="momento"><span class="momento-num">III</span><span class="momento-hora"><span class="pendiente">--:--</span></span><h3>Banquete</h3><p>A la mesa, con todos vosotros.</p><span class="adorno-flor" aria-hidden="true"></span></article>
+    <article class="momento"><span class="momento-num">IV</span><span class="momento-hora"><span class="pendiente">--:--</span></span><h3>Fiesta</h3><p>Y a bailar, que sonará <em>Friday I'm in Love</em>.</p><span class="adorno-flor" aria-hidden="true"></span></article>
+  </div>
+  <div class="suelo" aria-hidden="true"><div class="suelo-linea"></div><div class="rueda" id="rueda"></div></div>
+</section>
+
+<!-- =========================================================
+     6. DÓNDE: se descubre rascando; luego la foto crece
+        (foto en img/lugar.jpg, mejor en vertical)
+     ========================================================= -->
+<section class="seccion" id="donde" aria-labelledby="donde-t">
+  <div class="dentro">
+    <div class="titulo">
+      <h2 id="donde-t" data-escribe>Dónde</h2>
+      <span class="caps" data-sube>Ceremonia y celebración</span>
+    </div>
+    <div class="rasca" id="rasca" data-sube>
+      <div class="rasca-dentro">
+        <span class="caps">El lugar</span>
+        <p class="lugar-nombre"><span class="pendiente">Nombre del lugar</span></p>
+        <p class="lugar-dir"><span class="pendiente">Dirección completa, municipio</span></p>
+      </div>
+      <canvas id="rasca-canvas" aria-hidden="true"></canvas>
+    </div>
+    <button class="saltar" id="saltar" hidden>Ver sin rascar</button>
+    <div class="botones" data-sube>
+      <a class="btn" id="btn-mapa" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+  </div>
+  <div class="lugar-foto" id="lugar-foto">
+    <div class="lugar-marco" id="lugar-marco">
+      <figure class="slot" style="--ar:.75"><img src="img/lugar.jpg" alt="El lugar de la celebración" data-label="lugar.jpg"></figure>
+      <div class="lugar-borde"></div>
+    </div>
+    <div class="lugar-pie" id="lugar-pie" aria-hidden="true"><span class="caps">Os esperamos en</span><span class="script"><span class="pendiente">Nombre del lugar</span></span></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     7-9. CÓMO LLEGAR, QUÉ PONERSE, REGALO
+          (cada una tapa a la anterior, que se encoge)
+     ========================================================= -->
+<div class="pila" id="pila-2">
+<section class="seccion capa" id="llegar" aria-labelledby="llegar-t">
+  <div class="capa-dentro">
+  <div class="dentro">
+    <div class="titulo">
+      <h2 id="llegar-t" data-escribe>Cómo llegar</h2>
+      <span class="caps" data-sube>Autobús, coche y alojamiento</span>
+    </div>
+    <div class="pasos">
+      <div class="paso" data-sube><span class="paso-num">I</span><div><h3>Autobús</h3><p><span class="pendiente">Salida, hora de ida y horarios de vuelta.</span> Indicadlo al confirmar para reservaros sitio.</p></div></div>
+      <div class="paso" data-sube><span class="paso-num">II</span><div><h3>En coche</h3><p><span class="pendiente">Cómo se llega y si hay aparcamiento.</span></p></div></div>
+      <div class="paso" data-sube><span class="paso-num">III</span><div><h3>Dónde dormir</h3><p><span class="pendiente">Hoteles cercanos y, si lo hay, código de descuento.</span></p></div></div>
+    </div>
+  </div>
+  </div>
+  <div class="capa-sombra"></div>
+</section>
+<div class="marca"></div>
+<section class="seccion vestir oscura capa" id="vestir" aria-labelledby="vestir-t">
+  <div class="capa-dentro">
+  <div class="adorno" aria-hidden="true" data-paralaje></div>
+  <div class="dentro">
+    <div class="titulo">
+      <h2 id="vestir-t" data-escribe>Qué ponerse</h2>
+      <span class="caps" data-sube>Código de vestimenta</span>
+    </div>
+    <div class="texto centro">
+      <p class="grande" data-sube><span class="pendiente">Por decidir</span></p>
+      <p data-palabras>Será a finales de octubre: por la tarde puede refrescar, así que traed algo de abrigo para el exterior.</p>
+    </div>
+  </div>
+  </div>
+  <div class="capa-sombra"></div>
+</section>
+<div class="marca"></div>
+<section class="seccion regalo capa" id="regalo" aria-labelledby="regalo-t">
+  <div class="capa-dentro">
+  <div class="adorno-flor" aria-hidden="true" data-paralaje></div>
+  <div class="dentro">
+    <div class="titulo">
+      <h2 id="regalo-t" data-escribe>Regalo</h2>
+      <span class="caps" data-sube>Un detalle</span>
+    </div>
+    <div class="texto centro">
+      <p data-palabras>Lo más importante para nosotros es que estéis. Si además queréis tener un detalle, os dejamos nuestro número de cuenta.</p>
+      <div class="iban" id="iban" data-sube>
+        <span class="caps">Titulares: Maria y Pablo</span>
+        <code id="iban-num">ES00 0000 0000 0000 0000 0000</code>
+        <button class="btn" id="copiar-iban">Copiar número</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+</div>
+
+<!-- =========================================================
+     10. CONFIRMAR ASISTENCIA
+     ========================================================= -->
+<section class="seccion rsvp" id="confirmar" aria-labelledby="confirmar-t">
+  <div class="dentro">
+    <div class="titulo">
+      <h2 id="confirmar-t" data-escribe>Confirmad</h2>
+      <span class="caps" data-sube>Antes del <span class="pendiente">fecha por decidir</span></span>
+    </div>
+    <form id="form-rsvp" novalidate data-sube>
+      <div>
+        <label for="f-nombre">Nombre y apellidos</label>
+        <input type="text" id="f-nombre" name="nombre" autocomplete="name" required>
+      </div>
+      <div>
+        <span class="grupo-titulo" id="g-asis">Vendréis</span>
+        <div class="opciones" role="radiogroup" aria-labelledby="g-asis">
+          <label class="opcion"><input type="radio" name="asistencia" value="si" required><span>Sí, allí estaré</span></label>
+          <label class="opcion"><input type="radio" name="asistencia" value="no"><span>No podré ir</span></label>
+        </div>
+      </div>
+      <div class="solo-si" id="solo-si" hidden>
+        <div>
+          <label for="f-acomp">Acompañantes (nombres)</label>
+          <input type="text" id="f-acomp" name="acompanantes" placeholder="Si venís más de uno">
+        </div>
+        <div>
+          <label for="f-alergias">Alergias o dieta especial</label>
+          <input type="text" id="f-alergias" name="alergias">
+        </div>
+        <div>
+          <span class="grupo-titulo" id="g-bus">Autobús</span>
+          <div class="opciones" role="radiogroup" aria-labelledby="g-bus">
+            <label class="opcion"><input type="radio" name="autobus" value="si"><span>Sí, lo usaré</span></label>
+            <label class="opcion"><input type="radio" name="autobus" value="no"><span>No, gracias</span></label>
+          </div>
+        </div>
+        <div>
+          <label for="f-cancion">La canción que no puede faltar</label>
+          <input type="text" id="f-cancion" name="cancion" placeholder="Canción y grupo">
+        </div>
+      </div>
+      <div>
+        <label for="f-mensaje">Un mensaje para nosotros</label>
+        <textarea id="f-mensaje" name="mensaje"></textarea>
+      </div>
+      <button class="btn" type="submit" id="enviar">Enviar confirmación</button>
+      <p class="error-envio" id="error-envio" role="alert" hidden>No hemos podido recibir tu respuesta. Vuelve a intentarlo en un momento o <a id="error-whatsapp" href="#dudas" target="_blank" rel="noopener">mándanosla por WhatsApp</a>.</p>
+    </form>
+    <div class="gracias" id="gracias" hidden tabindex="-1">
+      <p class="script">Gracias</p>
+      <p id="gracias-texto">Hemos recibido vuestra respuesta.</p>
+      <p class="nota-prueba" id="nota-prueba" hidden>Modo prueba: la respuesta todavía no se envía a ningún sitio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     11. DUDAS
+     ========================================================= -->
+<section class="seccion dudas" id="dudas" aria-labelledby="dudas-t">
+  <div class="dentro">
+    <div class="titulo">
+      <h2 id="dudas-t" data-escribe>Dudas</h2>
+      <span class="caps" data-sube>Por si acaso</span>
+    </div>
+    <details data-sube><summary>Niños</summary><p><span class="pendiente">Si los niños están invitados.</span></p></details>
+    <details data-sube><summary>Hasta qué hora</summary><p><span class="pendiente">Hora aproximada de fin y último autobús.</span></p></details>
+    <details data-sube><summary>Alergias</summary><p>Decídnoslo en la confirmación y avisaremos al catering.</p></details>
+    <details data-sube><summary>Fotos</summary><p><span class="pendiente">Si queréis una ceremonia sin móviles o un enlace para que los invitados suban sus fotos.</span></p></details>
+    <details data-sube><summary>Contacto</summary><p><span class="pendiente">Un teléfono o WhatsApp para dudas.</span></p></details>
+  </div>
+</section>
+
+<footer class="seccion final">
+  <div class="adorno" aria-hidden="true" data-sube></div>
+  <span class="script" data-escribe>Os esperamos</span>
+  <span class="caps" data-sube>Maria &amp; Pablo · 30 · 10 · 2027 · Barcelona</span>
+</footer>
+</main>
+
+<!-- nota que se levanta al tocar un objeto o una foto -->
+<div class="capa-nota" id="capa-nota" hidden role="dialog" aria-modal="true" aria-labelledby="nota-t">
+  <div class="capa-fondo" id="capa-fondo"></div>
+  <div class="nota" id="nota">
+    <div class="nota-cara nota-frente" id="nota-frente"></div>
+    <div class="nota-cara nota-dorso">
+      <span class="cinta" aria-hidden="true"></span>
+      <span class="caps" id="nota-sub"></span>
+      <h3 id="nota-t"></h3>
+      <div id="nota-texto"></div>
+      <span class="adorno-flor" aria-hidden="true"></span>
+    </div>
+  </div>
+  <button class="nota-cerrar" id="nota-cerrar">Cerrar</button>
+</div>
+
+<div class="lluvia" id="lluvia" aria-hidden="true"></div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<!--LIBS-->
+<script>
+/*APP*/
+</script>
+</body>
+</html>
