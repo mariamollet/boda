@@ -292,6 +292,42 @@ input,textarea,.opciones{scroll-margin-top:110px}
 .opciones[aria-invalid="true"] .opcion span{box-shadow:inset 0 0 0 1px #8a3b1f}
 
 /* =========================================================
+   NAVEGACIÓN SIEMPRE A MANO: barra abajo con lo que busca un invitado
+   ========================================================= */
+.btn-menu#abrir-menu{display:none}
+.barra-abajo{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);background:rgba(251,247,238,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 -1px 0 rgba(62,42,26,.12),0 -10px 24px -18px rgba(62,42,26,.5);transform:translateY(110%);transition:transform .5s var(--ease)}
+html:not(.bloqueado) .barra-abajo{transform:none}
+.barra-abajo a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-family:var(--f-caps);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--tinta-2);touch-action:manipulation;transition:background-color .25s,color .25s}
+.barra-abajo a.activa{color:var(--tinta);background:rgba(62,42,26,.07)}
+.barra-abajo a.destacado{background:var(--tinta);color:var(--papel)}
+.barra-abajo a:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.musica{bottom:calc(env(safe-area-inset-bottom) + 74px)}
+.aviso{bottom:calc(env(safe-area-inset-bottom) + 140px)}
+main{padding-bottom:calc(env(safe-area-inset-bottom) + 64px)}
+/* =========================================================
+   LO ESENCIAL: fecha, los dos sitios y confirmar, en una pantalla
+   ========================================================= */
+.esencial{position:relative;background:var(--papel-2) var(--lino);padding:clamp(70px,12vw,110px) var(--margen) clamp(60px,10vw,90px);text-align:center}
+.esencial .dentro{max-width:34rem;margin:0 auto}
+.esencial-dia{margin:0;color:var(--tinta-2)}
+.esencial-fecha{font-size:clamp(2.5rem,11vw,3.6rem);margin:.05em 0 .3em;line-height:1.05}
+.esencial .cuenta-num{margin:4px auto 22px}
+.esencial .cuenta-num b{font-size:clamp(1.3rem,6.4vw,2rem)}
+.esencial .cuenta-num small{color:var(--tinta-2);margin-top:.45rem}
+.lugares{display:grid;gap:12px;text-align:left}
+.lugar-ficha{background:var(--papel);background-image:var(--grano);padding:16px 16px 14px;box-shadow:0 12px 26px -20px rgba(62,42,26,.6);display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.lugar-ficha .caps{grid-column:1/-1;color:var(--oro);font-size:.6rem}
+.lugar-ficha h3{margin:.15rem 0 0;font-family:var(--f-text);font-weight:600;font-size:1.12rem;line-height:1.25}
+.lugar-ficha p{margin:0;font-size:.98rem;color:var(--tinta-2)}
+.lugar-ficha .btn{grid-row:2/4;grid-column:2;min-height:44px;padding:.55rem .95rem;font-size:.6rem}
+.esencial-datos{margin:16px 0 0;display:grid;gap:8px;text-align:left}
+.esencial-datos > div{display:grid;grid-template-columns:6.2em 1fr;gap:10px;padding:8px 2px;border-bottom:1px solid var(--linea)}
+.esencial-datos dt{font-family:var(--f-caps);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2);padding-top:.3em}
+.esencial-datos dd{margin:0;font-size:1rem;line-height:1.4}
+.btn.grande{margin-top:24px;min-height:56px;padding:1rem 2rem;font-size:.74rem}
+.esencial-plazo{margin:.6rem 0 0;font-style:italic;color:var(--tinta-2);font-size:.98rem}
+
+/* =========================================================
    PROPUESTA B · EL DÍA EN UNA SOLA TARDE
    ========================================================= */
 
@@ -462,6 +498,18 @@ html.mov .hora-foto{width:min(46vw,200px,calc((100svh - 500px) * .75))}
 .portada{padding-bottom:96px}
 @media (min-width:900px){html.mov .capitulo .slot{width:min(100%,calc((100svh - 500px) * .8))} html.mov .pista-h::after{content:"";flex:none;width:1px}}
 
+/* versión corta: historia en carrusel que se pasa con el dedo (sin engancharse al bajar) */
+html.mov .historia{padding:clamp(70px,12vw,110px) 0}
+html.mov .historia-fija{height:auto;overflow:visible;padding-top:0;display:block}
+html.mov .pista-h{display:flex;gap:18px;margin:22px 0 0;padding:0 calc(50vw - min(39vw,170px)) 10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+html.mov .pista-h::-webkit-scrollbar{display:none}
+html.mov .capitulo{scroll-snap-align:center;transition:opacity .2s,transform .2s}
+html.mov .capitulo .slot{width:100%}
+.historia-pista{margin:.5rem 0 0;color:var(--tinta-2);font-size:.6rem}
+html:not(.mov) .historia-pista{display:none}
+.esencial-invita{margin:0 auto 22px;max-width:26rem;font-size:1.12rem;font-style:italic;color:var(--tinta-2);text-wrap:balance}
+.esencial-plazo a{color:var(--tinta);text-underline-offset:3px;display:inline-block;padding:8px 2px}
+
 </style>
 </head>
 <body>
@@ -507,6 +555,7 @@ html.mov .hora-foto{width:min(46vw,200px,calc((100svh - 500px) * .75))}
   <a class="monograma" href="#inicio" aria-label="Volver al inicio">M &amp; P</a>
   <button class="btn-menu" id="abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
 </header>
+<nav class="barra-abajo" aria-label="Ir a"><a href="#h-ceremonia">El día</a><a href="#esencial">Dónde</a><a href="#confirmar" class="destacado">Confirmar</a><a href="#dudas">Dudas</a></nav>
 <nav class="menu" id="menu" aria-label="Secciones">
   <div class="menu-adorno adorno" aria-hidden="true"></div>
   <button class="btn-menu cerrar" id="cerrar-menu">Cerrar</button>
@@ -558,12 +607,29 @@ html.mov .hora-foto{width:min(46vw,200px,calc((100svh - 500px) * .75))}
   <p class="portada-pista" id="portada-pista" aria-hidden="true">Desliza</p>
 </section>
 
-<!-- LA INVITACIÓN: el texto se va encendiendo al bajar -->
-<section class="seccion invitacion" id="invitacion" aria-label="La invitación">
+
+<!-- LO ESENCIAL: la invitación, la fecha con la cuenta atrás, los dos sitios y confirmar -->
+<section class="esencial" id="esencial" aria-labelledby="esencial-t">
   <div class="dentro">
-    <span class="caps">La invitación</span>
-    <p class="lectura" id="lectura">Nos casamos el sábado <em>30 de octubre de 2027</em>, frente al mar, y queremos celebrarlo con las personas que nos han acompañado hasta aquí. Nos encantaría que <em>estuvierais</em>.</p>
-    <span class="firma script">Maria &amp; Pablo</span>
+    <p class="esencial-invita">Nos casamos frente al mar y queremos celebrarlo con las personas que nos han acompañado hasta aquí.</p>
+    <p class="caps esencial-dia">Sábado</p>
+    <h2 class="script esencial-fecha" id="esencial-t">30 de octubre de 2027</h2>
+    <div class="cuenta-num" aria-label="Cuenta atrás">
+      <div><b class="flaps" id="c-dias">000</b><small>días</small></div>
+      <div><b class="flaps" id="c-horas">00</b><small>horas</small></div>
+      <div><b class="flaps" id="c-min">00</b><small>min</small></div>
+      <div><b class="flaps" id="c-seg">00</b><small>seg</small></div>
+    </div>
+    <div class="lugares">
+      <article class="lugar-ficha"><span class="caps">Ceremonia · <span class="pendiente">17:00</span></span><h3>Iglesia de Sant Martí d'Empúries</h3><p>Frente al mar</p><a class="btn claro" data-mapa-iglesia href="#" target="_blank" rel="noopener">Cómo llegar</a></article>
+      <article class="lugar-ficha"><span class="caps">Cóctel, banquete y fiesta</span><h3>El Molí de la Torre</h3><p>El Far d'Empordà</p><a class="btn claro" data-mapa href="#" target="_blank" rel="noopener">Cómo llegar</a></article>
+    </div>
+    <dl class="esencial-datos">
+      <div><dt>Autobús</dt><dd><span class="pendiente">Salida, hora de ida y horarios de vuelta.</span> Apuntaos al confirmar.</dd></div>
+      <div><dt>Dónde dormir</dt><dd><span class="pendiente">Hoteles cercanos y, si lo hay, un código de descuento.</span></dd></div>
+    </dl>
+    <a class="btn grande" href="#confirmar">Confirmar asistencia</a>
+    <p class="esencial-plazo">Antes del <span class="pendiente">fecha por decidir</span> · <a data-gcal href="#" target="_blank" rel="noopener">Google Calendar</a> · <a data-ics href="#" download="boda-maria-pablo.ics">iPhone</a></p>
   </div>
 </section>
 
@@ -574,7 +640,7 @@ html.mov .hora-foto{width:min(46vw,200px,calc((100svh - 500px) * .75))}
 <section class="historia" id="historia" aria-labelledby="historia-t">
   <div class="historia-fija">
     <div class="historia-cab">
-      <h2 class="script" id="historia-t">Nuestra historia</h2>
+      <h2 class="script" id="historia-t">Nuestra historia</h2><p class="caps historia-pista">Desliza de lado</p>
       <div class="linea-anios" aria-hidden="true"><span>2023</span><i class="linea-anios-barra"><b id="anios-punto"></b></i><span>2027</span></div>
     </div>
     <div class="pista-h" id="pista-h">
@@ -604,26 +670,6 @@ html.mov .hora-foto{width:min(46vw,200px,calc((100svh - 500px) * .75))}
   </div>
 </section>
 
-<!-- =========================================================
-     CUENTA ATRÁS: primero la de verdad, quieta; al seguir bajando
-     corre hasta cero y amanece el día de la boda
-     ========================================================= -->
-<section class="cuenta" id="cuenta" aria-labelledby="cuenta-t">
-  <div class="cuenta-fija">
-    <div class="cuenta-luz" aria-hidden="true"></div>
-    <div class="cuenta-dentro">
-      <h2 class="script" id="cuenta-t"><span class="t-faltan">Faltan</span><span class="t-llega" aria-hidden="true">Y llega el día</span></h2>
-      <div class="cuenta-num">
-        <div><b class="flaps" id="c-dias">000</b><small>días</small></div>
-        <div><b class="flaps" id="c-horas">00</b><small>horas</small></div>
-        <div><b class="flaps" id="c-min">00</b><small>min</small></div>
-        <div><b class="flaps" id="c-seg">00</b><small>seg</small></div>
-      </div>
-      <p class="caps cuenta-para">para el sábado 30 de octubre de 2027</p>
-      <p class="guardad">Guardad la fecha: <a data-gcal href="#" target="_blank" rel="noopener">Google Calendar</a> · <a data-ics href="#" download="boda-maria-pablo.ics">iPhone u Outlook</a></p>
-    </div>
-  </div>
-</section>
 
 <!-- =========================================================
      EL DÍA: al bajar pasa la tarde del 30 de octubre. Cambia la luz,
@@ -638,12 +684,6 @@ html.mov .hora-foto{width:min(46vw,200px,calc((100svh - 500px) * .75))}
     <div class="reloj" aria-hidden="true"><span class="caps">Sábado, 30 de octubre</span><b id="reloj">16:00</b><span class="caps provisional">Horario por confirmar</span></div>
     <h2 class="sr" id="dia-t">El día</h2>
     <div class="horas" id="horas">
-      <article class="hora" data-h="16" id="h-autobus">
-        <span class="hora-h"><span class="pendiente">16:00</span></span>
-        <h3 class="script">Sale el autobús</h3>
-        <p><span class="pendiente">Desde dónde sale</span>. Hay ida y vuelta: apuntaos al confirmar.</p>
-        <figure class="hora-pieza" data-pieza="avioneta"><img src="img/avioneta.png" alt="" width="220" height="110"></figure>
-      </article>
       <article class="hora" data-h="17" id="h-ceremonia">
         <span class="hora-h"><span class="pendiente">17:00</span></span>
         <h3 class="script">Ceremonia</h3>
@@ -653,15 +693,10 @@ html.mov .hora-foto{width:min(46vw,200px,calc((100svh - 500px) * .75))}
       <article class="hora" data-h="18">
         <span class="hora-h"><span class="pendiente">18:00</span></span>
         <h3 class="script">Cóctel</h3>
-        <p>En El Molí de la Torre, en El Far d'Empordà, brindamos al aire libre mientras cae la tarde.</p>
+        <p>En El Molí de la Torre, en El Far d'Empordà, brindamos al aire libre mientras se pone el sol. Refresca: traed algo de abrigo.</p>
         <a class="btn claro" data-mapa href="#" target="_blank" rel="noopener">Cómo llegar al Molí</a>
         <figure class="hora-foto slot" style="--ar:.75"><img src="img/lugar.jpg" alt="El Molí de la Torre" data-label="lugar.jpg" loading="lazy" decoding="async"></figure>
         <figure class="hora-pieza" data-pieza="girasoles"><img src="img/girasoles-1.png" alt="" width="350" height="335"></figure>
-      </article>
-      <article class="hora" data-h="18.5">
-        <span class="hora-h ver">Hacia las 18:30</span>
-        <h3 class="script">Se pone el sol</h3>
-        <p>A finales de octubre refresca: traed algo de abrigo. Vestimenta: <span class="pendiente">por decidir</span>.</p>
       </article>
       <article class="hora" data-h="21">
         <span class="hora-h"><span class="pendiente">21:00</span></span>
@@ -675,18 +710,6 @@ html.mov .hora-foto{width:min(46vw,200px,calc((100svh - 500px) * .75))}
         <p>Y a bailar, que sonará <em>Friday I'm in Love</em>.</p>
         <button class="btn claro" data-play aria-label="Poner la canción"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Escucharla</button>
         <figure class="hora-pieza" data-pieza="piano"><img src="img/piano.png" alt="" width="274" height="258"></figure>
-      </article>
-      <article class="hora" data-h="25.5">
-        <span class="hora-h"><span class="pendiente">01:30</span></span>
-        <h3 class="script">La vuelta</h3>
-        <p>Autobuses de vuelta: <span class="pendiente">horarios</span>.</p>
-        <figure class="hora-pieza" data-pieza="avioneta-vuelta"><img src="img/avioneta.png" alt="" width="220" height="110"></figure>
-      </article>
-      <article class="hora" data-h="27">
-        <span class="hora-h"><span class="pendiente">03:00</span></span>
-        <h3 class="script">Y a dormir</h3>
-        <p>Si os quedáis: <span class="pendiente">hoteles cerca del lugar</span>.</p>
-        <figure class="hora-pieza" data-pieza="bola"><img src="img/bola-mundo.png" alt="" width="104" height="127"></figure>
       </article>
       <article class="hora hora-alba" data-h="30">
         <span class="hora-h ver">Amanece</span>
@@ -763,6 +786,8 @@ html.mov .hora-foto{width:min(46vw,200px,calc((100svh - 500px) * .75))}
       <h2 id="dudas-t" data-escribe>Por si acaso</h2>
     </div>
     <details><summary>Un detalle</summary><div><p>Lo más importante para nosotros es que estéis. Si además queréis tener un detalle, os dejamos nuestro número de cuenta.</p><div class="iban"><span class="caps">Titulares: Maria y Pablo</span><code data-iban>ES00 0000 0000 0000 0000 0000</code><button class="btn" data-copiar-iban>Copiar número</button></div></div></details>
+    <details><summary>Qué ponerse</summary><p><span class="pendiente">Código de vestimenta.</span> A finales de octubre refresca por la tarde: traed algo de abrigo.</p></details>
+    <details><summary>Hasta qué hora</summary><p><span class="pendiente">Hora aproximada de fin y horarios del autobús de vuelta.</span></p></details>
     <details><summary>Niños</summary><p><span class="pendiente">Si los niños están invitados.</span></p></details>
     <details><summary>Cómo llegar en coche</summary><p><span class="pendiente">Cómo se llega y si hay aparcamiento.</span></p></details>
     <details><summary>Fotos</summary><p><span class="pendiente">Si queréis una ceremonia sin móviles o un enlace para que los invitados suban sus fotos.</span></p></details>
@@ -983,6 +1008,22 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
   const st = ScrollTrigger.getAll().find(t => t.pin && t.trigger === el);
   if (st){ e.preventDefault(); cierraMenu(); window.scrollTo(0, st.start + 2); }
 }));
+
+/* ---------- barra de abajo: marca dónde estás ---------- */
+(() => {
+  const enlaces = $$('.barra-abajo a'); if (!enlaces.length || !('IntersectionObserver' in window)) return;
+  const destinos = enlaces.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const a = enlaces.find(x => $(x.getAttribute('href')) === e.target); if (a && e.isIntersecting) { enlaces.forEach(x => x.classList.remove('activa')); a.classList.add('activa'); }
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  destinos.forEach(d => io.observe(d));
+  // a las secciones fijas se llega por su principio, igual que desde el menú
+  enlaces.forEach(a => a.addEventListener('click', e => {
+    const el = $(a.getAttribute('href')); if (!el || !window.ScrollTrigger) return;
+    const st = ScrollTrigger.getAll().find(t => t.pin && t.trigger === el);
+    if (st){ e.preventDefault(); window.scrollTo(0, st.start + 2); }
+  }));
+})();
 
 /* ---------- pétalos y lluvia de girasoles ---------- */
 const lluvia = $('#lluvia');
@@ -1349,54 +1390,16 @@ if (hayGsap){
     gsap.to('#portada-pista', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '#inicio', start: 'top top', end: '+=120', scrub: true } });
     limpiezas.push(() => gsap.set([...piezasP, '.portada-fecha', '#portada-pista'], { clearProps: 'all' }));
 
-    /* ---------- la invitación se enciende palabra a palabra ---------- */
-    let partida = null;
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-      partida = new SplitText('#lectura', { type: 'words', wordsClass: 'pal' });
-      gsap.to(partida.words, { opacity: 1, stagger: .1, ease: 'none',
-        scrollTrigger: { trigger: '#lectura', start: 'top 78%', end: 'bottom 45%', scrub: .4 } });
-      ScrollTrigger.refresh();
-    });
-    limpiezas.push(() => { if (partida) partida.revert(); });
 
-    /* ---------- la historia: los años pasan de lado ---------- */
-    const pista = $('#pista-h'), caps = $$('.capitulo');
-    const distancia = () => Math.max(0, pista.scrollWidth - innerWidth);
-    const tlH = gsap.timeline({ scrollTrigger: { trigger: '#historia', start: 'top top', end: () => '+=' + Math.max(distancia() * 2.1, innerHeight * 2.4), pin: true, scrub: .5,
-        invalidateOnRefresh: true, snap: { snapTo: v => Math.round(v * (caps.length - 1)) / (caps.length - 1), duration: { min: .25, max: .6 }, delay: .1, ease: 'power2.inOut' },
-        onUpdate: self => {
-          const cx = innerWidth / 2;
-          caps.forEach(c => { const r = c.getBoundingClientRect(), d = (r.left + r.width / 2 - cx) / innerWidth;
-            gsap.set(c, { rotation: d * 7, y: Math.abs(d) * 40, scale: 1 - Math.min(.12, Math.abs(d) * .14), opacity: 1 - Math.min(.55, Math.abs(d) * .7) }); });
-        } } })
-      .to(pista, { x: () => -distancia(), ease: 'none' }, 0)
-      .fromTo('#anios-punto', { left: '0%' }, { left: '100%', ease: 'none' }, 0);
-    limpiezas.push(() => { tlH.scrollTrigger.kill(); tlH.kill(); gsap.set([pista, ...caps, '#anios-punto'], { clearProps: 'all' }); });
-
-    /* ---------- cuenta atrás: la de verdad, quieta; luego corre hasta cero ---------- */
-    const secCuenta = $('#cuenta');
-    const stC = ScrollTrigger.create({ trigger: secCuenta, start: 'top top', end: '+=230%', pin: true,
-      // quieta un buen rato para leerla; si se suelta mientras corre hacia cero, termina sola
-      snap: { snapTo: (v, st) => (v > .47 && v < .97) ? ((!st || st.direction > 0) ? 1 : .44) : v, duration: { min: .3, max: .9 }, delay: .15, ease: 'power2.inOut' },
-      onUpdate: self => {
-        const p = self.progress, f = tramo(p, .45, .92);
-        if (f <= 0){ if (cuentaManual){ cuentaManual = null; pintaCuenta(false); } }
-        else {
-          const r0 = restante(), tot = r0.d * 86400 + r0.h * 3600 + r0.m * 60 + r0.s;
-          let r = Math.round(tot * (1 - f * f));
-          const d = Math.floor(r / 86400); r -= d * 86400; const h = Math.floor(r / 3600); r -= h * 3600; const m = Math.floor(r / 60);
-          cuentaManual = { d, h, m, s: Math.floor(r - m * 60) }; pintaCuenta(false);
-        }
-        const l = tramo(p, .65, .96);
-        $('.cuenta-luz').style.opacity = l.toFixed(3);
-        secCuenta.classList.toggle('de-dia', l > .5);
-        $('.t-faltan').style.opacity = (1 - tramo(p, .82, .92)).toFixed(3);
-        $('.t-llega').style.opacity = tramo(p, .86, .96).toFixed(3);
-        $('.cuenta-para').style.opacity = $('.guardad').style.opacity = (1 - tramo(p, .42, .52)).toFixed(3);
-        oscuro(self.isActive && l < .5);
-      },
-      onLeave: () => oscuro(false), onEnterBack: () => oscuro(true), onLeaveBack: () => oscuro(false) });
-    limpiezas.push(() => { stC.kill(); cuentaManual = null; pintaCuenta(false); });
+    /* ---------- la historia: un carrusel que se pasa con el dedo (sin engancharse al bajar) ---------- */
+    const pista = $('#pista-h'), caps = $$('.capitulo'), punto = $('#anios-punto');
+    const marcaHistoria = () => {
+      const max = pista.scrollWidth - pista.clientWidth; punto.style.left = (max > 0 ? pista.scrollLeft / max * 100 : 0) + '%';
+      const cx = pista.getBoundingClientRect().left + pista.clientWidth / 2;
+      caps.forEach(c => { const r = c.getBoundingClientRect(), d = Math.min(1, Math.abs(r.left + r.width / 2 - cx) / pista.clientWidth); c.style.opacity = (1 - d * .55).toFixed(3); c.style.transform = 'scale(' + (1 - d * .08).toFixed(3) + ')'; });
+    };
+    pista.addEventListener('scroll', marcaHistoria, { passive: true }); marcaHistoria();
+    limpiezas.push(() => { pista.removeEventListener('scroll', marcaHistoria); caps.forEach(c => { c.style.opacity = c.style.transform = ''; }); });
 
     /* ---------- el día ---------- */
     const dia = $('#dia'), cieloEl = $('#cielo'), horas = $$('.hora'), reloj = $('#reloj');
@@ -1420,7 +1423,7 @@ if (hayGsap){
     const conAncla = horas.filter(h => h.id).map(h => { const a = document.createElement('span'); a.className = 'ancla-hora'; a.id = h.id; h.dataset.ancla = h.id; h.removeAttribute('id'); dia.prepend(a); return { h, a, k: horas.indexOf(h) }; });
     limpiezas.push(() => conAncla.forEach(({ h, a }) => { a.remove(); h.id = h.dataset.ancla; }));
     function mideDia(){
-      dia.style.setProperty('--alto', ((K - .4) * 82 + 100) + 'svh');
+      dia.style.setProperty('--alto', ((K - .4) * 58 + 100) + 'svh');
       const recorrido = () => dia.offsetHeight - innerHeight;
       conAncla.forEach(({ a, k }) => { a.style.top = ((k + NUDO) / K * recorrido()) + 'px'; });
       piezasH.forEach(p => { if (!p) return; const n = p.el.dataset.pieza; if (anchos[n]) p.el.style.setProperty('--pw', n === 'bola' ? 'min(22vw,100px)' : anchos[n] + 'vw'); p.w = p.el.offsetWidth; });
@@ -1438,11 +1441,10 @@ if (hayGsap){
     let uObj = 0, u = 0, antesD = performance.now(), rafD = 0, oscAntes = null;
     const stD = ScrollTrigger.create({ trigger: dia, start: 'top top', end: 'bottom bottom',
       onUpdate: self => { uObj = self.progress * K; },
-      snap: { snapTo: (v, st) => { const uu = v * K; if (uu < NUDO || uu > K - 1 + NUDO) return v; const i = (!st || st.direction > 0) ? Math.ceil(uu - NUDO - .08) : Math.floor(uu - NUDO + .08); return (limita(i, 0, K - 1) + NUDO) / K; }, duration: { min: .3, max: .8 }, delay: .14, ease: 'power2.inOut' },
       onToggle: self => { html.classList.toggle('en-cielo', self.isActive); if (!self.isActive){ oscuro(false); oscAntes = null; } } });
     function pintaDia(){
       const ahora = performance.now(), dt = Math.min(50, ahora - antesD); antesD = ahora;
-      u += (uObj - u) * (1 - Math.exp(-dt * .012)); if (Math.abs(uObj - u) < .0005) u = uObj;
+      u = uObj;
       const r = dia.getBoundingClientRect();
       if (r.bottom > -50 && r.top < innerHeight + 50){
         const W = innerWidth, H = cieloEl.clientHeight, t = tiempo(u);

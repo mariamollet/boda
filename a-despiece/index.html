@@ -292,6 +292,42 @@ input,textarea,.opciones{scroll-margin-top:110px}
 .opciones[aria-invalid="true"] .opcion span{box-shadow:inset 0 0 0 1px #8a3b1f}
 
 /* =========================================================
+   NAVEGACIÓN SIEMPRE A MANO: barra abajo con lo que busca un invitado
+   ========================================================= */
+.btn-menu#abrir-menu{display:none}
+.barra-abajo{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);background:rgba(251,247,238,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 -1px 0 rgba(62,42,26,.12),0 -10px 24px -18px rgba(62,42,26,.5);transform:translateY(110%);transition:transform .5s var(--ease)}
+html:not(.bloqueado) .barra-abajo{transform:none}
+.barra-abajo a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-family:var(--f-caps);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--tinta-2);touch-action:manipulation;transition:background-color .25s,color .25s}
+.barra-abajo a.activa{color:var(--tinta);background:rgba(62,42,26,.07)}
+.barra-abajo a.destacado{background:var(--tinta);color:var(--papel)}
+.barra-abajo a:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.musica{bottom:calc(env(safe-area-inset-bottom) + 74px)}
+.aviso{bottom:calc(env(safe-area-inset-bottom) + 140px)}
+main{padding-bottom:calc(env(safe-area-inset-bottom) + 64px)}
+/* =========================================================
+   LO ESENCIAL: fecha, los dos sitios y confirmar, en una pantalla
+   ========================================================= */
+.esencial{position:relative;background:var(--papel-2) var(--lino);padding:clamp(70px,12vw,110px) var(--margen) clamp(60px,10vw,90px);text-align:center}
+.esencial .dentro{max-width:34rem;margin:0 auto}
+.esencial-dia{margin:0;color:var(--tinta-2)}
+.esencial-fecha{font-size:clamp(2.5rem,11vw,3.6rem);margin:.05em 0 .3em;line-height:1.05}
+.esencial .cuenta-num{margin:4px auto 22px}
+.esencial .cuenta-num b{font-size:clamp(1.3rem,6.4vw,2rem)}
+.esencial .cuenta-num small{color:var(--tinta-2);margin-top:.45rem}
+.lugares{display:grid;gap:12px;text-align:left}
+.lugar-ficha{background:var(--papel);background-image:var(--grano);padding:16px 16px 14px;box-shadow:0 12px 26px -20px rgba(62,42,26,.6);display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.lugar-ficha .caps{grid-column:1/-1;color:var(--oro);font-size:.6rem}
+.lugar-ficha h3{margin:.15rem 0 0;font-family:var(--f-text);font-weight:600;font-size:1.12rem;line-height:1.25}
+.lugar-ficha p{margin:0;font-size:.98rem;color:var(--tinta-2)}
+.lugar-ficha .btn{grid-row:2/4;grid-column:2;min-height:44px;padding:.55rem .95rem;font-size:.6rem}
+.esencial-datos{margin:16px 0 0;display:grid;gap:8px;text-align:left}
+.esencial-datos > div{display:grid;grid-template-columns:6.2em 1fr;gap:10px;padding:8px 2px;border-bottom:1px solid var(--linea)}
+.esencial-datos dt{font-family:var(--f-caps);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2);padding-top:.3em}
+.esencial-datos dd{margin:0;font-size:1rem;line-height:1.4}
+.btn.grande{margin-top:24px;min-height:56px;padding:1rem 2rem;font-size:.74rem}
+.esencial-plazo{margin:.6rem 0 0;font-style:italic;color:var(--tinta-2);font-size:.98rem}
+
+/* =========================================================
    PROPUESTA A · EL DESPIECE DEL SAVE THE DATE
    ========================================================= */
 
@@ -468,6 +504,12 @@ html.mov .tarjeta.por-girar .t-dorso{backface-visibility:hidden;-webkit-backface
 }
 .lugar-pie .botones{margin-top:6px}
 
+/* una sola pantalla para el día */
+html.mov .rotulo h4{font-size:clamp(1.15rem,5vw,1.45rem)}
+html.mov .rotulo p{font-size:clamp(.84rem,3.6vw,.96rem);margin-top:.2rem}
+html.mov .acto-2 h2{font-size:clamp(2.1rem,9.6vw,3.4rem)}
+html.mov .grupo{margin:0}
+
 </style>
 </head>
 <body>
@@ -513,6 +555,7 @@ html.mov .tarjeta.por-girar .t-dorso{backface-visibility:hidden;-webkit-backface
   <a class="monograma" href="#inicio" aria-label="Volver al inicio">M &amp; P</a>
   <button class="btn-menu" id="abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
 </header>
+<nav class="barra-abajo" aria-label="Ir a"><a href="#el-dia">El día</a><a href="#esencial">Dónde</a><a href="#confirmar" class="destacado">Confirmar</a><a href="#dudas">Dudas</a></nav>
 <nav class="menu" id="menu" aria-label="Secciones">
   <div class="menu-adorno adorno" aria-hidden="true"></div>
   <button class="btn-menu cerrar" id="cerrar-menu">Cerrar</button>
@@ -543,7 +586,7 @@ html.mov .tarjeta.por-girar .t-dorso{backface-visibility:hidden;-webkit-backface
      Los textos de cada rótulo están aquí (buscad «pendiente»).
      ========================================================= -->
 <section class="despiece" id="inicio" aria-labelledby="nombres">
-  <div class="anclas" aria-hidden="true"><span id="el-dia"></span><span id="como-llegar"></span><span id="lo-demas"></span><span id="faltan"></span></div>
+  <div class="anclas" aria-hidden="true"><span id="el-dia"></span><span id="faltan"></span></div>
   <div class="esc" id="esc">
 
     <div class="acto acto-1" id="acto-1">
@@ -608,50 +651,6 @@ html.mov .tarjeta.por-girar .t-dorso{backface-visibility:hidden;-webkit-backface
         <p><em>Friday I'm in Love</em>, The Cure</p>
         <div class="mas" hidden><p>Sonará en algún momento de la noche. Si quieres, pídenos la tuya al confirmar.</p></div>
       </article>
-
-      <h3 class="grupo" data-ancla="como-llegar"><span>II</span>Cómo llegar</h3>
-      <article class="rotulo" data-pieza="puerta">
-        <h4>El lugar</h4>
-        <p>El Molí de la Torre · El Far d'Empordà</p>
-        <div class="mas" hidden><p class="significado">La puerta del save the date es la de El Molí de la Torre.</p><p>El cóctel, el banquete y la fiesta son en El Molí de la Torre, en El Far d'Empordà, cerca de Figueres. <span class="pendiente">Dirección completa.</span></p><p><a class="btn" data-mapa href="#" target="_blank" rel="noopener">Abrir el mapa</a></p></div>
-      </article>
-      <article class="rotulo" data-pieza="avioneta">
-        <h4>Autobús</h4>
-        <p>Ida y vuelta; apuntaos al confirmar</p>
-        <div class="mas" hidden><p class="significado">La avioneta, por los viajes que hemos hecho juntos.</p><p><span class="pendiente">Desde dónde sale, a qué hora, y los horarios de vuelta.</span></p><p>Indicadlo al confirmar para reservaros sitio.</p></div>
-      </article>
-      <article class="rotulo" data-pieza="mapa">
-        <h4>En coche</h4>
-        <p><span class="pendiente">Cómo se llega y si hay aparcamiento</span></p>
-        <div class="mas" hidden><p><span class="pendiente">Cómo se llega en coche y si hay aparcamiento.</span></p></div>
-      </article>
-      <article class="rotulo" data-pieza="bola">
-        <h4>Dónde dormir</h4>
-        <p><span class="pendiente">Hoteles cerca del lugar</span></p>
-        <div class="mas" hidden><p><span class="pendiente">Hoteles cercanos y, si lo hay, un código de descuento.</span></p></div>
-      </article>
-
-      <h3 class="grupo" data-ancla="lo-demas"><span>III</span>Lo demás</h3>
-      <article class="rotulo" data-pieza="cinta">
-        <h4>Qué ponerse</h4>
-        <p><span class="pendiente">Por decidir</span>; por la tarde refresca</p>
-        <div class="mas" hidden><p class="significado">La cinta es la medida del Pilar: Zaragoza, de donde es Pablo.</p><p><span class="pendiente">Código de vestimenta.</span></p><p>Será a finales de octubre: por la tarde puede refrescar, así que traed algo de abrigo para el exterior.</p></div>
-      </article>
-      <article class="rotulo" data-pieza="pelota">
-        <h4>Niños</h4>
-        <p><span class="pendiente">Si los niños están invitados</span></p>
-        <div class="mas" hidden><p><span class="pendiente">Si los niños están invitados y si habrá algo para ellos.</span></p></div>
-      </article>
-      <article class="rotulo" data-pieza="cafe">
-        <h4>Un detalle</h4>
-        <p>Lo más importante es que estéis</p>
-        <div class="mas" hidden><p>Lo más importante para nosotros es que estéis. Si además queréis tener un detalle, os dejamos nuestro número de cuenta.</p><div class="iban"><span class="caps">Titulares: Maria y Pablo</span><code data-iban>ES00 0000 0000 0000 0000 0000</code><button class="btn" data-copiar-iban>Copiar número</button></div></div>
-      </article>
-      <article class="rotulo" data-pieza="postal">
-        <h4>Confirmad</h4>
-        <p>Antes del <span class="pendiente">fecha por decidir</span></p>
-        <div class="mas" hidden><p>Contestad la tarjeta de respuesta que hay más abajo.</p><p><a class="btn" href="#confirmar" data-cierra-nota>Ir a la tarjeta</a></p></div>
-      </article>
     </div>
 
     <div class="acto acto-3" id="acto-3">
@@ -667,6 +666,26 @@ html.mov .tarjeta.por-girar .t-dorso{backface-visibility:hidden;-webkit-backface
     </div>
 
     <p class="esc-pista" id="esc-pista" aria-hidden="true">Desliza</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     LO ESENCIAL: la fecha, los dos sitios y confirmar
+     ========================================================= -->
+<section class="esencial" id="esencial" aria-labelledby="esencial-t">
+  <div class="dentro">
+    <p class="caps esencial-dia">Sábado</p>
+    <h2 class="script esencial-fecha" id="esencial-t">30 de octubre de 2027</h2>
+    <div class="lugares">
+      <article class="lugar-ficha"><span class="caps">Ceremonia · <span class="pendiente">--:--</span></span><h3>Iglesia de Sant Martí d'Empúries</h3><p>Frente al mar</p><a class="btn claro" data-mapa-iglesia href="#" target="_blank" rel="noopener">Cómo llegar</a></article>
+      <article class="lugar-ficha"><span class="caps">Cóctel, banquete y fiesta</span><h3>El Molí de la Torre</h3><p>El Far d'Empordà</p><a class="btn claro" data-mapa href="#" target="_blank" rel="noopener">Cómo llegar</a></article>
+    </div>
+    <dl class="esencial-datos">
+      <div><dt>Autobús</dt><dd><span class="pendiente">Salida, hora de ida y horarios de vuelta.</span> Apuntaos al confirmar.</dd></div>
+      <div><dt>Dónde dormir</dt><dd><span class="pendiente">Hoteles cercanos y, si lo hay, un código de descuento.</span></dd></div>
+    </dl>
+    <a class="btn grande" href="#confirmar">Confirmar asistencia</a>
+    <p class="esencial-plazo">Antes del <span class="pendiente">fecha por decidir</span></p>
   </div>
 </section>
 
@@ -714,43 +733,6 @@ html.mov .tarjeta.por-girar .t-dorso{backface-visibility:hidden;-webkit-backface
       <button class="redondo" id="baraja-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
       <span class="baraja-cuenta" id="baraja-cuenta" aria-live="polite">1 / 4</span>
       <button class="redondo" id="baraja-sig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-    </div>
-
-    <div class="titulo t-comparar">
-      <h2 data-escribe>Entonces y ahora</h2>
-      <span class="caps" data-sube>Arrastra la línea</span>
-    </div>
-    <div class="comparar" id="comparar" data-sube>
-      <figure class="slot comparar-foto" style="--ar:.8"><img src="img/antes.jpg" alt="Nosotros al principio" data-label="antes.jpg" loading="lazy" decoding="async"></figure>
-      <figure class="slot comparar-foto comparar-ahora" style="--ar:.8"><img src="img/ahora.jpg" alt="Nosotros ahora" data-label="ahora.jpg" loading="lazy" decoding="async"></figure>
-      <span class="comparar-linea" aria-hidden="true"><i></i></span>
-      <span class="comparar-et a" aria-hidden="true">Antes</span><span class="comparar-et b" aria-hidden="true">Ahora</span>
-      <input class="comparar-rango" id="comparar-rango" type="range" min="0" max="100" value="50" aria-label="Comparar la foto de antes con la de ahora">
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================
-     DÓNDE: la foto del lugar pasa de tarjeta a pantalla completa
-     (foto en img/lugar.jpg, mejor en vertical 3:4)
-     ========================================================= -->
-<section class="seccion donde" id="donde" aria-labelledby="donde-t">
-  <div class="dentro">
-    <div class="titulo">
-      <h2 id="donde-t" data-escribe>Dónde</h2>
-      <span class="caps" data-sube>Ceremonia y celebración</span>
-    </div>
-  </div>
-  <div class="lugar" id="lugar">
-    <div class="lugar-marco" id="lugar-marco">
-      <figure class="slot" style="--ar:.75"><img src="img/lugar.jpg" alt="El lugar de la celebración" data-label="lugar.jpg" loading="lazy" decoding="async"></figure>
-    </div>
-    <div class="lugar-pie" id="lugar-pie">
-      <span class="caps">Os esperamos en</span>
-      <span class="script">El Molí de la Torre</span>
-      <span class="lugar-dir">El Far d'Empordà · <span class="pendiente">dirección completa</span></span>
-      <span class="lugar-dir">La ceremonia, antes, en la iglesia de Sant Martí d'Empúries</span>
-      <span class="botones"><a class="btn claro sobre-oscuro" data-mapa href="#" target="_blank" rel="noopener">El Molí</a><a class="btn claro sobre-oscuro" data-mapa-iglesia href="#" target="_blank" rel="noopener">La iglesia</a></span>
     </div>
   </div>
 </section>
@@ -831,6 +813,9 @@ html.mov .tarjeta.por-girar .t-dorso{backface-visibility:hidden;-webkit-backface
       <h2 id="dudas-t" data-escribe>Por si acaso</h2>
     </div>
     <details><summary>Un detalle</summary><div><p>Lo más importante para nosotros es que estéis. Si además queréis tener un detalle, os dejamos nuestro número de cuenta.</p><div class="iban"><span class="caps">Titulares: Maria y Pablo</span><code data-iban>ES00 0000 0000 0000 0000 0000</code><button class="btn" data-copiar-iban>Copiar número</button></div></div></details>
+    <details><summary>Qué ponerse</summary><p><span class="pendiente">Código de vestimenta.</span> A finales de octubre refresca por la tarde: traed algo de abrigo.</p></details>
+    <details><summary>Niños</summary><p><span class="pendiente">Si los niños están invitados.</span></p></details>
+    <details><summary>En coche</summary><p><span class="pendiente">Cómo se llega y si hay aparcamiento.</span></p></details>
     <details><summary>Hasta qué hora</summary><p><span class="pendiente">Hora aproximada de fin y último autobús.</span></p></details>
     <details><summary>Alergias</summary><p>Decídnoslo al confirmar y avisaremos al catering.</p></details>
     <details><summary>Fotos</summary><p><span class="pendiente">Si queréis una ceremonia sin móviles o un enlace para que los invitados suban sus fotos.</span></p></details>
@@ -1051,6 +1036,22 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
   const st = ScrollTrigger.getAll().find(t => t.pin && t.trigger === el);
   if (st){ e.preventDefault(); cierraMenu(); window.scrollTo(0, st.start + 2); }
 }));
+
+/* ---------- barra de abajo: marca dónde estás ---------- */
+(() => {
+  const enlaces = $$('.barra-abajo a'); if (!enlaces.length || !('IntersectionObserver' in window)) return;
+  const destinos = enlaces.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const a = enlaces.find(x => $(x.getAttribute('href')) === e.target); if (a && e.isIntersecting) { enlaces.forEach(x => x.classList.remove('activa')); a.classList.add('activa'); }
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  destinos.forEach(d => io.observe(d));
+  // a las secciones fijas se llega por su principio, igual que desde el menú
+  enlaces.forEach(a => a.addEventListener('click', e => {
+    const el = $(a.getAttribute('href')); if (!el || !window.ScrollTrigger) return;
+    const st = ScrollTrigger.getAll().find(t => t.pin && t.trigger === el);
+    if (st){ e.preventDefault(); window.scrollTo(0, st.start + 2); }
+  }));
+})();
 
 /* ---------- pétalos y lluvia de girasoles ---------- */
 const lluvia = $('#lluvia');
@@ -1365,6 +1366,14 @@ rotulos.forEach(r => {
 /* las piezas sin rótulo enseñan lo que significan */
 const SIN_ROTULO = {
   pareja:  { sub: 'Maria & Pablo', titulo: 'Nosotros', texto: P('Maria es de Terrassa y Pablo de Zaragoza. Él madruga para hacer deporte; ella trasnocha aprendiendo cosas nuevas.') },
+  mapa:    { sub: 'Barcelona', titulo: 'El mapa', texto: '<p>Barcelona, 2023: donde empezó todo.</p>' },
+  avioneta:{ sub: 'Los viajes', titulo: 'La avioneta', texto: '<p>Por los viajes que hemos hecho juntos.</p>' },
+  puerta:  { sub: 'El Far d\'Empordà', titulo: 'La puerta', texto: '<p>La puerta de El Molí de la Torre, donde lo celebraremos.</p><p><a class="btn" data-mapa href="#" target="_blank" rel="noopener">Cómo llegar</a></p>' },
+  bola:    { sub: 'Ocho viajes', titulo: 'La bola del mundo', texto: P('Sri Lanka, Lisboa, París, Bérgamo, Roma, Madrid, Uganda y Londres.') },
+  postal:  { sub: 'Sri Lanka', titulo: 'La postal', texto: P('En cada viaje compramos dos postales, y cada uno escribe en la suya lo que más le ha gustado.') },
+  cinta:   { sub: 'Zaragoza', titulo: 'La cinta', texto: '<p>Es la medida del Pilar: representa Zaragoza, de donde es Pablo.</p>' },
+  pelota:  { sub: '', titulo: 'La pelota', texto: P('Pablo jugaba a balonmano de pequeño.') },
+  cafe:    { sub: '', titulo: 'El café', texto: P('Los fines de semana: pilates, un paseo con un café en la mano y sentarnos en un parque a hablar.') },
   girasol: { sub: '', titulo: 'El girasol', texto: '<p>A Maria le encantan los girasoles, y Pablo siempre se los regala.</p>' },
   paseo:   { sub: 'Comarruga', titulo: 'El paseo', texto: '<p>Comarruga, donde vamos los veranos.</p>' }
 };
@@ -1385,9 +1394,6 @@ function anclasEnSuSitio(){
 function anclasJuntas(){ ['el-dia', 'como-llegar', 'lo-demas', 'faltan'].forEach(id => { const a = $('#' + id); if (a) anclas.appendChild(a); }); }
 anclasEnSuSitio();
 
-/* ---------- antes y ahora ---------- */
-const comparar = $('#comparar'), rango = $('#comparar-rango');
-rango.addEventListener('input', () => comparar.style.setProperty('--pos', rango.value + '%'));
 
 /* =========================================================
    MOVIMIENTO (solo si el móvil no pide «reducir movimiento»)
@@ -1465,41 +1471,26 @@ if (hayGsap){
       datos.forEach(d => { const dx = d.A.cx - cxL, dy = d.A.cy - cyL, l = Math.hypot(dx, dy) || 1; d.dir = [dx / l, dy / l]; });
       fecha.style.width = Lw + 'px'; L.fecha = { x: Lx, y: topL + Lh * .9 };
 
-      // --- II. columna ---
-      const cw = Math.min(W, 880), ox = (W - cw) / 2, hueco = Math.max(26, H * .05);
-      let y = seguro + 12;
+      // --- II. el día, en una sola pantalla: las cinco piezas del día con su rótulo; las demás salen volando ---
+      const cw = Math.min(W, 620), ox = (W - cw) / 2;
+      let y = seguro + 6;
       const coloca = (el, x, w) => { const h = alto(el, w); altos.set(el, { x, y, w, h }); return h; };
-      y += coloca(cabecera, ox, cw) + H * .035;
-      // vosotros, en el centro, como el ovillo del plato
-      const pw = Math.min(cw * .3, H * .36 * .364);
-      D.pareja.B = { cx: W / 2, cy: y + pw / .364 / 2, w: pw, r: 0 }; y += pw / .364 + H * .05;
-      let lado = 0;
-      [...columna.children].forEach(el => {
-        if (el === cabecera) return;
-        if (el.classList.contains('grupo')){
-          if (el.dataset.ancla === 'como-llegar' && D.paseo){ // el paseo (Comarruga), suelto, antes de «Cómo llegar»
-            const pw2 = Math.min(cw * .5, 260); D.paseo.B = { cx: W / 2, cy: y + pw2 / D.paseo.ar / 2, w: pw2, r: -2 }; y += pw2 / D.paseo.ar + hueco * .5;
-          }
-          if (el.dataset.ancla === 'lo-demas'){ // el girasol suelto, entre grupos
-            const gw = Math.min(cw * .2, 120); D.girasol.B = { cx: W / 2, cy: y + gw / 2, w: gw, r: -8 }; y += gw + hueco * .6;
-          }
-          y += coloca(el, ox, cw) + hueco * .55; return;
-        }
-        const d = D[el.dataset.pieza]; if (!d) return;
-        const izq = lado++ % 2 === 0;
+      y += coloca(cabecera, ox, cw) + 4;
+      grupos.forEach(g => { y += coloca(g, ox, cw) + 6; });
+      const filas = rotulos.filter(r => D[r.dataset.pieza]);
+      const libre = H - y - 84, fila = libre / Math.max(1, filas.length);
+      filas.forEach((el, k) => {
+        const d = D[el.dataset.pieza], izq = k % 2 === 0;
         const ar = d.ar || (d.A.w / alto(d.el, d.A.w));
-        let w = cw * ({ figurita: .13, cinta: .05, pelota: .15, bola: .2, postal: .34, cancion: .42, tostada: .36, cafe: .4, piano: .38, girasoles: .4, puerta: .46, mapa: .44, paseo: .44, avioneta: .42 }[d.n] || .36);
-        w = Math.min(w, H * .3 * ar, cw * .46);
-        const ph = w / ar, lw = cw * .42;
-        el.classList.toggle('der', !izq);
-        const lh = alto(el, lw), fila = Math.max(ph, lh);
-        const cx = ox + cw * (izq ? .29 : .71);
-        d.B = { cx, cy: y + fila / 2, w, r: d.n === 'cancion' ? 0 : R(-6, 6) };
-        altos.set(el, { x: izq ? ox + cw * .53 : ox + cw * .05, y: y + fila / 2 - lh / 2, w: lw, h: lh, izq });
-        y += fila + hueco;
+        let w = Math.min(cw * ({ figurita: .14, cancion: .44, piano: .3, girasoles: .32, tostada: .34 }[d.n] || .32), fila * .86 * ar);
+        const lw = cw * .46; el.classList.toggle('der', !izq);
+        const lh = alto(el, lw), cy = y + fila * (k + .5);
+        d.B = { cx: ox + cw * (izq ? .27 : .73), cy, w, r: d.n === 'cancion' ? 0 : R(-5, 5) };
+        altos.set(el, { x: izq ? ox + cw * .52 : ox + cw * .02, y: cy - lh / 2, w: lw, h: lh, izq, k });
       });
-      const finCol = y;
-      camMax = Math.max(0, finCol - H * .72);
+      // las que no son del día se van fuera, cada una hacia su lado
+      datos.forEach(d => { if (d.B) return; d.B = { cx: d.A.cx + d.dir[0] * W * 1.15, cy: d.A.cy + d.dir[1] * H * .95 - H * .1, w: d.A.w * 1.1, r: d.A.r + d.giro }; });
+      camMax = 0;
 
       // --- III. el salón ---
       const a3 = acto3.offsetHeight, top3 = (parseFloat(getComputedStyle(acto3).top) || 54) + a3 + 14;
@@ -1518,16 +1509,15 @@ if (hayGsap){
       suelo.style.left = sx + 'px'; suelo.style.right = 'auto'; suelo.style.width = sw + 'px';
 
       // --- duración de cada tramo (en píxeles de scroll) ---
-      T.quieto = H * .3; T.abre = H * .95; T.viaje = camMax; T.cae = H * 1.15; T.final = H * 1.05;
+      T.quieto = H * .25; T.abre = H * .8; T.viaje = H * .55; T.cae = H * .9; T.final = H * .55;
       T.a = T.quieto; T.b = T.a + T.abre; T.c = T.b + T.viaje; T.d = T.c + T.cae; T.e = T.d + T.final;
       total = T.e;
       despiece.style.setProperty('--alto', (total + H) + 'px');
       // anclas del menú
-      const enCol = el => T.b + Math.max(0, Math.min(camMax, altos.get(el).y - H * .16));
-      grupos.forEach(g => { const a = $('#' + g.dataset.ancla); if (a) a.style.setProperty('--t', enCol(g) + 'px'); });
+      $('#el-dia').style.setProperty('--t', (T.b + T.viaje * .3) + 'px');
       $('#faltan').style.setProperty('--t', (T.d + T.final * .2) + 'px');
       // tamaño base de cada pieza: el de la columna (las demás se consiguen con scale)
-      datos.forEach(d => { if (!d.B) d.B = d.A; d.base = d.B.w; d.el.style.width = d.base + 'px'; d.alto = d.ar ? d.base / d.ar : d.el.offsetHeight; });
+      datos.forEach(d => { d.base = d.B.w; d.el.style.width = d.base + 'px'; d.alto = d.ar ? d.base / d.ar : d.el.offsetHeight; });
       // los rótulos, a su sitio
       altos.forEach((v, el) => { el.style.width = v.w + 'px'; });
     }
@@ -1541,7 +1531,7 @@ if (hayGsap){
     let st = 0, stObj = 0, llegada = 0, antes = performance.now(), raf = 0, zModo = '';
     function pinta(){
       const ahora = performance.now(), dt = Math.min(50, ahora - antes); antes = ahora;
-      st += (stObj - st) * (1 - Math.exp(-dt * .014)); if (Math.abs(stObj - st) < .3) st = stObj;
+      st = stObj;
       const e = tramo(st, T.a, T.b), cam = limita(st - T.b, 0, camMax), c = tramo(st, T.c, T.d);
       const t = ahora / 1000;
       // orden de delante a atrás: el del collage hasta que empiezan a caer
@@ -1602,7 +1592,7 @@ if (hayGsap){
         let o = vis;
         if (el.classList.contains('rotulo')){
           const d = D[el.dataset.pieza];
-          const rv = suave(tramo(d ? d.py : yy, H * .97, H * .8)) * vis;
+          const rv = suave(tramo(e, .5 + (v.k || 0) * .08, .78 + (v.k || 0) * .08)) * (1 - tramo(c, 0, .18));
           o = rv; el._rv = rv;
           el.style.transform = 'translate3d(' + (v.x + (1 - rv) * (v.izq ? 14 : -14)).toFixed(1) + 'px,' + yy.toFixed(1) + 'px,0)';
         } else el.style.transform = 'translate3d(' + v.x + 'px,' + yy.toFixed(1) + 'px,0)';
@@ -1632,13 +1622,6 @@ if (hayGsap){
       trigger: despiece, start: 'top top', end: 'bottom bottom',
       onUpdate: self => { stObj = self.scroll() - self.start; },
       onRefresh: self => { stObj = self.scroll() - self.start; },
-      snap: { snapTo: (v, self) => {
-        // solo se coloca sola si el dedo la deja a medio abrir o a medio caer, y siempre hacia donde iba
-        const s = v * total, baja = !self || self.direction > 0;
-        if (s > T.a * .5 && s < T.b - 2) return (baja ? (s < T.a * .5 + 90 ? 0 : T.b + 1) : (s > T.b - 90 ? T.b + 1 : 0)) / total;
-        if (s > T.c + 2 && s < T.d) return (baja ? (s < T.c + 60 ? T.c - 1 : T.d + T.final * .2) : (s > T.d - 60 ? T.d + T.final * .2 : T.c - 1)) / total;
-        return v;
-      }, duration: { min: .35, max: .9 }, delay: .12, ease: 'power2.inOut', inertia: false }
     });
     limpiezas.push(() => stD.kill());
 
@@ -1726,21 +1709,7 @@ if (hayGsap){
     } });
     limpiezas.push(() => { gsap.set(cartas, { clearProps: 'all' }); cartas.forEach(c => { c.classList.remove('arriba'); c.removeAttribute('aria-hidden'); c.style.zIndex = ''; }); });
 
-    /* el antes y ahora se mueve una vez para que se vea que se puede arrastrar */
-    ScrollTrigger.create({ trigger: comparar, start: 'top 70%', once: true, onEnter: () => {
-      const o = { v: 50 };
-      gsap.timeline().to(o, { v: 26, duration: .9, ease: 'power2.inOut' }).to(o, { v: 74, duration: 1.1, ease: 'power2.inOut' }).to(o, { v: 50, duration: .8, ease: 'power2.inOut' })
-        .eventCallback('onUpdate', () => { comparar.style.setProperty('--pos', o.v.toFixed(1) + '%'); rango.value = Math.round(o.v); });
-    } });
 
-    /* ---------------- 3. DÓNDE: la foto crece hasta ocupar la pantalla ---------------- */
-    const tlLugar = gsap.timeline({ scrollTrigger: { trigger: '#lugar', start: 'top top', end: '+=130%', pin: true, scrub: .6,
-      onUpdate: self => oscuro(self.progress > .45 && self.isActive), onLeave: () => oscuro(false), onLeaveBack: () => oscuro(false) } })
-      .fromTo('#lugar-marco', { scale: .62, rotation: -4, '--borde': 1 }, { scale: 1, rotation: 0, '--borde': 0, duration: 1, ease: 'power2.inOut' }, 0)
-      .fromTo('#lugar-marco img', { scale: 1.3 }, { scale: 1, duration: 1.3, ease: 'none' }, 0)
-      .fromTo('#lugar-pie', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .35 }, .95)
-      .to({}, { duration: .35 });
-    limpiezas.push(() => { tlLugar.scrollTrigger.kill(); tlLugar.kill(); gsap.set(['#lugar-marco', '#lugar-marco img', '#lugar-pie'], { clearProps: 'all' }); oscuro(false); });
 
     /* ---------------- 4. CONFIRMAR: la postal se da la vuelta ---------------- */
     const tarjeta = $('#tarjeta');

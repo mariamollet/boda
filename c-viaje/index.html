@@ -292,6 +292,42 @@ input,textarea,.opciones{scroll-margin-top:110px}
 .opciones[aria-invalid="true"] .opcion span{box-shadow:inset 0 0 0 1px #8a3b1f}
 
 /* =========================================================
+   NAVEGACIÓN SIEMPRE A MANO: barra abajo con lo que busca un invitado
+   ========================================================= */
+.btn-menu#abrir-menu{display:none}
+.barra-abajo{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);background:rgba(251,247,238,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 -1px 0 rgba(62,42,26,.12),0 -10px 24px -18px rgba(62,42,26,.5);transform:translateY(110%);transition:transform .5s var(--ease)}
+html:not(.bloqueado) .barra-abajo{transform:none}
+.barra-abajo a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-family:var(--f-caps);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--tinta-2);touch-action:manipulation;transition:background-color .25s,color .25s}
+.barra-abajo a.activa{color:var(--tinta);background:rgba(62,42,26,.07)}
+.barra-abajo a.destacado{background:var(--tinta);color:var(--papel)}
+.barra-abajo a:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.musica{bottom:calc(env(safe-area-inset-bottom) + 74px)}
+.aviso{bottom:calc(env(safe-area-inset-bottom) + 140px)}
+main{padding-bottom:calc(env(safe-area-inset-bottom) + 64px)}
+/* =========================================================
+   LO ESENCIAL: fecha, los dos sitios y confirmar, en una pantalla
+   ========================================================= */
+.esencial{position:relative;background:var(--papel-2) var(--lino);padding:clamp(70px,12vw,110px) var(--margen) clamp(60px,10vw,90px);text-align:center}
+.esencial .dentro{max-width:34rem;margin:0 auto}
+.esencial-dia{margin:0;color:var(--tinta-2)}
+.esencial-fecha{font-size:clamp(2.5rem,11vw,3.6rem);margin:.05em 0 .3em;line-height:1.05}
+.esencial .cuenta-num{margin:4px auto 22px}
+.esencial .cuenta-num b{font-size:clamp(1.3rem,6.4vw,2rem)}
+.esencial .cuenta-num small{color:var(--tinta-2);margin-top:.45rem}
+.lugares{display:grid;gap:12px;text-align:left}
+.lugar-ficha{background:var(--papel);background-image:var(--grano);padding:16px 16px 14px;box-shadow:0 12px 26px -20px rgba(62,42,26,.6);display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.lugar-ficha .caps{grid-column:1/-1;color:var(--oro);font-size:.6rem}
+.lugar-ficha h3{margin:.15rem 0 0;font-family:var(--f-text);font-weight:600;font-size:1.12rem;line-height:1.25}
+.lugar-ficha p{margin:0;font-size:.98rem;color:var(--tinta-2)}
+.lugar-ficha .btn{grid-row:2/4;grid-column:2;min-height:44px;padding:.55rem .95rem;font-size:.6rem}
+.esencial-datos{margin:16px 0 0;display:grid;gap:8px;text-align:left}
+.esencial-datos > div{display:grid;grid-template-columns:6.2em 1fr;gap:10px;padding:8px 2px;border-bottom:1px solid var(--linea)}
+.esencial-datos dt{font-family:var(--f-caps);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2);padding-top:.3em}
+.esencial-datos dd{margin:0;font-size:1rem;line-height:1.4}
+.btn.grande{margin-top:24px;min-height:56px;padding:1rem 2rem;font-size:.74rem}
+.esencial-plazo{margin:.6rem 0 0;font-style:italic;color:var(--tinta-2);font-size:.98rem}
+
+/* =========================================================
    PROPUESTA C · EL VIAJE
    ========================================================= */
 /* ---------- portada: el save the date ---------- */
@@ -427,7 +463,7 @@ html.mov .hoja-cara{box-shadow:0 18px 30px -26px rgba(62,42,26,.55)}
 .destino-cab .script{display:block;font-size:clamp(3.1rem,14vw,5rem);line-height:1.08}
 .destino-foto{max-width:420px;margin:0 auto}
 .destino-foto img{aspect-ratio:3/4;object-fit:cover}
-.destino-puerta{display:block;width:min(100%,520px);height:auto;margin:30px auto 0}
+#destino-puerta{display:block;width:min(100%,520px);margin:30px auto 0}
 .destino-pie{text-align:center;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:.35rem}
 .destino-pie .caps{color:var(--tinta-2)}
 .destino-pie .script{font-size:clamp(2.4rem,11vw,3.6rem);line-height:1.1}
@@ -439,7 +475,7 @@ html.mov .destino-cab{position:absolute;left:0;right:0;top:calc(env(safe-area-in
 html.mov .destino-foto{position:absolute;inset:0;max-width:none;margin:0;z-index:1;will-change:clip-path}
 html.mov .destino-foto .slot,html.mov .destino-foto .slot.vacio{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 html.mov .destino-foto img{width:100%;height:100%;aspect-ratio:auto;transform:scale(var(--zoom-foto,1.25));will-change:transform}
-html.mov .destino-puerta{position:absolute;left:50%;top:54%;width:min(96vw,560px);margin:0;z-index:2;transform-origin:var(--ox,55.9%) var(--oy,70%);will-change:transform,opacity}
+html.mov #destino-puerta{position:absolute;left:0;top:0;width:min(96vw,560px);margin:0;z-index:2;will-change:transform,opacity}
 html.mov .destino-pie{position:absolute;left:0;right:0;bottom:0;margin:0;padding:45% var(--margen) calc(env(safe-area-inset-bottom) + 86px);color:var(--papel);background:linear-gradient(0deg,rgba(40,26,14,.82),rgba(40,26,14,0));opacity:0;z-index:4}
 html.mov .destino-pie .caps{color:var(--oro-claro)}
 html.mov .destino-pie .pendiente{background:rgba(251,247,238,.18)}
@@ -484,6 +520,49 @@ html.mov .destino-pie .caps{color:var(--papel)}
 .destino-foto .slot.vacio::after{top:22%;bottom:auto}
 .parada-texto h3,.parada-texto p{position:relative;z-index:5}
 html.mov .cuenta{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+
+/* ======== versión corta y clara ======== */
+/* lo esencial, como panel de salidas */
+.esencial-panel .lugares{margin:22px auto 0;max-width:460px}
+.esencial-panel .lugar-ficha{color:var(--tinta)}
+.esencial-panel .esencial-datos{max-width:460px;margin:16px auto 0}
+.esencial-panel .esencial-datos > div{border-bottom-color:rgba(251,247,238,.18)}
+.esencial-panel .esencial-datos dt{color:var(--oro-claro)}
+.esencial-panel .esencial-datos dd{color:var(--papel)}
+.esencial-panel .esencial-datos .pendiente{background:rgba(251,247,238,.16)}
+.btn.grande.claro-sobre{background:var(--papel);color:var(--tinta)}
+.esencial-panel{padding-top:clamp(70px,12vw,100px);padding-bottom:clamp(60px,10vw,90px)}
+/* la ruta: cada parada es una fila (foto a un lado, texto al otro) y la avioneta vuela por el centro */
+.viaje{padding-top:clamp(70px,12vw,110px);padding-bottom:clamp(70px,12vw,110px)}
+.viaje-cab{margin-bottom:46px}
+.paradas{gap:clamp(40px,9vw,64px);max-width:560px}
+.parada,.parada-final{width:100%!important;margin:0!important;display:grid;grid-template-columns:44% 1fr;column-gap:12%;align-items:start}
+.parada:nth-child(even){grid-template-columns:1fr 44%}
+.parada:nth-child(even) > .postal-foto,.parada:nth-child(even) > .comparar{grid-column:2;grid-row:1}
+.parada:nth-child(even) > .parada-texto{grid-column:1;grid-row:1;text-align:right}
+.parada-texto{padding:2px 0 0}
+.parada-texto h3{font-size:clamp(1.6rem,7.2vw,2.2rem)}
+.parada-texto p{font-size:.98rem;line-height:1.42}
+.sello,.parada:nth-child(even) .sello{width:66px;height:66px;top:-26px;left:calc(50% - 33px);right:auto}
+.sello-arriba,.sello-abajo{font-size:.36rem;max-width:54px;letter-spacing:.12em}
+.sello-medio{font-size:.68rem}
+.avion{width:min(24vw,104px)}
+/* el itinerario, ya desplegado */
+html.mov .itinerario{padding:clamp(70px,12vw,110px) var(--margen)}
+html.mov .itinerario-fijo{height:auto;padding:0;display:block;overflow:visible}
+html.mov .pliego{perspective:none}
+/* la puerta en 3D */
+html.mov .destino-fijo{perspective:820px;perspective-origin:50% 58%}
+.puerta-3d{position:relative;aspect-ratio:564/372;transform-style:preserve-3d}
+.puerta-marco{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hoja-puerta{position:absolute;top:58.6%;height:39.8%;width:13.3%;transform-style:preserve-3d;will-change:transform}
+.hoja-puerta.izq{left:39.36%;transform-origin:0 50%}
+.hoja-puerta.der{left:52.66%;transform-origin:100% 50%}
+.hoja-puerta img{width:100%;height:100%;display:block}
+.hoja-puerta::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(28,17,8,var(--sombra,0)),rgba(28,17,8,calc(var(--sombra,0) * .35)))}
+.hoja-puerta.der::after{background:linear-gradient(270deg,rgba(28,17,8,var(--sombra,0)),rgba(28,17,8,calc(var(--sombra,0) * .35)))}
+.puerta-luz{position:absolute;left:39.36%;top:58.6%;width:26.6%;height:39.8%;background:radial-gradient(ellipse at 50% 75%,rgba(255,240,205,.95),rgba(255,226,170,.55) 45%,rgba(255,226,170,0) 78%);opacity:0;pointer-events:none}
+html:not(.mov) .hoja-puerta,html:not(.mov) .puerta-luz{display:block}
 
 </style>
 </head>
@@ -530,12 +609,13 @@ html.mov .cuenta{min-height:100vh;min-height:100svh;display:flex;flex-direction:
   <a class="monograma" href="#inicio" aria-label="Volver al inicio">M &amp; P</a>
   <button class="btn-menu" id="abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
 </header>
+<nav class="barra-abajo" aria-label="Ir a"><a href="#itinerario">El día</a><a href="#esencial">Dónde</a><a href="#confirmar" class="destacado">Confirmar</a><a href="#dudas">Dudas</a></nav>
 <nav class="menu" id="menu" aria-label="Secciones">
   <div class="menu-adorno adorno" aria-hidden="true"></div>
   <button class="btn-menu cerrar" id="cerrar-menu">Cerrar</button>
   <ol>
     <li><a href="#viaje"><span>Nuestro viaje</span></a></li>
-    <li><a href="#cuenta"><span>Cuánto falta</span></a></li>
+    <li><a href="#esencial"><span>Cuánto falta</span></a></li>
     <li><a href="#itinerario"><span>El día</span></a></li>
     <li><a href="#donde"><span>Dónde</span></a></li>
     <li><a href="#confirmar"><span>Confirmar</span></a></li>
@@ -576,6 +656,40 @@ html.mov .cuenta{min-height:100vh;min-height:100svh;display:flex;flex-direction:
     <p class="portada-fecha"><span class="script" id="fecha-script">30 de octubre</span><span class="caps">2027</span></p>
   </div>
   <p class="portada-pista" id="portada-pista" aria-hidden="true">Desliza</p>
+</section>
+
+<!-- =========================================================
+     LO ESENCIAL, como un panel de salidas: cuánto falta, los dos
+     sitios con su mapa y confirmar
+     ========================================================= -->
+<section class="seccion cuenta oscura esencial-panel" id="esencial" aria-labelledby="cuenta-t">
+  <div class="dentro">
+    <div class="panel">
+      <h2 class="panel-titulo caps" id="cuenta-t">Próxima salida</h2>
+      <dl class="panel-filas">
+        <div><dt>Destino</dt><dd><b class="flaps" data-texto="NUESTRA BODA">NUESTRA BODA</b></dd></div>
+        <div><dt>Fecha</dt><dd><b class="flaps" data-texto="30·10·27">30·10·27</b></dd></div>
+        <div><dt>Estado</dt><dd><b class="flaps" data-texto="A TIEMPO">A TIEMPO</b></dd></div>
+      </dl>
+      <p class="panel-faltan caps">Faltan</p>
+      <div class="cuenta-num" aria-label="Cuenta atrás">
+        <div><b class="flaps" id="c-dias">000</b><small>días</small></div>
+        <div><b class="flaps" id="c-horas">00</b><small>horas</small></div>
+        <div><b class="flaps" id="c-min">00</b><small>min</small></div>
+        <div><b class="flaps" id="c-seg">00</b><small>seg</small></div>
+      </div>
+    </div>
+    <div class="lugares">
+      <article class="lugar-ficha"><span class="caps">Ceremonia · <span class="pendiente">--:--</span></span><h3>Iglesia de Sant Martí d'Empúries</h3><p>Frente al mar</p><a class="btn claro" data-mapa-iglesia href="#" target="_blank" rel="noopener">Cómo llegar</a></article>
+      <article class="lugar-ficha"><span class="caps">Cóctel, banquete y fiesta</span><h3>El Molí de la Torre</h3><p>El Far d'Empordà</p><a class="btn claro" data-mapa href="#" target="_blank" rel="noopener">Cómo llegar</a></article>
+    </div>
+    <dl class="esencial-datos">
+      <div><dt>Autobús</dt><dd><span class="pendiente">Salida, hora de ida y horarios de vuelta.</span> Apuntaos al confirmar.</dd></div>
+      <div><dt>Dónde dormir</dt><dd><span class="pendiente">Hoteles cercanos y, si lo hay, un código de descuento.</span></dd></div>
+    </dl>
+    <a class="btn grande claro-sobre" href="#confirmar">Confirmar asistencia</a>
+    <p class="guardad">Antes del <span class="pendiente">fecha por decidir</span> · <a data-gcal href="#" target="_blank" rel="noopener">Google Calendar</a> · <a data-ics href="#" download="boda-maria-pablo.ics">iPhone</a></p>
+  </div>
 </section>
 
 <!-- =========================================================
@@ -622,29 +736,6 @@ html.mov .cuenta{min-height:100vh;min-height:100svh;display:flex;flex-direction:
   </ol>
 </section>
 
-<!-- =========================================================
-     PANEL DE SALIDAS: la cuenta atrás, en letras que giran
-     ========================================================= -->
-<section class="seccion cuenta oscura" id="cuenta" aria-labelledby="cuenta-t">
-  <div class="dentro">
-    <div class="panel">
-      <h2 class="panel-titulo caps" id="cuenta-t">Próxima salida</h2>
-      <dl class="panel-filas">
-        <div><dt>Destino</dt><dd><b class="flaps" data-texto="NUESTRA BODA">NUESTRA BODA</b></dd></div>
-        <div><dt>Fecha</dt><dd><b class="flaps" data-texto="30·10·27">30·10·27</b></dd></div>
-        <div><dt>Estado</dt><dd><b class="flaps" data-texto="A TIEMPO">A TIEMPO</b></dd></div>
-      </dl>
-      <p class="panel-faltan caps">Faltan</p>
-      <div class="cuenta-num" aria-label="Cuenta atrás">
-        <div><b class="flaps" id="c-dias">000</b><small>días</small></div>
-        <div><b class="flaps" id="c-horas">00</b><small>horas</small></div>
-        <div><b class="flaps" id="c-min">00</b><small>min</small></div>
-        <div><b class="flaps" id="c-seg">00</b><small>seg</small></div>
-      </div>
-    </div>
-    <p class="guardad">Guardad la fecha: <a data-gcal href="#" target="_blank" rel="noopener">Google Calendar</a> · <a data-ics href="#" download="boda-maria-pablo.ics">iPhone u Outlook</a></p>
-  </div>
-</section>
 
 <!-- =========================================================
      ITINERARIO: un papel doblado que se despliega al bajar.
@@ -664,25 +755,6 @@ html.mov .cuenta{min-height:100vh;min-height:100svh;display:flex;flex-direction:
             <li><span>Fiesta, con <em>Friday I'm in Love</em></span><i></i><b><span class="pendiente">--:--</span></b></li>
           </ul>
         </div>
-        <div class="hoja h2">
-          <div class="hoja-cara">
-            <h3 class="caps">Cómo llegar</h3>
-            <dl class="datos">
-              <div><dt>Autobús</dt><dd><span class="pendiente">Salida, hora de ida y horarios de vuelta.</span> Apuntaos al confirmar.</dd></div>
-              <div><dt>En coche</dt><dd><span class="pendiente">Cómo se llega y si hay aparcamiento.</span></dd></div>
-              <div><dt>Dónde dormir</dt><dd><span class="pendiente">Hoteles cercanos y, si lo hay, un código de descuento.</span></dd></div>
-            </dl>
-          </div>
-          <div class="hoja h3">
-            <div class="hoja-cara">
-              <h3 class="caps">Equipaje</h3>
-              <dl class="datos">
-                <div><dt>Qué ponerse</dt><dd><span class="pendiente">Por decidir.</span> A finales de octubre refresca por la tarde: traed algo de abrigo.</dd></div>
-                <div><dt>Niños</dt><dd><span class="pendiente">Si los niños están invitados.</span></dd></div>
-              </dl>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -696,7 +768,7 @@ html.mov .cuenta{min-height:100vh;min-height:100svh;display:flex;flex-direction:
   <div class="destino-fijo" id="destino-fijo">
     <p class="destino-cab"><span class="caps">Destino</span><span class="script" id="donde-t">Dónde</span></p>
     <div class="destino-foto" id="destino-foto"><figure class="slot" style="--ar:.75"><img src="img/lugar.jpg" alt="El lugar de la celebración" data-label="lugar.jpg" loading="lazy" decoding="async"></figure></div>
-    <img class="destino-puerta" id="destino-puerta" src="img/puerta-reja.png" alt="La puerta del lugar" width="564" height="372" loading="lazy" decoding="async">
+    <div class="puerta-3d" id="destino-puerta" role="img" aria-label="La puerta de El Molí de la Torre"><div class="puerta-luz" id="puerta-luz"></div><img class="puerta-marco" src="img/puerta-marco.png" alt="" width="564" height="372"><div class="hoja-puerta izq" id="hoja-izq"><img src="img/hoja-izq.png" alt="" width="75" height="148"></div><div class="hoja-puerta der" id="hoja-der"><img src="img/hoja-der.png" alt="" width="75" height="148"></div></div>
     <div class="destino-pie" id="destino-pie">
       <span class="caps">Os esperamos en</span>
       <span class="script">El Molí de la Torre</span>
@@ -781,6 +853,9 @@ html.mov .cuenta{min-height:100vh;min-height:100svh;display:flex;flex-direction:
       <h2 id="dudas-t" data-escribe>Por si acaso</h2>
     </div>
     <details><summary>Un detalle</summary><div><p>Lo más importante para nosotros es que estéis. Si además queréis tener un detalle, os dejamos nuestro número de cuenta.</p><div class="iban"><span class="caps">Titulares: Maria y Pablo</span><code data-iban>ES00 0000 0000 0000 0000 0000</code><button class="btn" data-copiar-iban>Copiar número</button></div></div></details>
+    <details><summary>Qué ponerse</summary><p><span class="pendiente">Código de vestimenta.</span> A finales de octubre refresca por la tarde: traed algo de abrigo.</p></details>
+    <details><summary>Niños</summary><p><span class="pendiente">Si los niños están invitados.</span></p></details>
+    <details><summary>En coche</summary><p><span class="pendiente">Cómo se llega y si hay aparcamiento.</span></p></details>
     <details><summary>Hasta qué hora</summary><p><span class="pendiente">Hora aproximada de fin y último autobús.</span></p></details>
     <details><summary>Alergias</summary><p>Decídnoslo al confirmar y avisaremos al catering.</p></details>
     <details><summary>Fotos</summary><p><span class="pendiente">Si queréis una ceremonia sin móviles o un enlace para que los invitados suban sus fotos.</span></p></details>
@@ -1001,6 +1076,22 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
   const st = ScrollTrigger.getAll().find(t => t.pin && t.trigger === el);
   if (st){ e.preventDefault(); cierraMenu(); window.scrollTo(0, st.start + 2); }
 }));
+
+/* ---------- barra de abajo: marca dónde estás ---------- */
+(() => {
+  const enlaces = $$('.barra-abajo a'); if (!enlaces.length || !('IntersectionObserver' in window)) return;
+  const destinos = enlaces.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const a = enlaces.find(x => $(x.getAttribute('href')) === e.target); if (a && e.isIntersecting) { enlaces.forEach(x => x.classList.remove('activa')); a.classList.add('activa'); }
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  destinos.forEach(d => io.observe(d));
+  // a las secciones fijas se llega por su principio, igual que desde el menú
+  enlaces.forEach(a => a.addEventListener('click', e => {
+    const el = $(a.getAttribute('href')); if (!el || !window.ScrollTrigger) return;
+    const st = ScrollTrigger.getAll().find(t => t.pin && t.trigger === el);
+    if (st){ e.preventDefault(); window.scrollTo(0, st.start + 2); }
+  }));
+})();
 
 /* ---------- pétalos y lluvia de girasoles ---------- */
 const lluvia = $('#lluvia');
@@ -1377,17 +1468,12 @@ if (hayGsap){
       const r0 = viaje.getBoundingClientRect(), W = viaje.offsetWidth, H = viaje.offsetHeight;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
       const cab = $('.viaje-cab').getBoundingClientRect();
-      const paradas = $$('.parada');
-      const pts = [[W * .5, cab.bottom - r0.top + 10]];
+      const pts = [[W * .5, cab.bottom - r0.top + 6]];
       const marcas = [];
       sellos.forEach((s, k) => {
         const r = s.getBoundingClientRect(), cx = r.left + r.width / 2 - r0.left, cy = r.top + r.height / 2 - r0.top;
-        if (k > 0){
-          // baja por el lado libre de la parada anterior y cruza por el hueco que hay antes de esta
-          const pr = paradas[k - 1].getBoundingClientRect(), libre = (k - 1) % 2 === 0 ? W * .9 : W * .1;
-          const hueco = (pr.bottom - r0.top + (r.top - r0.top)) / 2;
-          pts.push([libre, (pts[pts.length - 1][1] + hueco) / 2], [libre, hueco - 10], [(libre + cx) / 2, hueco + 10]);
-        }
+        const prev = pts[pts.length - 1];
+        pts.push([cx + (k % 2 ? -1 : 1) * W * .05, (prev[1] + cy) / 2]);
         pts.push([cx, cy]); marcas.push(pts.length - 1);
       });
       const d = curva(pts);
@@ -1415,12 +1501,6 @@ if (hayGsap){
         } } });
     limpiezas.push(() => { vuelo.scrollTrigger.kill(); vuelo.kill(); gsap.set(avion, { clearProps: 'all' }); sellos.forEach(s => s.classList.remove('estampado')); });
 
-    /* ---------- panel de salidas: se queda quieto un rato para leerlo ---------- */
-    const stPanel = ScrollTrigger.create({ trigger: '#cuenta', start: 'top top', end: '+=110%', pin: true,
-      snap: { snapTo: (v, st) => (v > .02 && v < .98) ? ((!st || st.direction > 0) ? (v < .5 ? .5 : 1) : (v > .5 ? .5 : 0)) : v, duration: { min: .25, max: .6 }, delay: .1, ease: 'power2.inOut' },
-      onToggle: self => oscuro(self.isActive) });
-    limpiezas.push(() => stPanel.kill());
-
     /* ---------- panel de salidas: las letras se barajan al llegar ---------- */
     const letras = 'ABCDEFGHIJKLMNOPRSTUVZ0123456789';
     ScrollTrigger.create({ trigger: '.panel', start: 'top 75%', once: true, onEnter: () => {
@@ -1434,50 +1514,44 @@ if (hayGsap){
       });
     } });
 
-    /* ---------- itinerario: se despliega pliegue a pliegue ---------- */
-    const h2 = $('.h2'), h3 = $('.h3');
-    gsap.set([h2, h3], { rotationX: -178 }); gsap.set(h3, { autoAlpha: 0 });
-    const tlP = gsap.timeline({ scrollTrigger: { trigger: '#itinerario', start: 'top top', end: '+=170%', pin: true, scrub: .6 } })
-      .to(h2, { rotationX: 0, duration: 1, ease: 'power2.out' }, .1)
-      .fromTo(h2.querySelector('.hoja-cara'), { '--sombra-pliegue': .35 }, { '--sombra-pliegue': 0, duration: 1 }, .1)
-      .set(h3, { autoAlpha: 1 }, 1.2)
-      .to(h3, { rotationX: 0, duration: 1, ease: 'power2.out' }, 1.25)
-      .fromTo(h3.querySelector('.hoja-cara'), { '--sombra-pliegue': .35 }, { '--sombra-pliegue': 0, duration: 1 }, 1.25)
-      .to({}, { duration: .5 });
-    limpiezas.push(() => { tlP.scrollTrigger.kill(); tlP.kill(); gsap.set([h2, h3, '.hoja-cara'], { clearProps: 'all' }); });
-
-    /* ---------- destino: entrar por la puerta ---------- */
-    const puerta = $('#destino-puerta'), foto = $('#destino-foto'), pie = $('#destino-pie'), cabD = $('.destino-cab');
-    puerta.style.setProperty('--ox', ((VENTANA.x + VENTANA.w / 2) * 100) + '%');
-    puerta.style.setProperty('--oy', ((VENTANA.y + VENTANA.h / 2) * 100) + '%');
-    gsap.set(puerta, { xPercent: -50, yPercent: -50, transformOrigin: ((VENTANA.x + VENTANA.w / 2) * 100) + '% ' + ((VENTANA.y + VENTANA.h / 2) * 100) + '%' });
-    let base = null;
-    // dónde está el centro de la reja dentro del escenario fijo, sin zoom
-    const mideBase = () => { gsap.set(puerta, { x: 0, y: 0, scale: 1 }); const r = puerta.getBoundingClientRect(), fr = $('#destino-fijo').getBoundingClientRect();
-      base = { cx: r.left - fr.left + r.width * (VENTANA.x + VENTANA.w / 2), cy: r.top - fr.top + r.height * (VENTANA.y + VENTANA.h / 2) }; };
-    const stDest = ScrollTrigger.create({ trigger: '#donde', start: 'top top', end: '+=210%', pin: true, scrub: true,
-      onRefresh: self => { mideBase(); pintaDestino(self); },
-      onUpdate: self => pintaDestino(self), onLeave: () => oscuro(false), onLeaveBack: () => oscuro(false) });
+    /* ---------- destino: se abren las hojas de la reja y se cruza la puerta ---------- */
+    const puerta = $('#destino-puerta'), foto = $('#destino-foto'), pie = $('#destino-pie'), cabD = $('.destino-cab'), fijo = $('#destino-fijo');
+    const hojaI = $('#hoja-izq'), hojaD = $('#hoja-der'), luzP = $('#puerta-luz');
+    const HUECO = { x: .3936, y: .586, w: .266, h: .398 };
+    let puestoW = 0;
+    const colocaPuerta = () => {
+      // el centro del hueco de la puerta, en el centro de la pantalla y algo por debajo de la mitad
+      const W = fijo.clientWidth, H = fijo.clientHeight, w = puerta.offsetWidth, h = puerta.offsetHeight;
+      const cx = HUECO.x + HUECO.w / 2, cy = HUECO.y + HUECO.h / 2;
+      puerta.style.left = (W / 2 - w * cx) + 'px'; puerta.style.top = (H * .58 - h * cy) + 'px';
+      puerta.style.transformOrigin = (cx * 100) + '% ' + (cy * 100) + '%';
+      puestoW = W;
+    };
     function pintaDestino(self){
-      {
-        if (!base) mideBase();
-        const p = self.progress, W = innerWidth, H = innerHeight, fr = $('#destino-fijo').getBoundingClientRect();
-        const e = suave(tramo(p, .12, .66));
-        const s = 1 + Math.pow(e, 2) * 2.6;
-        const dx = (W / 2 - base.cx) * e, dy = (H / 2 - base.cy) * e;
-        gsap.set(puerta, { x: dx, y: dy, scale: s, opacity: 1 - tramo(p, .52, .66) });
-        const r = puerta.getBoundingClientRect();
-        const vx = r.left + r.width * VENTANA.x - fr.left, vy = r.top + r.height * VENTANA.y - fr.top, vw = r.width * VENTANA.w, vh = r.height * VENTANA.h;
-        const abre = suave(tramo(p, .46, .68));
-        const T = Math.max(0, vy) * (1 - abre), L = Math.max(0, vx) * (1 - abre), Rr = Math.max(0, W - vx - vw) * (1 - abre), B = Math.max(0, H - vy - vh) * (1 - abre);
-        foto.style.clipPath = 'inset(' + T.toFixed(1) + 'px ' + Rr.toFixed(1) + 'px ' + B.toFixed(1) + 'px ' + L.toFixed(1) + 'px)';
-        foto.style.setProperty('--zoom-foto', (1.25 - .25 * e).toFixed(3));
-        cabD.style.opacity = (1 - tramo(p, .05, .22)).toFixed(3);
-        const op = tramo(p, .82, .92); pie.style.opacity = op.toFixed(3); pie.style.pointerEvents = op > .5 ? 'auto' : 'none';
-        if (self.isActive) oscuro(false);
-      }
+      if (!puestoW) colocaPuerta();
+      const p = self.progress, W = fijo.clientWidth, H = fijo.clientHeight, fr = fijo.getBoundingClientRect();
+      const abre = suave(tramo(p, .04, .4));
+      hojaI.style.transform = 'rotateY(' + (abre * 108).toFixed(2) + 'deg)';
+      hojaD.style.transform = 'rotateY(' + (-abre * 108).toFixed(2) + 'deg)';
+      hojaI.style.setProperty('--sombra', (abre * .55).toFixed(3)); hojaD.style.setProperty('--sombra', (abre * .55).toFixed(3));
+      luzP.style.opacity = (abre * .9 * (1 - tramo(p, .7, .85))).toFixed(3);
+      // la cámara avanza hacia la puerta y la cruza
+      const avanza = Math.pow(suave(tramo(p, .28, .84)), 1.5);
+      puerta.style.transform = 'translate3d(0,0,' + (avanza * 700).toFixed(1) + 'px)';
+      puerta.style.opacity = (1 - tramo(p, .74, .86)).toFixed(3);
+      // el lugar se ve por el hueco y se abre a toda la pantalla al cruzar
+      const r = luzP.getBoundingClientRect();
+      const ab = suave(tramo(p, .66, .86));
+      const T = Math.max(0, r.top - fr.top) * (1 - ab), L = Math.max(0, r.left - fr.left) * (1 - ab);
+      const Rr = Math.max(0, W - (r.right - fr.left)) * (1 - ab), B = Math.max(0, H - (r.bottom - fr.top)) * (1 - ab);
+      foto.style.clipPath = 'inset(' + T.toFixed(1) + 'px ' + Rr.toFixed(1) + 'px ' + B.toFixed(1) + 'px ' + L.toFixed(1) + 'px)';
+      foto.style.setProperty('--zoom-foto', (1.18 - .18 * avanza).toFixed(3));
+      cabD.style.opacity = (1 - tramo(p, .02, .2)).toFixed(3);
+      const op = tramo(p, .86, .96); pie.style.opacity = op.toFixed(3); pie.style.pointerEvents = op > .5 ? 'auto' : 'none';
     }
-    limpiezas.push(() => { stDest.kill(); gsap.set(puerta, { clearProps: 'all' }); foto.style.clipPath = ''; cabD.style.opacity = pie.style.opacity = ''; });
+    const stDest = ScrollTrigger.create({ trigger: '#donde', start: 'top top', end: '+=150%', pin: true,
+      onRefresh: self => { colocaPuerta(); pintaDestino(self); }, onUpdate: self => pintaDestino(self) });
+    limpiezas.push(() => { stDest.kill(); [puerta, hojaI, hojaD, luzP].forEach(el => { el.style.cssText = ''; }); foto.style.clipPath = ''; cabD.style.opacity = pie.style.opacity = ''; });
 
     /* ---------- confirmar: al enviar se arranca el resguardo ---------- */
     alConfirmar = (vienen, muestra) => {
