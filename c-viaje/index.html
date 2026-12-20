@@ -328,6 +328,27 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 64px)}
 .esencial-plazo{margin:.6rem 0 0;font-style:italic;color:var(--tinta-2);font-size:.98rem}
 
 /* =========================================================
+   RECORRIDO DE INVITADOS: letra más grande, música arriba, barra clara
+   ========================================================= */
+.musica{top:calc(env(safe-area-inset-top) + 10px);bottom:auto;right:var(--margen);width:44px;height:44px}
+.barra{padding-right:calc(var(--margen) + 54px)}
+.aviso{bottom:calc(env(safe-area-inset-bottom) + 84px)}
+.nota-cerrar{bottom:calc(env(safe-area-inset-bottom) + 84px)}
+.barra-abajo a{font-size:.78rem;letter-spacing:.1em;color:var(--tinta-2)}
+.barra-abajo a.destacado{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.barra-abajo a.activa{background:transparent;color:var(--tinta);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.lugar-ficha .caps{font-size:.74rem;letter-spacing:.14em}
+.lugar-ficha h3{font-size:1.2rem}
+.lugar-ficha p{font-size:1.05rem}
+.lugar-ficha .btn{font-size:.72rem;letter-spacing:.12em}
+.esencial-datos dt{font-size:.72rem;letter-spacing:.1em}
+.esencial-datos dd{font-size:1.06rem}
+.esencial-plazo,.guardad{font-size:1.05rem}
+.resumen-respuesta{margin:.4rem auto 1rem;max-width:26rem;text-align:left;font-size:1.02rem;line-height:1.5;color:var(--tinta-2)}
+.resumen-respuesta b{color:var(--tinta);font-weight:600}
+.gracias .btn.claro{margin-top:6px}
+
+/* =========================================================
    PROPUESTA C · EL VIAJE
    ========================================================= */
 /* ---------- portada: el save the date ---------- */
@@ -563,6 +584,7 @@ html.mov .destino-fijo{perspective:820px;perspective-origin:50% 58%}
 .hoja-puerta.der::after{background:linear-gradient(270deg,rgba(28,17,8,var(--sombra,0)),rgba(28,17,8,calc(var(--sombra,0) * .35)))}
 .puerta-luz{position:absolute;left:39.36%;top:58.6%;width:26.6%;height:39.8%;background:radial-gradient(ellipse at 50% 75%,rgba(255,240,205,.95),rgba(255,226,170,.55) 45%,rgba(255,226,170,0) 78%);opacity:0;pointer-events:none}
 html:not(.mov) .hoja-puerta,html:not(.mov) .puerta-luz{display:block}
+.esencial-panel .lugar-ficha .btn.claro{color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
 
 </style>
 </head>
@@ -774,7 +796,7 @@ html:not(.mov) .hoja-puerta,html:not(.mov) .puerta-luz{display:block}
       <span class="script">El Molí de la Torre</span>
       <span class="destino-dir">El Far d'Empordà · <span class="pendiente">dirección completa</span></span>
       <span class="destino-dir">La ceremonia, antes, en la iglesia de Sant Martí d'Empúries</span>
-      <span class="botones"><a class="btn claro sobre-oscuro" data-mapa href="#" target="_blank" rel="noopener">El Molí</a><a class="btn claro sobre-oscuro" data-mapa-iglesia href="#" target="_blank" rel="noopener">La iglesia</a></span>
+      <span class="botones"><a class="btn claro sobre-oscuro" data-mapa href="#" target="_blank" rel="noopener">Cómo llegar al Molí</a><a class="btn claro sobre-oscuro" data-mapa-iglesia href="#" target="_blank" rel="noopener">Cómo llegar a la iglesia</a></span>
     </div>
   </div>
 </section>
@@ -828,7 +850,7 @@ html:not(.mov) .hoja-puerta,html:not(.mov) .puerta-luz{display:block}
         <label for="f-mensaje">Un mensaje para nosotros</label>
         <textarea id="f-mensaje" name="mensaje" autocomplete="off"></textarea>
       </div>
-      <button class="btn" type="submit" id="enviar">Embarcar: enviar la respuesta</button>
+      <button class="btn" type="submit" id="enviar">Enviar la respuesta</button>
       <p class="error-envio" id="error-envio" role="alert" hidden>No hemos podido recibir tu respuesta. Vuelve a intentarlo en un momento o <a id="error-whatsapp" href="#dudas" target="_blank" rel="noopener">mándanosla por WhatsApp</a>.</p>
         </form>
         <div class="gracias" id="gracias" hidden tabindex="-1">
@@ -1081,10 +1103,13 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
 (() => {
   const enlaces = $$('.barra-abajo a'); if (!enlaces.length || !('IntersectionObserver' in window)) return;
   const destinos = enlaces.map(a => $(a.getAttribute('href'))).filter(Boolean);
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    const a = enlaces.find(x => $(x.getAttribute('href')) === e.target); if (a && e.isIntersecting) { enlaces.forEach(x => x.classList.remove('activa')); a.classList.add('activa'); }
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  destinos.forEach(d => io.observe(d));
+  const zonas = enlaces.map(a => { const el = $(a.getAttribute('href')); return el ? (el.matches('section, footer') ? el : el.closest('section') || el) : null; });
+  const marca = () => {
+    const mitad = innerHeight / 2; let cual = -1;
+    zonas.forEach((z, k) => { if (!z) return; const r = z.getBoundingClientRect(); if (r.top <= mitad && r.bottom >= mitad) cual = k; });
+    enlaces.forEach((a, k) => a.classList.toggle('activa', k === cual));
+  };
+  addEventListener('scroll', marca, { passive: true }); marca();
   // a las secciones fijas se llega por su principio, igual que desde el menú
   enlaces.forEach(a => a.addEventListener('click', e => {
     const el = $(a.getAttribute('href')); if (!el || !window.ScrollTrigger) return;
@@ -1258,7 +1283,6 @@ let alConfirmar = (vienen, muestra) => muestra(); // una escena puede cambiarlo 
 form.addEventListener('change', e => {
   if (e.target.name !== 'asistencia') return;
   const si = e.target.value === 'si'; $('#solo-si').hidden = !si;
-  if (si){ const r = e.target.parentElement.getBoundingClientRect(); petalos(r.left + r.width / 2, r.top + r.height / 2, 10, .8); }
   if (window.ScrollTrigger) ScrollTrigger.refresh();
 });
 form.addEventListener('submit', async e => {
@@ -1283,13 +1307,23 @@ form.addEventListener('submit', async e => {
   }
   const vienen = form.asistencia.value === 'si';
   $('#gracias-texto').textContent = vienen ? 'Qué ilusión. Nos vemos el 30 de octubre.' : 'Os echaremos de menos. Gracias por decírnoslo.';
+  // lo que ha mandado, para que lo pueda comprobar, y la forma de cambiarlo
+  const val = n => (form[n] && form[n].value || '').trim();
+  const filas = [['Nombre', val('nombre')], ['Vienes', vienen ? 'Sí' : 'No']];
+  if (vienen){ if (val('acompanantes')) filas.push(['Con', val('acompanantes')]); if (form.autobus && form.autobus.value) filas.push(['Autobús', form.autobus.value === 'si' ? 'Sí' : 'No']); if (val('alergias')) filas.push(['Alergias', val('alergias')]); }
+  let res = $('#resumen-respuesta');
+  if (!res){ res = document.createElement('p'); res.id = 'resumen-respuesta'; res.className = 'resumen-respuesta'; $('#gracias-texto').after(res);
+    const cambia = document.createElement('button'); cambia.type = 'button'; cambia.className = 'btn claro'; cambia.textContent = 'Cambiar la respuesta';
+    cambia.addEventListener('click', () => { $('#gracias').hidden = true; form.hidden = false; const b = $('#enviar'); b.disabled = false; b.textContent = 'Enviar la respuesta'; form.nombre.focus({ preventScroll: true }); form.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+    res.after(cambia); }
+  res.innerHTML = filas.map(([k, v]) => '<b>' + k + ':</b> ' + v.replace(/[<>&]/g, '')).join('<br>');
   $('#nota-prueba').hidden = !prueba;
   const g = $('#gracias');
   const muestra = () => {
     form.hidden = true; g.hidden = false; g.focus({ preventScroll: true });
     requestAnimationFrame(() => g.scrollIntoView({ block: 'center', behavior: mueve() ? 'smooth' : 'auto' }));
     if (mueve()) gsap.from(g.children, { y: 24, opacity: 0, stagger: .12, duration: .8, ease: 'power2.out' });
-    if (vienen) lluviaGirasoles();
+    if (vienen) lluviaGirasoles(12);
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   };
   alConfirmar(vienen, muestra);
@@ -1336,13 +1370,13 @@ function abrirSobre(){
     .to(['.bolsillo', '.env-sombra'], { opacity: 0, duration: .9, ease: 'power2.in' }, '<')
     .to(carta, { yPercent: 0, y: () => innerHeight / 2 - (env.getBoundingClientRect().top + env.offsetHeight / 2), scale: () => Math.min(1.3, innerWidth * .94 / carta.offsetWidth), boxShadow: '0 30px 60px -30px rgba(62,42,26,.6)', duration: 1.05, ease: 'power2.inOut' }, '<')
     .addLabel('leer')
-    .to({}, { duration: 2.2 })
+    .to({}, { duration: 1.2 })
     .to(carta, { scale: () => gsap.getProperty(carta, 'scale') * 2.6, opacity: 0, duration: .9, ease: 'power2.in' })
     .to(sobre, { autoAlpha: 0, duration: .7, ease: 'power1.inOut' }, '<+.25');
 }
 $('#lacre').addEventListener('click', e => { e.stopPropagation(); abrirSobre(); });
 $('#env').addEventListener('click', abrirSobre);
-sobre.addEventListener('click', () => { if (tlSobre && tlSobre.time() > tlSobre.labels.leer + .3) tlSobre.progress(1); });
+sobre.addEventListener('click', () => { if (tlSobre && tlSobre.time() > 1) tlSobre.progress(1); }); // un toque más salta la animación
 if (mueve()){
   gsap.from('#env', { y: -60, rotation: -4, opacity: 0, duration: 1.2, ease: 'power3.out', delay: .15 });
   gsap.from(['.para', '#pista'], { opacity: 0, y: 12, duration: 1, stagger: .2, ease: 'power2.out', delay: .5 });
@@ -1549,7 +1583,7 @@ if (hayGsap){
       cabD.style.opacity = (1 - tramo(p, .02, .2)).toFixed(3);
       const op = tramo(p, .86, .96); pie.style.opacity = op.toFixed(3); pie.style.pointerEvents = op > .5 ? 'auto' : 'none';
     }
-    const stDest = ScrollTrigger.create({ trigger: '#donde', start: 'top top', end: '+=150%', pin: true,
+    const stDest = ScrollTrigger.create({ trigger: '#donde', start: 'top top', end: '+=115%', pin: true,
       onRefresh: self => { colocaPuerta(); pintaDestino(self); }, onUpdate: self => pintaDestino(self) });
     limpiezas.push(() => { stDest.kill(); [puerta, hojaI, hojaD, luzP].forEach(el => { el.style.cssText = ''; }); foto.style.clipPath = ''; cabD.style.opacity = pie.style.opacity = ''; });
 
